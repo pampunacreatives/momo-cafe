@@ -14,16 +14,20 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="image" href="assets/logo-brown.webp">
 <style>
-/* ============ Opening intro: peach panel + logo, lifts to reveal the hero ============ */
+/* ============ Opening intro: logo stamps in, then a circular window opens from the centre ============ */
+@property --mi-r{syntax:'<length>';inherits:false;initial-value:0px}
 #momo-intro{display:none}
-html.mi-on #momo-intro{display:grid;place-items:center;position:fixed;inset:0 0 -28px;padding-bottom:28px;z-index:2147483000;background:#F8C7A5;border-radius:0 0 28px 28px;pointer-events:none;
- animation:mi-lift .64s cubic-bezier(.76,0,.24,1) .56s both;will-change:transform}
-#momo-intro .mi-mark{display:block;animation:mi-mark .64s cubic-bezier(.76,0,.24,1) .56s both}
-#momo-intro img{display:block;width:clamp(120px,24vmin,188px);height:auto;animation:mi-logo .5s cubic-bezier(.16,1,.3,1) .06s both}
-@keyframes mi-logo{from{opacity:0;transform:translateY(14px) scale(.86) rotate(-6deg)}to{opacity:1;transform:none}}
-@keyframes mi-mark{to{opacity:0;transform:translateY(26vh) scale(.94)}}
-@keyframes mi-lift{to{transform:translateY(-100%)}}
-/* hold the page's own entrance (hero words, cup, nav) until the panel starts to lift */
+html.mi-on #momo-intro{display:grid;place-items:center;position:fixed;inset:0;z-index:2147483000;background:#F8C7A5;pointer-events:none;--mi-r:0px;
+ -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--mi-r),#000 calc(var(--mi-r) + 1.5px));
+ mask-image:radial-gradient(circle at 50% 50%,transparent var(--mi-r),#000 calc(var(--mi-r) + 1.5px));
+ /* named mi-lift so the intro script's start/end hooks (hero release, overlay removal) keep working */
+ animation:mi-lift .5s cubic-bezier(.65,0,.35,1) .54s both}
+#momo-intro .mi-mark{display:block;animation:mi-fade .16s ease-in .44s both}
+#momo-intro img{display:block;width:clamp(120px,24vmin,188px);height:auto;animation:mi-stamp .42s cubic-bezier(.34,1.3,.64,1) .04s both}
+@keyframes mi-stamp{0%{opacity:0;transform:scale(1.45) rotate(-12deg)}55%{opacity:1;transform:scale(.93) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+@keyframes mi-fade{to{opacity:0;transform:scale(.88)}}
+@keyframes mi-lift{from{--mi-r:0px}to{--mi-r:75vmax}}
+/* hold the page's own entrance (hero words, cup, nav) until the window starts to open */
 html.mi-hold #app *,html.mi-hold #app *::before,html.mi-hold #app *::after{animation-play-state:paused!important}
 </style>
 <script>

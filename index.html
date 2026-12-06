@@ -804,7 +804,7 @@ a{color:#49291D}a:hover{color:#2E1911}
 </div>
 <div class="more">
 <button type="button" class="more-item enter" onClick="{{shop.openSpecials}}"><img src="assets/p-mojito.webp" alt=""><span class="more-text"><strong>Specials</strong><small>Hot Chai Latte · Iced Strawberry Mojito Mocktail</small></span><span class="more-arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-<button type="button" class="more-item enter" onClick="{{shop.openBox}}"><img src="assets/p-box.webp" alt=""><span class="more-text"><strong>Mix &amp; Match Box</strong><small>Stel je eigen box samen · 4 koeken €12,00 · 6 koeken €18,00</small></span><span class="more-arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+<button type="button" class="more-item enter" onClick="{{shop.openBox}}"><img src="assets/p-box.webp" alt=""><span class="more-text"><strong>Mix &amp; Match Box</strong><small>Stel je eigen box samen · 4 cookies €12,00 · 6 cookies €18,00</small></span><span class="more-arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 </div>
 </sc-if>
 <sc-if value="{{shop.isBrowser}}" hint-placeholder-val="{{ false }}">
@@ -869,7 +869,7 @@ a{color:#49291D}a:hover{color:#2E1911}
 </div>
 <div>
 <h3>Mix &amp; Match Box</h3>
-<p class="boxb-intro">Kies je formaat en vul je box met je favoriete cookies. Dezelfde smaak meerdere keren kiezen mag.</p>
+<p class="boxb-intro">Kies je formaat en vul je box met je favoriete cookies. Je mag een smaak ook vaker kiezen.</p>
 <fieldset class="sizes"><legend class="vh">Formaat</legend>
 <sc-for list="{{box.sizes}}" as="z" hint-placeholder-count="2">
 <label class="opt"><input type="radio" name="boxsize" checked="{{z.checked}}" onChange="{{z.pick}}"><span class="opt-face">{{z.label}}<small>{{z.price}}</small></span></label>
@@ -884,7 +884,7 @@ a{color:#49291D}a:hover{color:#2E1911}
 </ul>
 <div class="boxstatus"><p class="{{box.statusCls}}" role="status">{{box.status}}</p><sc-if value="{{box.hasAny}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn" onClick="{{box.clear}}">Box leegmaken</button></sc-if></div>
 <button type="button" class="big-btn" onClick="{{box.add}}" disabled="{{box.addOff}}">{{box.addLabel}}</button>
-<div class="preorder"><strong>Liever een box vooruitbestellen? Dat kan ook!</strong><p>Geef je favoriete smaken minimaal één dag van tevoren door. Afhalen in Made of per post (+ €5,85).</p></div>
+<div class="preorder"><strong>Vers voor je gemaakt</strong><p>Een box bestel je minimaal één dag van tevoren. Afhalen in Made of per post (+&nbsp;€5,85).</p></div>
 </div>
 </div>
 </sc-if>
@@ -943,8 +943,8 @@ a{color:#49291D}a:hover{color:#2E1911}
 <p>Bij Breda en Oosterhout. Het precieze adres sturen we na bevestiging van je bestelling.</p>
 </div>
 <div class="ft-col">
-<h3>Openingstijden</h3>
-<p class="ft-big">17:00 – 01:00</p>
+<h3>Afhaaltijden</h3>
+<p class="ft-big">17:00–01:00</p>
 <p>Dagelijks afhalen.<br>Cookieboxen ook per post.</p>
 </div>
 <div class="ft-col">
@@ -1057,9 +1057,9 @@ a{color:#49291D}a:hover{color:#2E1911}
 </section>
 <section class="co-sec" aria-labelledby="co-ful">
 <h2 id="co-ful">Afhalen of verzenden</h2>
-<fieldset class="ful" style="border:0;padding:0;margin:0"><legend class="vh">Bezorgmethode</legend>
-<label class="opt"><input type="radio" name="ful" checked="{{co.isPickup}}" onChange="{{co.pickPickup}}"><span class="opt-face"><span>Afhalen in Made</span><small>Omgeving Breda en Oosterhout · dagelijks 17:00–01:00</small></span></label>
-<label class="opt"><input type="radio" name="ful" checked="{{co.isPost}}" disabled="{{co.postOff}}" onChange="{{co.pickPost}}"><span class="opt-face"><span>Per post · + €5,85</span><small>Alleen voor Mix &amp; Match boxen</small></span></label>
+<fieldset class="ful" style="border:0;padding:0;margin:0"><legend class="vh">Afhalen of per post</legend>
+<label class="opt"><input type="radio" name="ful" checked="{{co.isPickup}}" onChange="{{co.pickPickup}}"><span class="opt-face"><span>Afhalen in Made</span><small>Bij Breda en Oosterhout · dagelijks <span style="white-space:nowrap">17:00–01:00</span></small></span></label>
+<label class="opt"><input type="radio" name="ful" checked="{{co.isPost}}" disabled="{{co.postOff}}" onChange="{{co.pickPost}}"><span class="opt-face"><span>Per post · +&nbsp;€5,85</span><small>Alleen voor Mix &amp; Match Boxen</small></span></label>
 </fieldset>
 <sc-if value="{{co.showPostNote}}" hint-placeholder-val="{{ false }}"><p class="note">{{co.postNote}}</p></sc-if>
 <sc-if value="{{co.isPickup}}" hint-placeholder-val="{{ true }}">
@@ -1070,7 +1070,7 @@ a{color:#49291D}a:hover{color:#2E1911}
 <div class="times"><sc-for list="{{co.slots}}" as="s" hint-placeholder-count="8"><label class="opt"><input type="radio" name="pickuptime" checked="{{s.checked}}" onChange="{{s.pick}}"><span class="opt-face">{{s.t}}</span></label></sc-for></div>
 <sc-if value="{{co.f.time.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{co.f.time.err}}</span></sc-if></fieldset>
 <sc-if value="{{co.hasBox}}" hint-placeholder-val="{{ false }}"><p class="note"><strong>Box vooruitbestellen:</strong> je bestelling bevat een Mix &amp; Match Box. Die maken we vers voor je klaar, dus je kunt hem vanaf morgen afhalen.</p></sc-if>
-<p class="note">Afhalen in Made, omgeving Breda en Oosterhout. We sturen je het precieze afhaaladres na bevestiging van je bestelling.</p>
+<p class="note">Afhalen in Made, bij Breda en Oosterhout. Het precieze afhaaladres sturen we na bevestiging van je bestelling.</p>
 </sc-if>
 <sc-if value="{{co.isPost}}" hint-placeholder-val="{{ false }}">
 <div class="fields" style="margin-top:18px">
@@ -1130,7 +1130,7 @@ function unitPrice(l){
   return c;
 }
 function lineName(l){
-  if (l.type === 'box') return 'Mix & Match Box · ' + l.size + ' koeken';
+  if (l.type === 'box') return 'Mix & Match Box · ' + l.size + ' cookies';
   var p = BYID[l.pid]; if (!p) return '';
   return l.type === 'matcha' ? p.name + ' Matcha' : p.name;
 }
@@ -1292,7 +1292,7 @@ class Component extends DCLogic {
       else if (f.date === addDays(0)) {
         var now = new Date(), p = f.time.split(':'), h = +p[0], mins = (h < 17 ? h + 24 : h) * 60 + (+p[1]);
         var nowM = now.getHours() * 60 + now.getMinutes(); if (now.getHours() < 2) nowM += 24 * 60;
-        if (mins < nowM + 30) e.time = 'Dit tijdstip is te snel. Kies een tijd minimaal 30 minuten vanaf nu.';
+        if (mins < nowM + 30) e.time = 'Dit tijdstip is te vroeg. Kies een tijd die minstens 30 minuten later is.';
       }
     }
     return e;
@@ -1343,7 +1343,7 @@ class Component extends DCLogic {
     var box = {
       paperCls: 'boxpaper s' + b.size, slots: slots,
       countText: Math.min(n, b.size) + ' / ' + b.size + ' cookies', priceText: eur(CAT.boxes[String(b.size)]),
-      sizes: [4, 6].map(function(z){ return { label: z + ' koeken', price: eur(CAT.boxes[String(z)]), checked: b.size === z, pick: function(){ self.setState(function(s){ return { box: Object.assign({}, s.box, { size: z }) }; }); } }; }),
+      sizes: [4, 6].map(function(z){ return { label: z + ' cookies', price: eur(CAT.boxes[String(z)]), checked: b.size === z, pick: function(){ self.setState(function(s){ return { box: Object.assign({}, s.box, { size: z }) }; }); } }; }),
       flavours: ids('cookie').map(function(p){ var c = b.picks[p.id] || 0; return { name: p.name, img: p.cut, count: c, label: p.name + ' in je box',
         decOff: c === 0, incOff: n >= b.size, decLabel: 'Eén ' + p.name + ' minder', incLabel: 'Eén ' + p.name + ' toevoegen',
         dec: function(){ setPick(p.id, -1); }, inc: function(){ setPick(p.id, 1); } }; }),
@@ -1402,8 +1402,8 @@ class Component extends DCLogic {
       pickPickup: function(){ self.setState(function(s){ return { form: Object.assign({}, s.form, { method: 'pickup' }) }; }); },
       pickPost: function(){ if (postOk) self.setState(function(s){ return { form: Object.assign({}, s.form, { method: 'post' }) }; }); },
       showPostNote: !postOk, postNote: hasBox
-        ? 'Per post kan alleen als je tas uitsluitend Mix & Match boxen bevat. Drankjes en losse cookies haal je af in Made. Wil je je box laten opsturen? Plaats dan aparte bestellingen.'
-        : 'Per post is alleen mogelijk voor Mix & Match boxen. Matcha, specials en losse cookies haal je af in Made.',
+        ? 'Per post kan alleen als je tas alleen Mix & Match Boxen bevat. Drankjes en losse cookies haal je af in Made. Wil je ook iets afhalen? Plaats dan twee aparte bestellingen.'
+        : 'Per post kan alleen voor Mix & Match Boxen. Matcha, specials en losse cookies haal je af in Made.',
       lines: st.cart.map(function(l){ return { img: lineImg(l), name: lineName(l), details: lineDetails(l), qty: l.qty, total: eur(unitPrice(l) * l.qty) }; }),
       subtotal: eur(sub), shipping: shipC ? eur(shipC) : '€0,00', total: eur(sub + shipC),
       fulLabel: method === 'post' ? 'Verzending' : 'Afhalen',
@@ -1450,7 +1450,7 @@ class Component extends DCLogic {
 
   arm(){
     var self = this; clearInterval(this.t);
-    this.t = setInterval(function(){ if (!self.state.paused) self.go(1, true); }, (this.props.interval ?? 5.2) * 1000);
+    this.t = setInterval(function(){ if (!self.state.paused) self.go(1, true); }, (this.props.interval ?? 4.6) * 1000);
   }
   go(d, auto){
     var n = SLIDES.length;

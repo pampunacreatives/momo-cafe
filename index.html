@@ -12,22 +12,27 @@
 <meta property="og:image" content="assets/p-m-strawberry.webp">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/logo-brown.webp">
+<link rel="preload" as="image" href="assets/c-redvelvet-900.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/c-kinder-900.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/c-birthday-900.webp" fetchpriority="high">
 <style>
-/* ============ Opening intro: logo stamps in, then a circular window opens from the centre ============ */
-@property --mi-r{syntax:'<length>';inherits:false;initial-value:0px}
+/* ============ Opening intro: a stack of three cookies rises and its edges reveal the homepage ============ */
 #momo-intro{display:none}
-html.mi-on #momo-intro{display:grid;place-items:center;position:fixed;inset:0;z-index:2147483000;background:#F8C7A5;pointer-events:none;--mi-r:0px;
- -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--mi-r),#000 calc(var(--mi-r) + 1.5px));
- mask-image:radial-gradient(circle at 50% 50%,transparent var(--mi-r),#000 calc(var(--mi-r) + 1.5px));
- /* named mi-lift so the intro script's start/end hooks (hero release, overlay removal) keep working */
- animation:mi-lift .5s cubic-bezier(.65,0,.35,1) .54s both}
-#momo-intro .mi-mark{display:block;animation:mi-fade .16s ease-in .44s both}
-#momo-intro img{display:block;width:clamp(120px,24vmin,188px);height:auto;animation:mi-stamp .42s cubic-bezier(.34,1.3,.64,1) .04s both}
-@keyframes mi-stamp{0%{opacity:0;transform:scale(1.45) rotate(-12deg)}55%{opacity:1;transform:scale(.93) rotate(-3deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
-@keyframes mi-fade{to{opacity:0;transform:scale(.88)}}
-@keyframes mi-lift{from{--mi-r:0px}to{--mi-r:75vmax}}
-/* hold the page's own entrance (hero words, cup, nav) until the window starts to open */
+html.mi-on #momo-intro{display:block;position:fixed;inset:0;z-index:2147483000;overflow:hidden;pointer-events:none;visibility:hidden}
+html.mi-go #momo-intro{visibility:visible}
+html.mi-on:not(.mi-go) #app{visibility:hidden}
+#momo-intro .mi-ck{position:absolute;left:50%;top:calc(50% + var(--k) * var(--mi-s));width:var(--mi-img);height:var(--mi-img);
+ margin:calc(var(--mi-img) / -2) 0 0 calc(var(--mi-img) / -2);will-change:transform}
+#momo-intro .mi-ck img{display:block;width:100%;height:100%;object-fit:contain;transform:rotate(var(--t))}
+#momo-intro .mi-top{--k:-1;--t:-7deg;z-index:1;--del:.40s;--dur:.70s}
+#momo-intro .mi-mid{--k:0;--t:5deg;z-index:2;--del:.35s;--dur:.75s}
+#momo-intro .mi-bot{--k:1;--t:-3deg;z-index:3;--del:.30s;--dur:.80s}
+/* staggered so the stack rises as one wave, bottom cookie first; all three finish together */
+html.mi-go #momo-intro .mi-ck{animation:mi-lift var(--dur) cubic-bezier(.76,0,.24,1) var(--del) both}
+html.mi-go #momo-intro .mi-ck img{animation:mi-settle .34s cubic-bezier(.22,1,.36,1) both}
+@keyframes mi-settle{from{transform:rotate(calc(var(--t) + 3deg)) scale(1.05)}to{transform:rotate(var(--t))}}
+@keyframes mi-lift{to{transform:translateY(calc(-1 * var(--mi-out)))}}
+/* hold the page's own entrance (hero words, cup, nav) until the stack starts to rise */
 html.mi-hold #app *,html.mi-hold #app *::before,html.mi-hold #app *::after{animation-play-state:paused!important}
 </style>
 <script>
@@ -38,24 +43,55 @@ html.mi-hold #app *,html.mi-hold #app *::before,html.mi-hold #app *::after{anima
     try { seen = sessionStorage.getItem('momo-intro') === '1'; } catch (e) {}
     if (rm || (h && h !== '#') || seen) return;
     try { sessionStorage.setItem('momo-intro', '1'); } catch (e) {}
+
+    // size the stack so the three overlapping cookies cover the whole screen;
+    // on narrow screens they are wider than the viewport, so their outer edges crop
+    var W = d.clientWidth || window.innerWidth, H = window.innerHeight || d.clientHeight;
+    var D = W < 700 ? W * 1.34 : Math.max(W * 1.16, H * 0.9), r, b, s;
+    for (var n = 0; n < 24; n++) {
+      r = D / 2;
+      if (r <= W / 2 + 2) { D *= 1.08; continue; }
+      b = Math.sqrt(r * r - (W / 2) * (W / 2));        // half the height each cookie covers edge to edge
+      s = Math.min(1.84 * b, 0.6 * D);                  // spacing between cookie centres
+      if (H / 2 - s - b > -14) { D *= 1.06; continue; } // top and bottom of the screen must stay covered
+      break;
+    }
+    var st = d.style;
+    st.setProperty('--mi-img', Math.round(D / 0.93) + 'px');   // cookies fill ~93% of their cutout
+    st.setProperty('--mi-s', Math.round(s) + 'px');
+    st.setProperty('--mi-out', Math.round(H / 2 + s + D * 0.6 + 40) + 'px');
     d.classList.add('mi-on', 'mi-hold');
-    var revealed = false, done = false;
+
+    var started = false, revealed = false, done = false;
     function reveal(){
       if (revealed) return; revealed = true;
       d.classList.remove('mi-hold');
       try { window.dispatchEvent(new Event('momo:intro-reveal')); } catch (e) {}
     }
     function finish(){
-      if (done) return; done = true; reveal();
-      d.classList.remove('mi-on');
+      if (done) return; done = true; started = true; reveal();
+      d.classList.remove('mi-on', 'mi-go');
+      st.removeProperty('--mi-img'); st.removeProperty('--mi-s'); st.removeProperty('--mi-out');
       var el = document.getElementById('momo-intro'); if (el) el.parentNode.removeChild(el);
     }
-    // driven by the panel's own lift animation; timers are only a safety net,
-    // so the intro never waits for images or fonts and always clears
+    function go(){
+      if (started) return; started = true;
+      d.classList.add('mi-go');
+      setTimeout(reveal, 900);   // safety nets; normally driven by the stack's own animation events
+      setTimeout(finish, 1800);
+    }
     document.addEventListener('animationstart', function(e){ if (e.animationName === 'mi-lift') setTimeout(reveal, 60); });
     document.addEventListener('animationend', function(e){ if (e.animationName === 'mi-lift') finish(); });
-    setTimeout(reveal, 900);
-    setTimeout(finish, 1800);
+
+    // start once the three cookies are ready; if one fails or is slow, skip the intro instead
+    var srcs = ['assets/c-redvelvet-900.webp', 'assets/c-kinder-900.webp', 'assets/c-birthday-900.webp'], left = srcs.length;
+    srcs.forEach(function(src){
+      var im = new Image();
+      im.onload = function(){ var ok = function(){ if (--left === 0) go(); }; if (im.decode) im.decode().then(ok, ok); else ok(); };
+      im.onerror = function(){ if (!started) finish(); };
+      im.src = src;
+    });
+    setTimeout(function(){ if (!started) finish(); }, 600);
   } catch (e) {}
 })();
 </script>
@@ -773,7 +809,7 @@ a{color:#49291D}a:hover{color:#2E1911}
 </style>
 </head>
 <body>
-<div id="momo-intro" aria-hidden="true"><span class="mi-mark"><img src="assets/logo-brown.webp" alt="" width="188" height="188"></span></div>
+<div id="momo-intro" aria-hidden="true"><div class="mi-ck mi-top"><img src="assets/c-redvelvet-900.webp" alt=""></div><div class="mi-ck mi-mid"><img src="assets/c-kinder-900.webp" alt=""></div><div class="mi-ck mi-bot"><img src="assets/c-birthday-900.webp" alt=""></div></div>
 <div id="app"></div>
 <template id="momo-template">
 <div class="momo" id="top">

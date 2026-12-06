@@ -1,0 +1,1554 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momo Café — Matcha & cookies in Made</title>
+<meta name="description" content="Jouw favoriete matcha, onweerstaanbare cookies en kleine geluksmomentjes. Dagelijks afhalen in Made (bij Breda en Oosterhout), 17:00–01:00.">
+<meta name="theme-color" content="#F8C7A5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Momo Café — Matcha & cookies in Made">
+<meta property="og:description" content="Jouw favoriete matcha, onweerstaanbare cookies en kleine geluksmomentjes. Dagelijks afhalen in Made (bij Breda en Oosterhout), 17:00–01:00.">
+<meta property="og:image" content="assets/p-m-strawberry.webp">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&amp;family=Gaegu:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F8C7A5}
+a{color:#49291D}a:hover{color:#2E1911}
+.momo{--peach:#F8C7A5;--cream:#FCF5EB;--brown:#49291D;--ink2:#5C3A2B;--matcha:#758B36;--berry:#E9A3A5;
+ container:momo/inline-size;position:relative;display:flex;flex-direction:column;overflow:clip;background:var(--peach);color:var(--brown);
+ font-family:"Bricolage Grotesque",ui-sans-serif,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+.momo ::selection{background:#49291D;color:#FCF5EB}
+.momo :focus-visible{outline:2px solid #49291D;outline-offset:3px;border-radius:999px}
+/* NAV */
+.nav{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px;padding:12px 20px 12px 40px;box-sizing:border-box;flex:none}
+.brand{display:inline-flex;align-items:center;width:58px;height:58px;flex:none}
+.brand img{width:100%;height:100%;display:block}
+.capsule{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;height:64px;box-sizing:border-box;padding:8px 8px 8px 28px;border-radius:30px;background:var(--brown);color:#FFFFFF;box-shadow:0 12px 30px -18px rgba(73,41,29,.55);flex:none}
+.capsule :focus-visible{outline-color:#FCF5EB}
+.links{display:flex;gap:28px;align-items:center}
+.links a{position:relative;color:#FFFFFF;font-size:15px;font-weight:500;letter-spacing:-.005em;text-decoration:none;padding:6px 0;white-space:nowrap;transition:color .25s}
+.links a:hover{color:#FFFFFF}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;border-radius:2px;background:#F1D9BF;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.links a:hover::after,.links a[aria-current="page"]::after{transform:scaleX(1)}
+.sep{width:1px;height:22px;background:rgba(255,255,255,.22);margin:0 22px;flex:none}
+.hours{font-size:14px;font-weight:500;color:rgba(255,255,255,.78);white-space:nowrap;font-variant-numeric:tabular-nums;margin-right:22px}
+.pill{display:inline-flex;align-items:center;gap:14px;height:48px;box-sizing:border-box;padding:6px 6px 6px 22px;border-radius:100px;background:#F1D9BF;color:var(--brown);font-size:16px;font-weight:650;letter-spacing:-.005em;text-decoration:none;white-space:nowrap;flex:none;transition:background-color .3s cubic-bezier(.16,1,.3,1)}
+.pill:hover{color:var(--brown);background:#F8E7D3}
+.chip{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:var(--brown);color:#F1D9BF;flex:none;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.chip svg{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.pill:hover .chip{transform:scale(1.06)}
+.pill:hover .chip svg{transform:rotate(45deg)}
+.burger{display:none;width:44px;height:44px;border-radius:999px;border:0;background:transparent;color:#FFFFFF;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;transition:background-color .25s}
+.burger:hover{background:rgba(255,255,255,.1)}
+.panel{position:absolute;z-index:19;left:14px;right:14px;top:80px;background:var(--brown);color:#FFFFFF;border-radius:28px;padding:14px 24px 24px;display:flex;flex-direction:column;box-shadow:0 18px 40px -24px rgba(73,41,29,.6);animation:panel .45s cubic-bezier(.16,1,.3,1) both;transform-origin:top right}
+.panel a{color:#FFFFFF;font-size:32px;font-weight:800;font-stretch:78%;text-transform:uppercase;text-decoration:none;padding:9px 0;line-height:1;border-bottom:1px solid rgba(255,255,255,.12)}
+.panel a:hover{color:#F1D9BF}
+.panel a.panel-cta{margin-top:18px;align-self:flex-start;display:inline-flex;align-items:center;gap:14px;height:48px;box-sizing:border-box;padding:6px 6px 6px 22px;border-radius:100px;background:#F1D9BF;color:var(--brown);font-size:16px;font-weight:650;font-stretch:100%;text-transform:none;border-bottom:0;line-height:1}
+.panel p{margin:16px 0 0;font-size:14px;line-height:1.45;color:rgba(255,255,255,.78)}
+@keyframes panel{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+/* HERO */
+.hero{position:relative;flex:none;height:clamp(500px,calc(100vh - 300px),760px)}
+.stage{position:absolute;inset:0;container-type:size;overflow-x:clip;overflow-y:visible;clip-path:inset(-400px 0 0 0)}
+.slide{position:absolute;inset:0;pointer-events:none}
+.slide.is-wait{visibility:hidden}
+.words{position:absolute;left:0;right:0;top:-4cqh;z-index:1;text-align:center;line-height:1;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 96;text-transform:uppercase;letter-spacing:-.005em;white-space:nowrap;user-select:none}
+.row{display:flex;align-items:center;justify-content:center;height:var(--rowh,25cqh);overflow:clip}
+.row>span{display:block;line-height:.8;padding-top:.06em}
+.r1,.r3{color:var(--cream);opacity:.72}
+.r2{color:var(--brown)}
+.is-in .row>span{animation:wordIn .85s cubic-bezier(.16,1,.3,1) .42s both}
+.is-in .r2>span{animation-delay:.48s}.is-in .r3>span{animation-delay:.54s}
+.is-first .row>span{animation-delay:0s}.is-first .r2>span{animation-delay:.07s}.is-first .r3>span{animation-delay:.14s}
+.is-out .row>span{animation:wordOut .4s cubic-bezier(.7,0,.84,0) both}
+.is-out .r2>span{animation-delay:.03s}.is-out .r3>span{animation-delay:.06s}
+@keyframes wordIn{from{transform:translateY(25cqh)}to{transform:none}}
+@keyframes wordOut{to{transform:translateY(-25cqh);opacity:0}}
+.ck{position:absolute;aspect-ratio:1;display:block}
+.ck.back{z-index:2}.ck.front{z-index:5}
+.ck-in{width:100%;height:100%}
+.ck-in img{width:100%;height:100%;object-fit:contain;display:block;animation:drift 11s ease-in-out infinite alternate}
+.is-in .ck-in{animation:burst 1.25s cubic-bezier(.16,1,.3,1) both}
+.is-out .ck-in{animation:scatter .4s cubic-bezier(.55,0,.8,.2) both}
+@keyframes burst{from{transform:scale(.12) rotate(-38deg);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
+@keyframes scatter{to{transform:scale(1.22) rotate(10deg);opacity:0}}
+@keyframes drift{from{transform:rotate(-4deg)}to{transform:rotate(5deg) translateY(-2%)}}
+.cupwrap{position:absolute;z-index:4;left:50%;bottom:4cqh;height:72cqh;transform:translateX(-50%)}
+.cupwrap img{height:100%;width:auto;display:block;transform-origin:50% 100%}
+.is-in .cupwrap img{animation:drop 1.15s cubic-bezier(.22,1,.36,1) .34s both}
+.is-first .cupwrap img{animation-delay:.1s}
+.is-out .cupwrap img{animation:lift .36s cubic-bezier(.6,0,.85,.25) both}
+@keyframes drop{0%{transform:translateY(-13cqh) scale(.94,1.06);opacity:0}30%{opacity:1}42%{transform:translateY(0) scale(1.045,.95)}60%{transform:scale(.985,1.02)}78%{transform:scale(1.006,.996)}100%{transform:none;opacity:1}}
+@keyframes lift{to{transform:translateY(5cqh) scale(.9);opacity:0}}
+.shadow{position:absolute;z-index:3;left:50%;bottom:2.6cqh;width:34cqh;height:4cqh;margin-left:-17cqh;border-radius:50%;background:rgba(73,41,29,.26);filter:blur(10px)}
+.is-in .shadow{animation:shadowIn 1.15s cubic-bezier(.22,1,.36,1) .34s both}
+.is-first .shadow{animation-delay:.1s}
+.is-out .shadow{animation:fadeOut .4s ease-in both}
+@keyframes shadowIn{0%{transform:scaleX(.35);opacity:0}42%{transform:scaleX(1.08);opacity:1}100%{transform:none;opacity:1}}
+@keyframes fadeOut{to{opacity:0}}
+/* COPY + CONTROLS */
+.next{background:#FFFFFF;padding:56px 40px 120px;min-height:320px}
+.copy{max-width:30rem}
+.copy h1{margin:0;font-size:clamp(32px,3.15cqw,48px);font-weight:700;font-stretch:84%;line-height:1;letter-spacing:-.022em;max-width:12ch;text-wrap:balance}
+.copy p{margin:14px 0 0;font-size:17px;line-height:1.45;color:var(--ink2);max-width:31ch;font-weight:450}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:24px;height:52px;padding:0 24px 0 26px;border-radius:999px;background:var(--peach);color:var(--brown);font-size:17px;font-weight:600;text-decoration:none;transition:background-color .3s,color .3s,transform .35s cubic-bezier(.16,1,.3,1)}
+.cta:hover{background:var(--brown);color:var(--cream);transform:translateY(-1px)}
+.cta svg{transition:transform .35s cubic-bezier(.16,1,.3,1)}.cta:hover svg{transform:translateX(3px)}
+.ctrl{position:absolute;z-index:8;right:40px;bottom:28px;display:flex;align-items:flex-end;gap:22px}
+.flav{text-align:right}
+.flav small{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
+.flav strong{display:block;font-size:22px;font-weight:700;font-stretch:86%;margin-top:4px;line-height:1.05}
+.flav span{display:block;font-size:15px;color:var(--ink2);margin-top:2px;font-variant-numeric:tabular-nums}
+.count{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;padding-bottom:13px;min-width:5.2ch;text-align:center}
+.btns{display:flex;gap:10px}
+.rb{width:48px;height:48px;border-radius:999px;border:1.5px solid var(--brown);background:transparent;color:var(--brown);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .25s,color .25s}
+.rb:hover{background:var(--brown);color:var(--cream)}
+.copy>*,.ctrl{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
+.copy h1{animation-delay:.45s}.copy p{animation-delay:.55s}.copy .cta{animation-delay:.63s}.ctrl{animation-delay:.7s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+/* TABLET */
+@container momo (max-width:1080px){
+ .links{gap:24px}.h-long{display:none}
+ .sep{margin:0 18px}.hours{margin-right:18px}
+ .capsule{padding-left:26px}
+ .copy p{font-size:16px}
+ .flav{display:none}
+}
+/* NARROW: capsule returns to the right of the logo */
+@container momo (max-width:860px){
+ .capsule{position:static;transform:none}
+}
+/* TABLET PORTRAIT + MOBILE: stacked */
+@container momo (max-width:900px){
+ .hero{height:auto;display:flex;flex-direction:column}
+ .stage{position:relative;inset:auto;height:clamp(420px,52vh,600px);flex:none}
+ .words{top:-2cqh}
+ .cupwrap{height:68cqh;bottom:5cqh}
+ .shadow{bottom:3.6cqh;width:32cqh;margin-left:-16cqh}
+ .ctrl{position:static;justify-content:space-between;align-items:center;padding:4px 32px 22px;gap:12px}
+ .count{padding:0;text-align:left;order:-1}
+ .next{padding:44px 32px 96px}
+ .copy{max-width:34rem}
+}
+/* MOBILE */
+@container momo (max-width:720px){
+ .nav{height:76px;padding:10px 14px 10px 18px}
+ .brand{width:50px;height:50px}
+ .links,.sep,.hours{display:none}
+ .capsule{height:56px;padding:6px;border-radius:28px;gap:4px}
+ .pill{height:44px;margin-left:0;padding:4px 4px 4px 18px;gap:12px;font-size:15px}
+ .chip{width:36px;height:36px}
+ .burger{display:inline-flex}
+ .panel{top:80px}
+ .stage{height:clamp(360px,50vh,480px)}
+ .words{top:1cqh;--wcap:24cqh;--rowh:20cqh}
+ .cupwrap{height:53cqh;bottom:5cqh}
+ .shadow{width:26cqh;margin-left:-13cqh;bottom:3.4cqh}
+ .ck.mhide{display:none}
+ .ck{scale:.62}
+ .ck.front{z-index:5}
+ .ctrl{padding:4px 18px 18px}
+ .next{padding:36px 18px 72px}
+ .copy{max-width:none}
+ .copy h1{font-size:clamp(34px,10cqw,44px)}
+ .cta{display:flex;justify-content:center;width:100%;box-sizing:border-box;height:54px}
+}
+@media (prefers-reduced-motion:reduce){
+ .momo *,.momo *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .is-out *{opacity:0}
+}
+
+/* ============ SHOP: section ============ */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.shop{background:#FFFFFF;padding:72px 40px 120px;scroll-margin-top:12px}
+.shop-head{text-align:center;max-width:52rem;margin:0 auto}
+.shop-title{margin:0 auto;font-size:clamp(46px,6.4cqw,96px);font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 96;text-transform:uppercase;line-height:.9;letter-spacing:-.01em;color:var(--brown);max-width:12ch;text-wrap:balance}
+.shop-sub{margin:20px auto 0;font-size:18px;line-height:1.5;color:var(--ink2);max-width:40ch}
+.shop-wrap{max-width:1280px;margin:56px auto 0}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cat{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(440px,40cqw,580px);padding:40px;border-radius:36px;overflow:hidden;cursor:pointer;color:var(--brown);isolation:isolate}
+.cat:focus-visible{outline:2px solid var(--brown);outline-offset:4px}
+.cat-matcha{background:#F8C7A5}
+.cat-cookies{background:#F3DDC8}
+.cat-name{display:block;font-size:clamp(56px,6cqw,88px);font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:.86;letter-spacing:-.01em}
+.cat-meta{display:block;margin-top:12px;font-size:17px;font-weight:500;color:var(--ink2)}
+.cat-go{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;height:52px;padding:6px 6px 6px 22px;box-sizing:border-box;border-radius:100px;background:var(--brown);color:#FFFFFF;font-size:16px;font-weight:600;position:relative;z-index:2}
+.cat-go .chip{width:40px;height:40px;background:#F1D9BF;color:var(--brown)}
+.cat-art{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.cat-art img{position:absolute;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.art-cup{right:6%;bottom:-3%;height:94%;transform:rotate(4deg)}
+.art-c1{right:-6%;top:6%;width:52%;transform:rotate(-8deg)}
+.art-c2{right:22%;bottom:-10%;width:46%;transform:rotate(12deg)}
+.art-c3{right:-8%;bottom:4%;width:30%;transform:rotate(-20deg);filter:blur(1.5px)}
+.cat:hover .art-cup{transform:translateY(-14px) rotate(1deg) scale(1.03)}
+.cat:hover .art-c1{transform:translate(-10px,-8px) rotate(-14deg)}
+.cat:hover .art-c2{transform:translate(-6px,-14px) rotate(18deg)}
+.cat:hover .art-c3{transform:translate(-12px,-4px) rotate(-30deg)}
+.cat:hover .cat-go .chip svg,.more-item:hover .more-arrow svg,.shop-btn:hover .plus svg{transform:rotate(90deg)}
+.cat-go .chip svg{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.cats>.cat:nth-child(2){animation-delay:.08s}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.more-item{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:20px;padding:14px 20px 14px 14px;border-radius:28px;background:#FCF5EB;cursor:pointer;color:var(--brown);transition:background-color .3s}
+.more-item:hover{background:#F8E9DA}
+.more-item:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.more-item img{width:96px;height:96px;border-radius:20px;object-fit:cover;flex:none;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.more-item:hover img{transform:scale(1.05) rotate(-2deg)}
+.more-text{flex:1;min-width:0}
+.more-text strong{display:block;font-size:24px;font-weight:800;font-stretch:78%;text-transform:uppercase;line-height:1}
+.more-text small{display:block;margin-top:6px;font-size:15px;line-height:1.4;color:var(--ink2)}
+.more-arrow{width:48px;height:48px;border-radius:999px;background:var(--brown);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.more-arrow svg{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.wa-line{margin:40px auto 0;text-align:center;font-size:15px;color:var(--ink2)}
+.wa-line a{font-weight:600;text-underline-offset:3px}
+.enter{animation:enter .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(20px)}}
+/* ============ SHOP: browser ============ */
+.browser{position:relative}
+.back{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 12px;border-radius:999px;font-size:15px;font-weight:600;cursor:pointer;color:var(--brown);transition:background-color .25s}
+.back:hover{background:#FCF5EB}
+.back:focus-visible{outline:2px solid var(--brown)}
+.tabs{display:flex;justify-content:center;gap:clamp(16px,3cqw,44px);margin:8px 0 48px;padding:4px 0}
+.tab{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:14px;cursor:pointer;width:150px}
+.tab:focus-visible{outline:2px solid var(--brown);outline-offset:6px;border-radius:24px}
+.tab-shape{width:132px;height:132px;padding:7px;box-sizing:border-box;background:#FBE6D5;clip-path:url(#momo-scallop);transition:transform .6s cubic-bezier(.16,1,.3,1),background-color .3s}
+.tab-shape img{width:100%;height:100%;object-fit:cover;display:block;clip-path:url(#momo-scallop)}
+.tab:hover .tab-shape{transform:rotate(12deg) scale(1.03)}
+.tab-label{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7A5646;text-align:center;line-height:1.2}
+.tab.on .tab-shape{background:var(--brown)}
+.tab.on .tab-label{color:var(--brown)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+.card{display:flex;flex-direction:column;animation:enter .7s cubic-bezier(.16,1,.3,1) both}
+.card-img{aspect-ratio:1;border-radius:32px;overflow:hidden;background:#F8C7A5}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.card:hover .card-img img{transform:scale(1.045)}
+.card-body{padding:18px 4px 0}
+.card-cat{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#7A5646}
+.card h3{margin:6px 0 0;font-size:24px;font-weight:700;font-stretch:86%;line-height:1.1;letter-spacing:-.01em}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.price{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
+.foot-actions{display:flex;align-items:center;gap:10px}
+.shop-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:12px;height:48px;padding:5px 5px 5px 20px;border-radius:100px;background:var(--brown);color:#FFFFFF;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap}
+.shop-btn:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.shop-btn[disabled]{opacity:.38;cursor:not-allowed}
+.roll{display:inline-block;height:20px;overflow:hidden;line-height:20px}
+.roll>span{display:block;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.shop-btn:hover .roll>span{transform:translateY(-100%)}
+.plus{width:38px;height:38px;border-radius:999px;background:#F1D9BF;color:var(--brown);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.plus svg{transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.step{display:inline-flex;align-items:center;height:44px;border-radius:999px;border:1.5px solid #E4D2C2;background:#FFFFFF}
+.step button{all:unset;box-sizing:border-box;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;cursor:pointer;color:var(--brown)}
+.step button:hover{background:#FCF5EB}
+.step button:focus-visible{outline:2px solid var(--brown)}
+.step button[disabled]{opacity:.3;cursor:not-allowed;background:transparent}
+.step output{min-width:24px;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
+/* box builder */
+.boxb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;animation:enter .7s cubic-bezier(.16,1,.3,1) both}
+.boxvis{background:#E7C9A5;border-radius:32px;padding:22px;position:sticky;top:96px}
+.boxpaper{background:#F7EDE1;border-radius:20px;padding:22px;display:grid;gap:16px}
+.boxpaper.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.boxpaper.s6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slot{position:relative;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(73,41,29,.22);display:flex;align-items:center;justify-content:center;color:rgba(73,41,29,.4);font-size:14px;font-weight:600}
+.slot.full{border-color:transparent}
+.slot img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:contain;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes pop{from{transform:scale(.4) rotate(-30deg);opacity:0}}
+.slot-x{all:unset;position:absolute;right:2%;top:2%;width:32px;height:32px;border-radius:999px;background:var(--brown);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.slot-x svg{width:14px;height:14px}
+.slot-x:focus-visible{outline:2px solid #FFFFFF;outline-offset:-4px}
+.boxvis-cap{margin:16px 6px 2px;display:flex;justify-content:space-between;align-items:baseline;font-weight:650}
+.boxvis-cap>span{font-variant-numeric:tabular-nums}
+.boxb h3{margin:0;font-size:clamp(36px,3.4cqw,52px);font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:.9}
+.boxb-intro{margin:12px 0 0;color:var(--ink2);font-size:16px;line-height:1.5}
+.sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px;border:0;padding:0}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt-face{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:12px 18px;border-radius:18px;border:1.5px solid #E4D2C2;font-weight:600;transition:background-color .25s,border-color .25s,color .25s}
+.opt-face small{font-weight:500;font-variant-numeric:tabular-nums;opacity:.85}
+.opt:hover .opt-face{border-color:var(--brown)}
+.opt input:checked+.opt-face{background:var(--brown);border-color:var(--brown);color:#FFFFFF}
+.opt input:focus-visible+.opt-face{outline:2px solid var(--brown);outline-offset:3px}
+.opt input:disabled+.opt-face{opacity:.45;cursor:not-allowed}
+.flavs{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column}
+.flav-row{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #F1E5DA}
+.flav-row img{width:56px;height:56px;object-fit:contain;flex:none}
+.flav-row>span{flex:1;font-weight:600}
+.boxstatus{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.boxstatus p{margin:0;font-size:15px;color:var(--ink2)}
+.boxstatus p.warn{color:#A1281E;font-weight:600}
+.linkbtn{all:unset;cursor:pointer;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--brown)}
+.linkbtn:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+.big-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:58px;border-radius:100px;background:var(--brown);color:#FFFFFF;font-size:17px;font-weight:650;cursor:pointer;margin-top:18px;transition:background-color .25s,transform .3s cubic-bezier(.16,1,.3,1)}
+.big-btn:hover{background:#2E1911}
+.big-btn:active{transform:scale(.985)}
+.big-btn:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.big-btn[disabled]{background:#B8A398;cursor:not-allowed}
+.ghost-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:100px;font-size:16px;font-weight:600;cursor:pointer;color:var(--brown);margin-top:8px}
+.ghost-btn:hover{background:#F8E9DA}
+.ghost-btn:focus-visible{outline:2px solid var(--brown)}
+.preorder{margin-top:28px;padding:22px 24px;border-radius:24px;background:#FCF5EB}
+.preorder strong{display:block;font-size:17px}
+.preorder p{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--ink2)}
+/* ============ customise sheet ============ */
+.scrim{position:fixed;inset:0;background:rgba(46,25,17,.48);z-index:79;animation:fade .35s ease both}
+@keyframes fade{from{opacity:0}}
+.sheet{position:fixed;z-index:80;left:50%;top:50%;width:min(960px,calc(100vw - 48px));max-height:calc(100vh - 48px);transform:translate(-50%,-50%);background:#FFFFFF;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);animation:sheetIn .5s cubic-bezier(.16,1,.3,1) both}
+@keyframes sheetIn{from{opacity:0;transform:translate(-50%,-46%) scale(.98)}}
+.sheet-img{background:#F8C7A5;min-height:100%}
+.sheet-img img{width:100%;height:100%;object-fit:cover;display:block}
+.sheet-body{display:flex;flex-direction:column;max-height:calc(100vh - 48px);overflow:auto}
+.sheet-scroll{padding:36px 36px 8px}
+.sheet-close{all:unset;position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:999px;background:#FFFFFF;color:var(--brown);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3}
+.sheet-close:hover{background:#FCF5EB}
+.sheet-close:focus-visible{outline:2px solid var(--brown)}
+.sheet h3{margin:0;font-size:clamp(38px,3.6cqw,54px);font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:.9;padding-right:44px}
+.sheet .base{margin:10px 0 0;color:var(--ink2);font-size:16px}
+.fs{border:0;margin:28px 0 0;padding:0;min-width:0}
+.fs legend{padding:0;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7A5646;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips .opt-face{min-height:48px;padding:10px 16px;border-radius:999px;font-size:15px}
+.fs-note{margin:10px 0 0;font-size:13px;color:#7A5646}
+.sheet-foot{position:sticky;bottom:0;background:#FFFFFF;padding:16px 36px 28px;border-top:1px solid #F1E5DA;margin-top:auto}
+.sheet-total{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sheet-total .sum{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.sheet-total .sum small{display:block;font-size:13px;font-weight:500;color:#7A5646}
+/* ============ bag button, drawer, toast ============ */
+.bag{all:unset;box-sizing:border-box;position:fixed;z-index:45;top:16px;right:20px;width:56px;height:56px;border-radius:999px;background:var(--brown);color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 30px -18px rgba(73,41,29,.55);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.bag:hover{transform:translateY(-1px) scale(1.04)}
+.bag:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+.bag-count{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:#F1D9BF;color:var(--brown);font-size:12px;font-weight:750;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;border:2px solid var(--peach)}
+.bump0{animation:bumpA .55s cubic-bezier(.34,1.56,.64,1)}
+.bump1{animation:bumpB .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bumpA{40%{transform:scale(1.35)}}
+@keyframes bumpB{40%{transform:scale(1.35)}}
+.drawer{position:fixed;z-index:72;top:0;right:0;bottom:0;width:min(460px,100%);background:#FFFFFF;display:flex;flex-direction:column;animation:drawerIn .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes drawerIn{from{transform:translateX(100%)}}
+.drawer-scrim{z-index:71}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:24px 20px 18px 28px}
+.drawer-head h2{margin:0;font-size:40px;font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:.9}
+.drawer-head h2>span{font-size:18px;font-weight:600;font-stretch:100%;text-transform:none;color:#7A5646;margin-left:6px}
+.icon-btn{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--brown)}
+.icon-btn:hover{background:#FCF5EB}
+.icon-btn:focus-visible{outline:2px solid var(--brown)}
+.drawer-list{flex:1;overflow:auto;padding:0 28px;list-style:none;margin:0}
+.line{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid #F1E5DA;animation:enter .5s cubic-bezier(.16,1,.3,1) both}
+.line>img{width:76px;height:76px;border-radius:18px;object-fit:cover}
+.line-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.line-name{font-weight:700;font-size:16px;line-height:1.25}
+.line-total{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.line-details{list-style:none;margin:6px 0 0;padding:0;font-size:14px;line-height:1.45;color:#6B4A3C}
+.line-unit{margin:4px 0 0;font-size:13px;color:#7A5646;font-variant-numeric:tabular-nums}
+.line-actions{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.line-actions .linkbtn{font-size:14px}
+.line-actions .step{height:40px}
+.line-actions .step button{width:36px;height:36px}
+.drawer-foot{padding:20px 28px 24px;background:#FCF5EB}
+.sumrow{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0;font-variant-numeric:tabular-nums}
+.sumrow.muted{color:#6B4A3C}
+.sumrow.total{font-size:20px;font-weight:750;padding-top:10px;margin-top:6px;border-top:1px solid #EBDCCD}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 40px 80px}
+.empty img{width:120px;height:120px;opacity:.9}
+.empty h3{margin:20px 0 0;font-size:34px;font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:.95}
+.empty p{margin:10px 0 0;color:var(--ink2);line-height:1.5;max-width:30ch}
+.empty .big-btn{width:auto;padding:0 28px;margin-top:24px}
+.toast{position:fixed;z-index:90;left:16px;right:16px;bottom:28px;margin:0 auto;width:fit-content;display:flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;border-radius:999px;background:var(--brown);color:#FFFFFF;font-size:15px;font-weight:600;box-shadow:0 18px 40px -20px rgba(46,25,17,.6);animation:toastIn .5s cubic-bezier(.16,1,.3,1) both}
+.toast .tick{width:32px;height:32px;border-radius:999px;background:#F1D9BF;color:var(--brown);display:flex;align-items:center;justify-content:center;flex:none}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px)}}
+/* ============ checkout ============ */
+.co{position:fixed;inset:0;z-index:60;background:#FFFFFF;overflow:auto;animation:fade .4s ease both}
+.co-in{max-width:1180px;margin:0 auto;padding:20px 32px 96px}
+.co-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 20px}
+.co-top img{width:54px;height:54px;display:block}
+.co-top .back{margin-right:-12px}
+.proto{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-radius:20px;background:#FCEBDD;color:var(--brown);font-size:15px;line-height:1.45}
+.proto svg{flex:none;margin-top:2px}
+.proto-body{flex:1}
+.proto strong{font-weight:700}
+.switch{display:inline-flex;align-items:center;gap:10px;margin-top:10px;cursor:pointer;font-weight:600}
+.switch input{width:20px;height:20px;accent-color:#49291D;margin:0}
+.co h1{margin:36px 0 0;font-size:clamp(48px,6cqw,84px);font-weight:800;font-stretch:75%;text-transform:uppercase;line-height:.88}
+.co-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;margin-top:36px;align-items:start}
+.co-sec+.co-sec{margin-top:40px}
+.co-sec h2{margin:0 0 18px;font-size:28px;font-weight:800;font-stretch:78%;text-transform:uppercase;line-height:1}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 16px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.wide{grid-column:1/-1}
+.field label{font-size:14px;font-weight:650}
+.field label small{font-weight:500;color:#7A5646}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;color:var(--brown);background:#FFFFFF;border:1.5px solid #E4D2C2;border-radius:14px;height:52px;padding:0 16px;box-sizing:border-box;width:100%;transition:border-color .2s,box-shadow .2s}
+.field textarea{height:auto;min-height:104px;padding:14px 16px;resize:vertical;line-height:1.45}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--brown);box-shadow:0 0 0 3px rgba(73,41,29,.14)}
+.field.bad input,.field.bad select{border-color:#B3261E}
+.err{font-size:13.5px;color:#A1281E;font-weight:600}
+.timefs{border:0;padding:0;margin:18px 0 0;min-width:0}
+.timefs legend{padding:0;font-size:14px;font-weight:650;margin-bottom:8px}
+.times{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.times .opt-face{justify-content:center;min-height:46px;padding:8px 4px;border-radius:14px;font-size:15px;font-variant-numeric:tabular-nums}
+.timefs.bad .opt-face{border-color:#E8B4AE}
+.timefs .err{display:block;margin-top:8px}
+.ful{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ful .opt-face{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-height:84px;padding:16px 18px;border-radius:20px}
+.ful .opt-face small{font-weight:500;opacity:.9}
+.note{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:#FCF5EB;font-size:14.5px;line-height:1.5;color:#5C3A2B}
+.note strong{color:var(--brown)}
+.co-sum{position:sticky;top:20px;background:#FCF5EB;border-radius:28px;padding:28px}
+.co-sum h2{margin:0 0 8px;font-size:28px;font-weight:800;font-stretch:78%;text-transform:uppercase}
+.mini{list-style:none;margin:0 0 14px;padding:0}
+.mini li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid #EBDCCD;align-items:start}
+.mini img{width:52px;height:52px;border-radius:14px;object-fit:cover}
+.mini b{display:block;font-size:15px;line-height:1.25}
+.mini .det{display:block;font-size:13px;line-height:1.4;color:#6B4A3C;margin-top:2px}
+.mini em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.alert{margin-top:16px;padding:14px 16px;border-radius:16px;background:#FBE4E1;color:#8E1F15;font-size:14.5px;line-height:1.45;font-weight:600}
+.fine{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:#6B4A3C;text-align:center}
+.spin{width:18px;height:18px;border-radius:999px;border:2px solid rgba(255,255,255,.35);border-top-color:#FFFFFF;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* confirmation */
+.done{max-width:760px;margin:40px auto 0;text-align:center}
+.done-badge{width:84px;height:84px;margin:0 auto;border-radius:999px;background:var(--brown);color:#F1D9BF;display:flex;align-items:center;justify-content:center;animation:pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.done-badge svg{width:36px;height:36px}
+.done h1{margin:28px auto 0;max-width:14ch}
+.done-lead{margin:16px auto 0;font-size:18px;line-height:1.5;color:var(--ink2);max-width:46ch}
+.ordno{display:inline-flex;gap:10px;align-items:center;margin-top:24px;padding:10px 20px;border-radius:999px;background:#FCF5EB;font-weight:700;font-variant-numeric:tabular-nums}
+.done-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px;text-align:left}
+.done-card{background:#FCF5EB;border-radius:24px;padding:22px 24px}
+.done-card.wide{grid-column:1/-1}
+.done-card h2{margin:0 0 10px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7A5646}
+.done-card p{margin:0;line-height:1.55}
+.done .big-btn{width:auto;display:inline-flex;padding:0 32px;margin-top:32px}
+/* ============ responsive: page ============ */
+@container momo (max-width:1080px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container momo (max-width:860px){
+ .nav{padding-right:88px}
+ .cats{grid-template-columns:minmax(0,1fr)}
+ .more{grid-template-columns:minmax(0,1fr)}
+ .boxb{grid-template-columns:minmax(0,1fr);gap:28px}
+ .boxvis{position:static}
+}
+@container (max-width:150px){.card .shop-btn{justify-content:center;padding:4px 10px}.card .shop-btn .plus{display:none}}
+@container momo (max-width:720px){
+ .nav{padding-right:76px}
+ .shop{padding:56px 18px 96px}
+ .shop-wrap{margin-top:40px}
+ .cat{min-height:400px;padding:28px;border-radius:30px}
+ .art-cup{height:80%;right:2%}
+ .tabs{justify-content:flex-start;overflow-x:auto;gap:12px;margin:8px -18px 32px;padding:4px 18px;scroll-snap-type:x mandatory}
+ .tab{width:104px;flex:none;scroll-snap-align:start}
+ .tab-shape{width:96px;height:96px;padding:5px}
+ .tab-label{font-size:12px}
+ .shop-title{font-size:clamp(38px,12cqw,56px)}
+ .shop-sub{font-size:16px}
+ .cat-name{font-size:clamp(44px,14cqw,60px)}
+ .cat-meta{max-width:60%;font-size:15px}
+ .cat-matcha .art-cup{height:68%;right:-6%;bottom:-5%}
+ .cat-go{height:48px;font-size:15px}
+ .cat-go .chip{width:36px;height:36px}
+ .grid{gap:28px 12px}
+ .card-img{border-radius:22px}
+ .card-body{padding:12px 2px 0;flex:1;display:flex;flex-direction:column}
+ .card-cat{font-size:11.5px}
+ .card h3{font-size:18px;line-height:1.15;min-height:2.3em}
+ .card-foot{flex-direction:column;align-items:stretch;gap:10px;margin-top:auto;padding-top:8px}
+ .card{container-type:inline-size}
+ .price{font-size:17px}
+ .foot-actions{flex-direction:column;align-items:stretch;gap:8px;width:100%}
+ .card .step{width:100%;justify-content:space-between;height:40px;box-sizing:border-box}
+ .card .step button{width:38px;height:38px}
+ .shop-btn{width:100%;justify-content:space-between;height:44px;padding:4px 4px 4px 16px;font-size:14px;gap:6px}
+ .shop-btn .plus{width:36px;height:36px}
+ .card .step button{width:40px;height:40px}
+ .card .step{height:44px}
+ .sizes .opt-face{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;white-space:nowrap;padding:10px 16px;min-height:64px}
+ .boxpaper{padding:16px;gap:12px}
+ .slot-x{width:40px;height:40px;right:-2%;top:-2%}
+ .flav-row img{width:48px;height:48px}
+ .more-item img{width:76px;height:76px}
+ .more-text strong{font-size:21px}
+}
+/* ============ overlays (outside the page container, so: media queries) ============ */
+.momo-ov{--peach:#F8C7A5;--cream:#FCF5EB;--brown:#49291D;--ink2:#5C3A2B;font-family:"Bricolage Grotesque",ui-sans-serif,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;color:#49291D}
+.momo-ov ::selection{background:#49291D;color:#FCF5EB}
+.co h1{font-size:clamp(48px,6vw,84px)}
+@media (max-width:1080px){
+ .times{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .co-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+ .co-sum{position:static}
+}
+@media (max-width:860px){
+ .sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:92vh;transform:none;border-radius:28px 28px 0 0;grid-template-columns:minmax(0,1fr);overflow:auto;animation:sheetUp .5s cubic-bezier(.16,1,.3,1) both}
+ .sheet-img{height:260px;min-height:0}
+ .sheet-body{max-height:none;overflow:visible}
+}
+@keyframes sheetUp{from{transform:translateY(100%)}}
+@media (max-width:720px){
+ .bag{top:12px;right:14px;width:52px;height:52px}
+ .sheet-scroll{padding:28px 20px 8px}
+ .sheet-foot{padding:14px 20px 20px}
+ .co-in{padding:16px 18px 80px}
+ .fields{grid-template-columns:minmax(0,1fr)}
+ .ful{grid-template-columns:minmax(0,1fr)}
+ .times{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .co-sum{padding:22px 18px}
+ .done-grid{grid-template-columns:minmax(0,1fr)}
+ .drawer-list,.drawer-head{padding-left:20px;padding-right:20px}
+ .line-actions .step{height:44px}
+ .line-actions .step button{width:40px;height:40px}
+ .drawer-foot{padding:18px 20px 22px}
+}
+@media (prefers-reduced-motion:reduce){
+ .momo-ov *,.momo-ov *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}
+
+/* ============ OVER ONS (concept 2, playful & personal) ============ */
+
+.ap-about{background:#F8C7A5;padding:0 72px 140px;position:relative}
+.ap-hand{font-family:"Gaegu","Bricolage Grotesque",cursive;font-weight:700}
+/* sticker that straddles the white/peach edge */
+.ap-edge-sticker{position:absolute;right:9%;top:-92px;width:190px;z-index:3}
+.ap-sticker{display:block;background:#FFFFFF;padding:10px 10px 14px;border-radius:14px;box-shadow:0 18px 34px -22px rgba(73,41,29,.55);transition:transform .7s cubic-bezier(.34,1.56,.64,1),box-shadow .5s}
+.ap-sticker img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.ap-drop.on:hover{transform:rotate(0deg) translateY(-6px) scale(1.03)}
+.ap-drop.on:hover .ap-sticker{box-shadow:0 28px 42px -24px rgba(73,41,29,.6)}
+.ap-drop{opacity:0;transform:translateY(-40px) rotate(var(--r0,-14deg)) scale(.9);transition:opacity .6s ease,transform 1s cubic-bezier(.34,1.56,.64,1)}
+.ap-drop.on{opacity:1;transform:rotate(var(--r,0deg))}
+.ap-p-head{text-align:center;padding-top:72px;position:relative}
+.ap-p-head h2{margin:0;line-height:.9}
+.ap-p-head .ap-caps{display:block;font-size:clamp(64px,8.4cqw,128px);font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em}
+.ap-p-head .ap-script{display:inline-block;position:relative;font-size:clamp(84px,11cqw,170px);line-height:.8;margin-top:-.06em;transform:rotate(-3deg)}
+.ap-caps>span,.ap-script>.ap-w{display:inline-block;opacity:0;transform:translateY(40%) rotate(4deg);transition:opacity .7s ease,transform 1s cubic-bezier(.34,1.56,.64,1)}
+.on .ap-caps>span,.on .ap-script>.ap-w{opacity:1;transform:none}
+.on .ap-script>.ap-w{transition-delay:.22s}
+.ap-smile{position:absolute;left:4%;right:2%;bottom:-.28em;height:.42em;overflow:visible}
+.ap-smile path,.ap-trail path{fill:none;stroke:#49291D;stroke-linecap:round}
+.ap-smile path{stroke-width:7;stroke-dasharray:640;stroke-dashoffset:640;transition:stroke-dashoffset 1.3s cubic-bezier(.65,0,.35,1) .55s}
+.on .ap-smile path{stroke-dashoffset:0}
+.ap-doodle-heart{position:absolute;width:.42em;height:.42em;right:-.38em;top:-.22em;color:#49291D;transform:rotate(14deg) scale(0);transition:transform .7s cubic-bezier(.34,1.56,.64,1) 1.2s}
+.on .ap-doodle-heart{transform:rotate(14deg) scale(1);animation:beat 2.4s ease-in-out 2.2s infinite}
+@keyframes beat{0%,100%{transform:rotate(14deg) scale(1)}12%{transform:rotate(14deg) scale(1.18)}24%{transform:rotate(14deg) scale(1)}}
+/* story */
+.ap-story{position:relative;max-width:1180px;margin:110px auto 0;display:grid;gap:96px}
+.ap-trail{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.ap-trail path{stroke-width:2.5;stroke-dasharray:2 11;opacity:.55;vector-effect:non-scaling-stroke}
+.ap-trail .ap-mask{stroke:#F8C7A5;stroke-width:10;stroke-dasharray:3400;stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 3.2s cubic-bezier(.65,0,.35,1) .3s}
+.ap-story.on .ap-trail .ap-mask{stroke-dashoffset:-3400}
+.ap-beat{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center}
+.ap-beat.ap-flip{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.ap-beat.ap-flip .ap-pics{order:2}
+.ap-pics{position:relative;min-height:380px}
+.ap-pics>.ap-drop{position:absolute;display:block}
+.ap-pics .ap-sticker{width:100%;box-sizing:border-box}
+.ap-s1{left:12%;top:0;width:58%;--r:-5deg;--r0:-18deg}
+.ap-s2{left:6%;top:6%;width:48%;--r:-6deg;--r0:-20deg}
+.ap-s3{left:44%;top:22%;width:46%;--r:5deg;--r0:16deg;transition-delay:.15s}
+.ap-s4{left:16%;top:0;width:66%;--r:3deg;--r0:14deg}
+.ap-pics .ap-ck{position:absolute;width:30%;right:2%;bottom:-6%;opacity:0;transform:scale(.4) rotate(-60deg);transition:opacity .6s ease .35s,transform 1.2s cubic-bezier(.34,1.56,.64,1) .35s}
+.ap-beat.on .ap-ck{opacity:1;transform:rotate(-14deg)}
+.ap-pics .ap-ck img{width:100%;display:block;filter:drop-shadow(0 14px 18px rgba(73,41,29,.2))}
+.ap-note{position:absolute;font-size:30px;line-height:1;color:#49291D;white-space:nowrap;transform:rotate(-6deg)}
+.ap-note svg{display:block;margin-top:4px}
+.ap-n1{right:-4%;top:-6%}
+.ap-n2{left:-6%;top:-10%;transform:rotate(-5deg)}
+.ap-n3{right:0;top:-8%;transform:rotate(-4deg)}
+.ap-txt{max-width:30rem}
+.ap-txt p{margin:0;font-size:21px;line-height:1.55;text-wrap:pretty}
+.ap-beat.ap-big .ap-txt p{font-size:clamp(26px,2.3cqw,34px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.ap-rise{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1) .15s,transform .9s cubic-bezier(.16,1,.3,1) .15s}
+.on .ap-rise{opacity:1;transform:none}
+.ap-cta-row{display:flex;align-items:center;gap:18px;margin-top:36px;flex-wrap:wrap}
+.ap-cta-row .ap-hand{font-size:28px;transform:rotate(-4deg);display:inline-flex;align-items:center;gap:6px}
+.ap-wiggle{display:inline-block;animation:wig 3.2s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@container momo (max-width:1000px){
+ .ap-about{padding:0 40px 112px}
+ .ap-beat,.ap-beat.ap-flip{grid-template-columns:minmax(0,1fr);gap:40px}
+ .ap-beat.ap-flip .ap-pics{order:0}
+ .ap-pics{min-height:340px;max-width:520px}
+ .ap-trail{display:none}
+ .ap-edge-sticker{width:150px;top:-74px;right:6%}
+}
+@container momo (max-width:600px){
+ .ap-about{padding:0 20px 88px}
+ .ap-p-head{padding-top:44px}
+ .ap-story{margin-top:72px;gap:72px}
+ .ap-pics{min-height:280px}
+ .ap-txt p{font-size:18px}
+ .ap-note{font-size:24px}
+ .ap-edge-sticker{width:120px;top:-60px}
+}
+.ap-cta-row .ap-hand{order:-1}
+.ap-cta-row .ap-hand svg{transform:scaleX(1)}
+
+@container momo (max-width:600px){
+ .ap-p-head .ap-caps{font-size:20cqw}
+ .ap-p-head .ap-script{font-size:17cqw;letter-spacing:-.02em;white-space:nowrap;margin-top:.12em}
+ .ap-p-head .ap-smile{bottom:-.34em}
+ .ap-doodle-heart{right:-.26em;top:-.3em}
+ .ap-n1{right:2%;top:-12%}
+ .ap-n2{left:2%;top:-12%}
+ .ap-n3{right:2%;top:-12%}
+ .ap-pics{min-height:250px}
+}
+
+.ap-heart{display:inline-block;width:.95em;height:.88em;vertical-align:-.08em;color:#49291D;margin-left:.1em}
+.ap-cta{display:inline-flex;align-items:center;gap:14px;height:56px;padding:6px 6px 6px 26px;box-sizing:border-box;border-radius:100px;background:#49291D;color:#FFFFFF;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .3s}
+.ap-cta:hover{color:#FFFFFF;background:#2E1911}
+.ap-chip{width:44px;height:44px;border-radius:999px;background:#F1D9BF;color:#49291D;display:inline-flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.ap-chip svg{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.ap-cta:hover .ap-chip{transform:scale(1.06)}
+.ap-cta:hover .ap-chip svg{transform:rotate(45deg)}
+.ap-about{scroll-margin-top:12px}
+@media (prefers-reduced-motion:reduce){
+ .ap-about *,.ap-about *::before,.ap-about *::after{animation:none!important;transition:none!important}
+ .ap-about .ap-drop,.ap-about .ap-rise,.ap-about .ap-ck,.ap-about .ap-caps>span,.ap-about .ap-script>.ap-w{opacity:1!important}
+ .ap-about .ap-caps>span,.ap-about .ap-script>.ap-w,.ap-about .ap-rise{transform:none!important}
+ .ap-about .ap-drop{transform:rotate(var(--r,0deg))!important}
+ .ap-about .ap-smile path{stroke-dashoffset:0!important}
+ .ap-about .ap-trail .ap-mask{stroke-dashoffset:-3400!important}
+ .ap-about .ap-doodle-heart{transform:rotate(14deg) scale(1)!important}
+}
+
+/* ============ FOOTER ============ */
+.ft-wrap{background:#F8C7A5}
+.ft{position:relative;background:#49291D;color:#FCF5EB;border-radius:48px 48px 0 0;padding:96px 72px 0;scroll-margin-top:12px}
+.ft a{color:inherit}
+.ft-top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:48px;max-width:1296px;margin:0 auto}
+.ft-kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F8C7A5;margin:0 0 22px}
+.ft-kick::before{content:"";width:8px;height:8px;border-radius:50%;background:#758B36;box-shadow:0 0 0 4px rgba(117,139,54,.25)}
+.ft h2{margin:0;font-size:clamp(48px,6.2cqw,96px);line-height:.92;font-weight:800;font-stretch:75%;letter-spacing:-.01em;text-transform:uppercase;max-width:11ch;text-wrap:balance}
+.ft h2 em{font-style:normal;color:#F8C7A5}
+.ft-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.ft-wa{display:inline-flex;align-items:center;gap:14px;height:56px;padding:6px 6px 6px 24px;box-sizing:border-box;border-radius:100px;background:#F8C7A5;color:#49291D!important;font-size:17px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .3s}
+.ft-wa .ico{display:inline-flex;margin-right:-4px}
+.ft-wa .chip{width:44px;height:44px;border-radius:50%;background:#49291D;color:#FCF5EB;display:inline-flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.ft-wa .chip svg{transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.ft-wa:hover{background:#FCF5EB}
+.ft-wa:hover .chip{transform:scale(1.06)}
+.ft-wa:hover .chip svg{transform:rotate(45deg)}
+.ft-ghost{display:inline-flex;align-items:center;height:56px;padding:0 26px;box-sizing:border-box;border-radius:100px;border:1.5px solid rgba(252,245,235,.35);background:none;color:#FCF5EB;font:inherit;font-size:17px;font-weight:600;cursor:pointer;white-space:nowrap;text-decoration:none;transition:border-color .3s,background-color .3s}
+.ft-ghost:hover{border-color:#FCF5EB;background:rgba(252,245,235,.06)}
+.ft-ck{width:clamp(150px,15cqw,220px);aspect-ratio:1;position:relative;margin-bottom:-8px}
+.ft-ck img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35));animation:ftspin 38s linear infinite}
+.ft-ck .ft-tag{position:absolute;left:-22%;top:-4%;font-family:"Gaegu","Bricolage Grotesque",cursive;font-weight:700;font-size:28px;color:#F8C7A5;transform:rotate(-10deg);white-space:nowrap}
+@keyframes ftspin{to{transform:rotate(360deg)}}
+.ft-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;max-width:1296px;margin:88px auto 0;padding-top:40px;border-top:1px solid rgba(252,245,235,.16)}
+.ft-col h3{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F8C7A5}
+.ft-col p{margin:0;font-size:17px;line-height:1.55;color:rgba(252,245,235,.86)}
+.ft-col p+p{margin-top:10px}
+.ft-col .ft-big{font-size:22px;font-weight:600;color:#FCF5EB;letter-spacing:-.01em}
+.ft-col ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ft-col li a,.ft-col li button{display:inline-flex;align-items:center;min-height:36px;padding:0;background:none;border:0;color:rgba(252,245,235,.86);font:inherit;font-size:17px;text-align:left;text-decoration:none;cursor:pointer;background-image:linear-gradient(#F8C7A5,#F8C7A5);background-size:0 1.5px;background-repeat:no-repeat;background-position:0 calc(50% + .75em);transition:color .25s,background-size .35s cubic-bezier(.16,1,.3,1)}
+.ft-col li a:hover,.ft-col li button:hover{color:#FCF5EB;background-size:100% 1.5px}
+.ft-col .ft-tel{white-space:nowrap;font-size:22px;font-weight:600;color:#FCF5EB;text-decoration:none;border-bottom:1.5px solid rgba(248,199,165,.5);transition:border-color .25s}
+.ft-col .ft-tel:hover{border-color:#F8C7A5}
+.ft-word{position:relative;margin:72px 0 0;user-select:none;pointer-events:none;line-height:0}
+.ft-word span{display:block}
+.ft-word svg{display:block;width:100%;height:auto;overflow:visible}
+.ft-word text{font-family:"Bricolage Grotesque",ui-sans-serif,sans-serif;font-size:196px;font-weight:800;font-stretch:75%;fill:#F8C7A5}
+@supports (animation-timeline:view()){
+ .ft-word span{animation:ftrise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ @keyframes ftrise{from{transform:translateY(30%);opacity:.25}to{transform:none;opacity:1}}
+}
+.ft-bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1296px;margin:0 auto;padding:22px 0 26px;font-size:14px;color:rgba(252,245,235,.7)}
+.ft-bar .ft-logo{display:inline-flex;align-items:center;gap:12px}
+.ft-bar .ft-logo img{width:44px;height:44px;border-radius:50%;background:#FCF5EB;padding:3px;box-sizing:border-box}
+.ft-up{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:600;color:#FCF5EB}
+.ft-up span{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(252,245,235,.35);display:inline-flex;align-items:center;justify-content:center;transition:transform .4s cubic-bezier(.16,1,.3,1),border-color .25s}
+.ft-up:hover span{transform:translateY(-3px);border-color:#FCF5EB}
+.ft a:focus-visible,.ft button:focus-visible{outline:2px solid #F8C7A5;outline-offset:3px;border-radius:8px}
+@container momo (max-width:1000px){
+ .ft{padding:80px 40px 0;border-radius:40px 40px 0 0}
+ .ft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 32px;margin-top:64px}
+ .ft-word{margin-top:56px}
+}
+@container momo (max-width:600px){
+ .ft{padding:64px 20px 0;border-radius:32px 32px 0 0}
+ .ft-top{grid-template-columns:minmax(0,1fr);gap:0}
+ .ft-ck{position:absolute;right:76px;top:-112px;width:88px;margin:0}
+ .ft-ck .ft-tag{display:none}
+ .ft-kick{margin-bottom:18px}
+ .ft h2{font-size:clamp(40px,13cqw,58px);max-width:9ch;padding-right:0}
+ .ft-ctas{flex-direction:column;align-items:stretch;margin-top:32px}
+ .ft-wa{justify-content:space-between;width:100%;gap:8px;padding-left:18px;font-size:16px}
+ .ft-wa .ico{margin-right:0}
+ .ft-ghost{justify-content:center;width:100%}
+ .ft-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px;margin-top:48px;padding-top:32px}
+ .ft-col p,.ft-col li a,.ft-col li button{font-size:16px}
+ .ft-col .ft-big,.ft-col .ft-tel{font-size:18px}
+ .ft-col.ft-wide{grid-column:1/-1}
+ .ft-word{margin-top:44px}
+ .ft-bar{flex-direction:column-reverse;align-items:flex-start;gap:14px;padding:18px 0 24px}
+}
+@media (prefers-reduced-motion:reduce){
+ .ft-ck img,.ft-word span{animation:none!important}
+ .ft *{transition:none!important}
+}
+
+/* ============ HERO -> MENU: rising menu card ============ */
+.shop{--mk:0;position:relative;margin-inline:calc((1 - var(--mk)) * 14px);border-radius:calc((1 - var(--mk)) * 44px) calc((1 - var(--mk)) * 44px) 0 0;
+ box-shadow:0 -22px 44px -34px rgba(73,41,29,calc(.45 * (1 - var(--mk))))}
+.shop::before{content:"";position:absolute;left:50%;top:16px;width:46px;height:5px;margin-left:-23px;border-radius:9px;background:#F1D9BF;opacity:calc(1 - var(--mk))}
+@container momo (max-width:600px){
+ .shop{margin-inline:calc((1 - var(--mk)) * 8px);border-radius:calc((1 - var(--mk)) * 28px) calc((1 - var(--mk)) * 28px) 0 0}
+ .shop::before{top:12px;width:38px;height:4px;margin-left:-19px}
+}
+
+/* ============ MENU -> OVER ONS: cookie marquee ============ */
+.mq{position:relative;flex:none;background:#FFFFFF;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;
+ --fs:clamp(120px,14.6cqw,224px);--ck:calc(var(--fs) * 1.62);padding:calc(var(--fs) * .14) 0 calc(var(--fs) * .42)}
+.shop{padding-bottom:40px}
+.mq-track{grid-area:1/1;justify-self:start;display:flex;width:max-content;white-space:nowrap;align-self:center;
+ font-size:var(--fs);line-height:.84;font-weight:800;font-stretch:75%;font-variation-settings:"opsz" 96;text-transform:uppercase;letter-spacing:-.01em;color:var(--brown);
+ animation:mq-run var(--dur,64s) linear infinite;will-change:transform;user-select:none}
+.mq-g{display:block;padding-top:.06em}
+.mq-g i{font-style:normal;display:inline-block;margin:0 .24em;transform:translateY(-.04em)}
+@keyframes mq-run{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.mq-ck{grid-area:1/1;position:relative;z-index:2;width:var(--ck);aspect-ratio:855/900;pointer-events:none}
+.mq-shadow{position:absolute;left:8%;right:8%;bottom:-14%;height:44%;
+ background:radial-gradient(50% 50% at 50% 50%,rgba(73,41,29,.42),rgba(73,41,29,.18) 55%,transparent 75%);filter:blur(14px);
+ animation:mq-shadow 6.5s ease-in-out infinite alternate}
+.mq-glow{position:absolute;inset:6% 6% -2%;background:url(assets/c-lotus-900.webp) center/contain no-repeat;filter:blur(34px) brightness(.55) saturate(1.3);opacity:.38;transform:translateY(9%) scaleY(.82);
+ animation:mq-glow 6.5s ease-in-out infinite alternate}
+.mq-float{position:absolute;inset:0;animation:mq-float 6.5s ease-in-out infinite alternate}
+.mq-float img{width:100%;height:100%;object-fit:contain;display:block;animation:mq-turn 13s ease-in-out infinite alternate}
+@keyframes mq-float{from{transform:translateY(-3.2%)}to{transform:translateY(2.4%)}}
+@keyframes mq-turn{from{transform:rotate(-5deg)}to{transform:rotate(4deg)}}
+@keyframes mq-shadow{from{transform:scale(.84);opacity:.6}to{transform:scale(1.04);opacity:1}}
+@keyframes mq-glow{from{transform:translateY(12%) scaleY(.8) scale(.92);opacity:.26}to{transform:translateY(8%) scaleY(.82);opacity:.4}}
+.mq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@container momo (max-width:1000px){.mq{--fs:clamp(96px,15.5cqw,150px)}.mq-track{--dur:48s}}
+@container momo (max-width:600px){.shop{padding-bottom:28px}.mq{--fs:clamp(64px,22cqw,104px);--ck:calc(var(--fs) * 1.72)}.mq-track{--dur:34s}.mq-glow{filter:blur(22px) brightness(.55) saturate(1.3)}.mq-shadow{filter:blur(10px)}}
+@media (prefers-reduced-motion:reduce){
+ .mq-track,.mq-float,.mq-float img,.mq-shadow,.mq-glow{animation:none!important}
+ .mq-track{transform:translateX(-12%)}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="momo-template">
+<div class="momo" id="top">
+<header class="nav">
+<a class="brand" href="#top" aria-label="Momo Café, naar home"><img src="assets/logo-brown.webp" alt=""></a>
+<div class="capsule">
+<nav class="links" aria-label="Hoofdmenu">
+<a href="#top" aria-current="page">Home</a>
+<a href="#menu">Menu</a>
+<a href="#over-ons">Over ons</a>
+<a href="#contact">Contact</a>
+</nav>
+<span class="sep" aria-hidden="true"></span>
+<span class="hours"><span class="h-long">Afhalen in Made · </span>17:00–01:00</span>
+<a class="pill" href="https://wa.me/31683520326" target="_blank" rel="noopener">Bestel nu<span class="chip"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<button class="burger" type="button" aria-label="{{menuLabel}}" aria-expanded="{{menuExpanded}}" onClick="{{toggleMenu}}">
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></sc-if>
+<sc-if value="{{menuClosed}}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 6.5h11M3.5 11.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></sc-if>
+</button>
+</div>
+</header>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+<nav class="panel" aria-label="Mobiel menu">
+<a href="#top" onClick="{{closeMenu}}">Home</a>
+<a href="#menu" onClick="{{closeMenu}}">Menu</a>
+<a href="#over-ons" onClick="{{closeMenu}}">Over ons</a>
+<a href="#contact" onClick="{{closeMenu}}">Contact</a>
+<a class="panel-cta" href="https://wa.me/31683520326" target="_blank" rel="noopener">Bestel nu<span class="chip"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<p>Made, bij Breda en Oosterhout · dagelijks afhalen 17:00–01:00</p>
+</nav>
+</sc-if>
+<section class="hero" aria-label="Momo Café">
+<h1 class="vh">Momo Café: matcha, cookies en specials in Made</h1>
+<div class="stage">
+<sc-for list="{{slides}}" as="s" hint-placeholder-count="1">
+<div class="{{s.cls}}" aria-hidden="{{s.hidden}}">
+<div class="words" style="{{s.fs}}" aria-hidden="true">
+<span class="row r1"><span>{{s.word}}</span></span>
+<span class="row r2"><span>{{s.word}}</span></span>
+<span class="row r3"><span>{{s.word}}</span></span>
+</div>
+<sc-for list="{{s.back}}" as="c" hint-placeholder-count="4">
+<div class="{{c.cls}}" style="{{c.pos}}"><div class="ck-in" style="{{c.anim}}"><img src="{{c.src}}" alt="" style="{{c.img}}"></div></div>
+</sc-for>
+<div class="shadow"></div>
+<div class="cupwrap"><img src="{{s.cup}}" alt="{{s.alt}}"></div>
+<sc-for list="{{s.front}}" as="c" hint-placeholder-count="4">
+<div class="{{c.cls}}" style="{{c.pos}}"><div class="ck-in" style="{{c.anim}}"><img src="{{c.src}}" alt="" style="{{c.img}}"></div></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div class="ctrl">
+<div class="flav"><small>Iced matcha</small><strong>{{cur.name}}</strong><span>€7,50</span></div>
+<div class="count" aria-hidden="true">{{cur.count}}</div>
+<div class="btns">
+<button class="rb" type="button" aria-label="Vorige smaak" onClick="{{prev}}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 9h-11M8 4.5L3.5 9 8 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="rb" type="button" aria-label="{{pauseLabel}}" onClick="{{togglePause}}">
+<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></sc-if>
+<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></sc-if>
+</button>
+<button class="rb" type="button" aria-label="Volgende smaak" onClick="{{next}}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+</div>
+</section>
+<section class="shop" id="menu" aria-labelledby="menu-title">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="momo-scallop" clipPathUnits="objectBoundingBox"><path d="M1.0020 0.5000 L1.0003 0.5131 L0.9952 0.5260 L0.9873 0.5384 L0.9773 0.5502 L0.9660 0.5613 L0.9544 0.5720 L0.9436 0.5822 L0.9344 0.5923 L0.9274 0.6026 L0.9231 0.6134 L0.9215 0.6248 L0.9224 0.6372 L0.9253 0.6506 L0.9296 0.6649 L0.9342 0.6799 L0.9384 0.6952 L0.9412 0.7104 L0.9418 0.7251 L0.9398 0.7388 L0.9347 0.7510 L0.9267 0.7615 L0.9159 0.7701 L0.9028 0.7769 L0.8882 0.7821 L0.8729 0.7861 L0.8576 0.7896 L0.8431 0.7930 L0.8300 0.7972 L0.8189 0.8026 L0.8097 0.8097 L0.8026 0.8189 L0.7972 0.8300 L0.7930 0.8431 L0.7896 0.8576 L0.7861 0.8729 L0.7821 0.8882 L0.7769 0.9028 L0.7701 0.9159 L0.7615 0.9267 L0.7510 0.9347 L0.7388 0.9398 L0.7251 0.9418 L0.7104 0.9412 L0.6952 0.9384 L0.6799 0.9342 L0.6649 0.9296 L0.6506 0.9253 L0.6372 0.9224 L0.6248 0.9215 L0.6134 0.9231 L0.6026 0.9274 L0.5923 0.9344 L0.5822 0.9436 L0.5720 0.9544 L0.5613 0.9660 L0.5502 0.9773 L0.5384 0.9873 L0.5260 0.9952 L0.5131 1.0003 L0.5000 1.0020 L0.4869 1.0003 L0.4740 0.9952 L0.4616 0.9873 L0.4498 0.9773 L0.4387 0.9660 L0.4280 0.9544 L0.4178 0.9436 L0.4077 0.9344 L0.3974 0.9274 L0.3866 0.9231 L0.3752 0.9215 L0.3628 0.9224 L0.3494 0.9253 L0.3351 0.9296 L0.3201 0.9342 L0.3048 0.9384 L0.2896 0.9412 L0.2749 0.9418 L0.2612 0.9398 L0.2490 0.9347 L0.2385 0.9267 L0.2299 0.9159 L0.2231 0.9028 L0.2179 0.8882 L0.2139 0.8729 L0.2104 0.8576 L0.2070 0.8431 L0.2028 0.8300 L0.1974 0.8189 L0.1903 0.8097 L0.1811 0.8026 L0.1700 0.7972 L0.1569 0.7930 L0.1424 0.7896 L0.1271 0.7861 L0.1118 0.7821 L0.0972 0.7769 L0.0841 0.7701 L0.0733 0.7615 L0.0653 0.7510 L0.0602 0.7388 L0.0582 0.7251 L0.0588 0.7104 L0.0616 0.6952 L0.0658 0.6799 L0.0704 0.6649 L0.0747 0.6506 L0.0776 0.6372 L0.0785 0.6248 L0.0769 0.6134 L0.0726 0.6026 L0.0656 0.5923 L0.0564 0.5822 L0.0456 0.5720 L0.0340 0.5613 L0.0227 0.5502 L0.0127 0.5384 L0.0048 0.5260 L-0.0003 0.5131 L-0.0020 0.5000 L-0.0003 0.4869 L0.0048 0.4740 L0.0127 0.4616 L0.0227 0.4498 L0.0340 0.4387 L0.0456 0.4280 L0.0564 0.4178 L0.0656 0.4077 L0.0726 0.3974 L0.0769 0.3866 L0.0785 0.3752 L0.0776 0.3628 L0.0747 0.3494 L0.0704 0.3351 L0.0658 0.3201 L0.0616 0.3048 L0.0588 0.2896 L0.0582 0.2749 L0.0602 0.2612 L0.0653 0.2490 L0.0733 0.2385 L0.0841 0.2299 L0.0972 0.2231 L0.1118 0.2179 L0.1271 0.2139 L0.1424 0.2104 L0.1569 0.2070 L0.1700 0.2028 L0.1811 0.1974 L0.1903 0.1903 L0.1974 0.1811 L0.2028 0.1700 L0.2070 0.1569 L0.2104 0.1424 L0.2139 0.1271 L0.2179 0.1118 L0.2231 0.0972 L0.2299 0.0841 L0.2385 0.0733 L0.2490 0.0653 L0.2612 0.0602 L0.2749 0.0582 L0.2896 0.0588 L0.3048 0.0616 L0.3201 0.0658 L0.3351 0.0704 L0.3494 0.0747 L0.3628 0.0776 L0.3752 0.0785 L0.3866 0.0769 L0.3974 0.0726 L0.4077 0.0656 L0.4178 0.0564 L0.4280 0.0456 L0.4387 0.0340 L0.4498 0.0227 L0.4616 0.0127 L0.4740 0.0048 L0.4869 -0.0003 L0.5000 -0.0020 L0.5131 -0.0003 L0.5260 0.0048 L0.5384 0.0127 L0.5502 0.0227 L0.5613 0.0340 L0.5720 0.0456 L0.5822 0.0564 L0.5923 0.0656 L0.6026 0.0726 L0.6134 0.0769 L0.6248 0.0785 L0.6372 0.0776 L0.6506 0.0747 L0.6649 0.0704 L0.6799 0.0658 L0.6952 0.0616 L0.7104 0.0588 L0.7251 0.0582 L0.7388 0.0602 L0.7510 0.0653 L0.7615 0.0733 L0.7701 0.0841 L0.7769 0.0972 L0.7821 0.1118 L0.7861 0.1271 L0.7896 0.1424 L0.7930 0.1569 L0.7972 0.1700 L0.8026 0.1811 L0.8097 0.1903 L0.8189 0.1974 L0.8300 0.2028 L0.8431 0.2070 L0.8576 0.2104 L0.8729 0.2139 L0.8882 0.2179 L0.9028 0.2231 L0.9159 0.2299 L0.9267 0.2385 L0.9347 0.2490 L0.9398 0.2612 L0.9418 0.2749 L0.9412 0.2896 L0.9384 0.3048 L0.9342 0.3201 L0.9296 0.3351 L0.9253 0.3494 L0.9224 0.3628 L0.9215 0.3752 L0.9231 0.3866 L0.9274 0.3974 L0.9344 0.4077 L0.9436 0.4178 L0.9544 0.4280 L0.9660 0.4387 L0.9773 0.4498 L0.9873 0.4616 L0.9952 0.4740 L1.0003 0.4869 Z"></path></clipPath></defs></svg>
+<div class="shop-head">
+<h2 class="shop-title" id="menu-title">Een voorproefje van al het lekkers.</h2>
+<p class="shop-sub">Ontdek jouw favoriete matcha, heerlijke cookies en bijzondere specials.</p>
+</div>
+<div class="shop-wrap">
+<sc-if value="{{shop.isOverview}}" hint-placeholder-val="{{ true }}">
+<div class="cats">
+<button type="button" class="cat cat-matcha enter" onClick="{{shop.openMatcha}}">
+<span class="cat-art" aria-hidden="true"><img class="art-cup" src="assets/m-original.webp" alt=""></span>
+<span><span class="cat-name">Matcha</span><span class="cat-meta">6 smaken · €7,50 · jouw melk, jouw extra's</span></span>
+<span class="cat-go">Bekijk alle matcha<span class="chip"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+</button>
+<button type="button" class="cat cat-cookies enter" onClick="{{shop.openCookies}}">
+<span class="cat-art" aria-hidden="true"><img class="art-c1" src="assets/c-lotus.webp" alt=""><img class="art-c2" src="assets/c-redvelvet.webp" alt=""><img class="art-c3" src="assets/c-birthday.webp" alt=""></span>
+<span><span class="cat-name">Cookies</span><span class="cat-meta">6 signature cookies · €4,00 per stuk</span></span>
+<span class="cat-go">Bekijk alle cookies<span class="chip"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+</button>
+</div>
+<div class="more">
+<button type="button" class="more-item enter" onClick="{{shop.openSpecials}}"><img src="assets/p-mojito.webp" alt=""><span class="more-text"><strong>Specials</strong><small>Hot Chai Latte · Iced Strawberry Mojito Mocktail</small></span><span class="more-arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+<button type="button" class="more-item enter" onClick="{{shop.openBox}}"><img src="assets/p-box.webp" alt=""><span class="more-text"><strong>Mix &amp; Match Box</strong><small>Stel je eigen box samen · 4 koeken €12,00 · 6 koeken €18,00</small></span><span class="more-arrow"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+</div>
+</sc-if>
+<sc-if value="{{shop.isBrowser}}" hint-placeholder-val="{{ false }}">
+<div class="browser">
+<button type="button" class="back" onClick="{{shop.toOverview}}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 9h-11M8 4.5L3.5 9 8 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Overzicht</button>
+<div class="tabs" role="tablist" aria-label="Menucategorieën">
+<sc-for list="{{shop.tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" role="tab" class="{{t.cls}}" aria-selected="{{t.sel}}" onClick="{{t.go}}"><span class="tab-shape"><img src="{{t.img}}" alt=""></span><span class="tab-label">{{t.label}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{shop.isMatcha}}" hint-placeholder-val="{{ false }}">
+<div class="grid" role="tabpanel" aria-label="Matcha">
+<sc-for list="{{shop.matcha}}" as="p" hint-placeholder-count="6">
+<article class="card" style="{{p.delay}}">
+<div class="card-img"><img src="{{p.img}}" alt="{{p.alt}}" loading="lazy"></div>
+<div class="card-body"><span class="card-cat">Iced matcha</span><h3>{{p.name}}</h3>
+<div class="card-foot"><span class="price">{{p.price}}</span>
+<button type="button" class="shop-btn" onClick="{{p.choose}}" aria-label="{{p.aria}}"><span class="roll"><span>Kies</span><span>Kies</span></span><span class="plus"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button></div></div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{shop.isCookies}}" hint-placeholder-val="{{ false }}">
+<div class="grid" role="tabpanel" aria-label="Cookies">
+<sc-for list="{{shop.cookies}}" as="p" hint-placeholder-count="6">
+<article class="card" style="{{p.delay}}">
+<div class="card-img"><img src="{{p.img}}" alt="{{p.alt}}" loading="lazy"></div>
+<div class="card-body"><span class="card-cat">Cookie</span><h3>{{p.name}}</h3>
+<div class="card-foot"><span class="price">{{p.price}}</span>
+<div class="foot-actions">
+<div class="step" role="group" aria-label="{{p.qtyLabel}}"><button type="button" onClick="{{p.dec}}" disabled="{{p.decOff}}" aria-label="Eén minder"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><output aria-live="polite">{{p.qty}}</output><button type="button" onClick="{{p.inc}}" aria-label="Eén meer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<button type="button" class="shop-btn" onClick="{{p.add}}" aria-label="{{p.aria}}"><span class="roll"><span>Toevoegen</span><span>Toevoegen</span></span><span class="plus"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+</div></div></div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{shop.isSpecials}}" hint-placeholder-val="{{ false }}">
+<div class="grid" role="tabpanel" aria-label="Specials">
+<sc-for list="{{shop.specials}}" as="p" hint-placeholder-count="2">
+<article class="card" style="{{p.delay}}">
+<div class="card-img"><img src="{{p.img}}" alt="{{p.alt}}" loading="lazy"></div>
+<div class="card-body"><span class="card-cat">Special</span><h3>{{p.name}}</h3>
+<div class="card-foot"><span class="price">{{p.price}}</span>
+<button type="button" class="shop-btn" onClick="{{p.add}}" aria-label="{{p.aria}}"><span class="roll"><span>Toevoegen</span><span>Toevoegen</span></span><span class="plus"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button></div></div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{shop.isBox}}" hint-placeholder-val="{{ false }}">
+<div class="boxb" role="tabpanel" aria-label="Mix en Match Box">
+<div class="boxvis">
+<div class="{{box.paperCls}}">
+<sc-for list="{{box.slots}}" as="s" hint-placeholder-count="4">
+<div class="{{s.cls}}">
+<sc-if value="{{s.full}}" hint-placeholder-val="{{ false }}"><img src="{{s.img}}" alt="{{s.name}}"><button type="button" class="slot-x" onClick="{{s.remove}}" aria-label="{{s.removeLabel}}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></sc-if>
+<sc-if value="{{s.empty}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true">{{s.n}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+<div class="boxvis-cap"><span>{{box.countText}}</span><span>{{box.priceText}}</span></div>
+</div>
+<div>
+<h3>Mix &amp; Match Box</h3>
+<p class="boxb-intro">Kies je formaat en vul je box met je favoriete cookies. Dezelfde smaak meerdere keren kiezen mag.</p>
+<fieldset class="sizes"><legend class="vh">Formaat</legend>
+<sc-for list="{{box.sizes}}" as="z" hint-placeholder-count="2">
+<label class="opt"><input type="radio" name="boxsize" checked="{{z.checked}}" onChange="{{z.pick}}"><span class="opt-face">{{z.label}}<small>{{z.price}}</small></span></label>
+</sc-for>
+</fieldset>
+<ul class="flavs" aria-label="Smaken">
+<sc-for list="{{box.flavours}}" as="f" hint-placeholder-count="6">
+<li class="flav-row"><img src="{{f.img}}" alt=""><span>{{f.name}}</span>
+<div class="step" role="group" aria-label="{{f.label}}"><button type="button" onClick="{{f.dec}}" disabled="{{f.decOff}}" aria-label="{{f.decLabel}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><output aria-live="polite">{{f.count}}</output><button type="button" onClick="{{f.inc}}" disabled="{{f.incOff}}" aria-label="{{f.incLabel}}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+</li>
+</sc-for>
+</ul>
+<div class="boxstatus"><p class="{{box.statusCls}}" role="status">{{box.status}}</p><sc-if value="{{box.hasAny}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn" onClick="{{box.clear}}">Box leegmaken</button></sc-if></div>
+<button type="button" class="big-btn" onClick="{{box.add}}" disabled="{{box.addOff}}">{{box.addLabel}}</button>
+<div class="preorder"><strong>Liever een box vooruitbestellen? Dat kan ook!</strong><p>Geef je favoriete smaken minimaal één dag van tevoren door. Afhalen in Made of per post (+ €5,85).</p></div>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</section>
+<section class="mq" aria-label="Kleine geluksmomentjes, grote smaken">
+<p class="mq-sr">Kleine geluksmomentjes, grote smaken.</p>
+<div class="mq-track" aria-hidden="true"><span class="mq-g">Kleine geluksmomentjes<i>·</i>Grote smaken<i>·</i></span><span class="mq-g">Kleine geluksmomentjes<i>·</i>Grote smaken<i>·</i></span></div>
+<div class="mq-ck" aria-hidden="true"><span class="mq-shadow"></span><span class="mq-glow"></span><span class="mq-float"><img src="assets/c-lotus-900.webp" alt="" loading="lazy"></span></div>
+</section>
+<section class="ap-about" id="over-ons" aria-labelledby="about-title">
+<div class="{{ab.head}}" data-rv="ap-head">
+<h2 id="about-title"><span class="ap-caps"><span>Zo begon</span></span>
+<span class="ap-script ap-hand"><span class="ap-w">Momo Café</span><svg class="ap-smile" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 14 C 110 66, 290 66, 392 10"/></svg><svg class="ap-doodle-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20s-8.5-5.2-8.5-11A4.6 4.6 0 0112 6.3 4.6 4.6 0 0120.5 9c0 5.8-8.5 11-8.5 11z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg></span></h2>
+</div>
+<div class="{{ab.story}}" data-rv="ap-story">
+<svg class="ap-trail" viewBox="0 0 1180 1500" preserveAspectRatio="none" aria-hidden="true"><path d="M 300 410 C 330 560, 560 640, 700 640 M 700 960 C 560 1000, 380 990, 330 1060 M 540 1330 C 570 1360, 590 1370, 620 1372"/><path class="ap-mask" d="M 300 410 C 330 560, 560 640, 700 640 M 700 960 C 560 1000, 380 990, 330 1060 M 540 1330 C 570 1360, 590 1370, 620 1372"/></svg>
+<div class="{{ab.b1}}" data-rv="ap-b1">
+<div class="ap-pics"><span class="{{ab.s1}}"><span class="ap-sticker"><img loading="lazy" src="assets/p-m-original.webp" alt="Iced Original matcha van Momo Café"></span></span>
+<span class="ap-note ap-hand ap-n1" aria-hidden="true">ook ’s avonds!</span></div>
+<div class="ap-txt ap-rise"><p>Ik wilde een plek creëren waar je ook ’s avonds nog een lekkere iced matcha kon halen. Vanuit dat idee begon ik Momo Café. <svg class="ap-heart" viewBox="0 0 24 22" aria-label="hartje" role="img"><path d="M12 20s-8.5-5.2-8.5-11A4.6 4.6 0 0112 6.3 4.6 4.6 0 0120.5 9c0 5.8-8.5 11-8.5 11z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/></svg></p></div>
+</div>
+<div class="{{ab.b2}}" data-rv="ap-b2">
+<div class="ap-pics"><span class="{{ab.s2}}"><span class="ap-sticker"><img loading="lazy" src="assets/p-c-birthday.webp" alt="Birthday Cake cookie van Momo Café"></span></span><span class="{{ab.s3}}"><span class="ap-sticker"><img loading="lazy" src="assets/p-c-redvelvet.webp" alt="Red Velvet cookie van Momo Café"></span></span>
+<span class="ap-note ap-hand ap-n2" aria-hidden="true">chunky!</span></div>
+<div class="ap-txt ap-rise"><p>Ik maakte mijn eerste matcha’s thuis. Later ging ik ook chunky cookies bakken en kwamen de eerste cookieboxen erbij.</p></div>
+</div>
+<div class="{{ab.b3}}" data-rv="ap-b3">
+<div class="ap-pics"><span class="{{ab.s4}}"><span class="ap-sticker"><img loading="lazy" src="assets/p-box.webp" alt="Mix en Match cookiebox met zes cookies"></span></span>
+<span class="ap-ck" aria-hidden="true"><img loading="lazy" src="assets/c-lotus.webp" alt=""></span>
+<span class="ap-note ap-hand ap-n3" aria-hidden="true">ook per post</span></div>
+<div class="ap-txt ap-rise"><p>Je kunt onze matcha’s en cookies afhalen in Made. Liever een cookiebox per post? Stel je box samen met je favoriete smaken, dan sturen we ’m naar je op.</p>
+<div class="ap-cta-row"><a class="ap-cta" href="#menu" onClick="{{ab.toMenu}}">Ontdek het menu<span class="ap-chip"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><span class="ap-hand" aria-hidden="true"><span class="ap-wiggle"><svg width="56" height="28" viewBox="0 0 56 28" fill="none" aria-hidden="true"><path d="M3 18c12-10 28-14 46-6" stroke="#49291D" stroke-width="2.6" stroke-linecap="round"/><path d="M41 5l9 7-10 5" stroke="#49291D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div></div>
+</div>
+</div>
+</section>
+<div class="ft-wrap">
+<footer class="ft" id="contact" aria-labelledby="ft-title">
+<div class="ft-top">
+<div>
+<p class="ft-kick">Contact</p>
+<h2 id="ft-title">Een beetje geluk, <em>bij elke slok.</em></h2>
+<div class="ft-ctas">
+<a class="ft-wa" href="https://wa.me/31683520326" target="_blank" rel="noopener"><span class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1112 20a8 8 0 01-4.2-1.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9.2c.2 1.7 2.1 3.7 3.8 4 .5.1 1-.3 1.3-.8l.4-.6-1.6-.8-.6.6c-.7-.3-1.3-.9-1.6-1.6l.6-.6-.8-1.6-.6.4c-.5.3-.9.8-.9 1.4z" fill="currentColor"/></svg></span>Bestel via WhatsApp<span class="chip"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="ft-ghost" href="#menu" onClick="{{shop.openMatcha}}">Bekijk het menu</a>
+</div>
+</div>
+<div class="ft-ck" aria-hidden="true"><span class="ft-tag">vers gebakken</span><img loading="lazy" src="assets/c-lotus.webp" alt=""></div>
+</div>
+<div class="ft-grid">
+<div class="ft-col">
+<h3>Afhalen</h3>
+<p class="ft-big">Made</p>
+<p>Bij Breda en Oosterhout. Het precieze adres sturen we na bevestiging van je bestelling.</p>
+</div>
+<div class="ft-col">
+<h3>Openingstijden</h3>
+<p class="ft-big">17:00 – 01:00</p>
+<p>Dagelijks afhalen.<br>Cookieboxen ook per post.</p>
+</div>
+<div class="ft-col">
+<h3>Contact</h3>
+<p><a class="ft-tel" href="https://wa.me/31683520326" target="_blank" rel="noopener">06 83 52 03 26</a></p>
+<p>Bestellen en vragen via WhatsApp.</p>
+</div>
+<nav class="ft-col" aria-label="Menu in de footer">
+<h3>Menu</h3>
+<ul>
+<li><button type="button" onClick="{{shop.openMatcha}}">Matcha</button></li>
+<li><button type="button" onClick="{{shop.openCookies}}">Cookies</button></li>
+<li><button type="button" onClick="{{shop.openSpecials}}">Specials</button></li>
+<li><button type="button" onClick="{{shop.openBox}}">Mix &amp; Match Box</button></li>
+<li><a href="#over-ons">Over ons</a></li>
+</ul>
+</nav>
+</div>
+<div class="ft-word" aria-hidden="true"><span><svg viewBox="0 0 1000 176" preserveAspectRatio="none"><text x="0" y="150" textLength="1000" lengthAdjust="spacingAndGlyphs">MOMO CAFÉ</text></svg></span></div>
+<div class="ft-bar">
+<span class="ft-logo"><img loading="lazy" src="assets/logo-brown.webp" alt="">© 2026 Momo Café</span>
+<a class="ft-up" href="#top">Terug naar boven<span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3.5M3.8 7.5L8 3.3l4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+</div>
+</footer>
+</div>
+</div>
+<div class="momo-ov">
+<button type="button" class="bag" onClick="{{cart.open}}" aria-label="{{cart.bagLabel}}" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 016 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><sc-if value="{{cart.hasItems}}" hint-placeholder-val="{{ false }}"><span class="{{cart.countCls}}">{{cart.count}}</span></sc-if></button>
+<sc-if value="{{custom.open}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" onClick="{{custom.close}}"></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+<button type="button" class="sheet-close" onClick="{{custom.close}}" aria-label="Sluiten"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<div class="sheet-img"><img src="{{custom.img}}" alt="{{custom.alt}}"></div>
+<div class="sheet-body">
+<div class="sheet-scroll">
+<h3 id="sheet-title">{{custom.name}}</h3>
+<p class="base">Iced matcha · €7,50</p>
+<fieldset class="fs"><legend>Melk</legend><div class="chips">
+<sc-for list="{{custom.milks}}" as="m" hint-placeholder-count="4">
+<label class="opt"><input type="radio" name="milk" checked="{{m.checked}}" onChange="{{m.pick}}"><span class="opt-face">{{m.name}}</span></label>
+</sc-for>
+</div></fieldset>
+<fieldset class="fs"><legend>Extra's <span class="vh">(optioneel)</span></legend><div class="chips">
+<sc-for list="{{custom.extras}}" as="x" hint-placeholder-count="4">
+<label class="opt"><input type="checkbox" checked="{{x.checked}}" onChange="{{x.toggle}}"><span class="opt-face">{{x.name}}<small>{{x.price}}</small></span></label>
+</sc-for>
+</div><p class="fs-note">Kies Strawberry óf Vanilla Cold Foam.</p></fieldset>
+</div>
+<div class="sheet-foot">
+<div class="sheet-total">
+<div class="step" role="group" aria-label="Aantal"><button type="button" onClick="{{custom.dec}}" disabled="{{custom.decOff}}" aria-label="Eén minder"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><output aria-live="polite">{{custom.qty}}</output><button type="button" onClick="{{custom.inc}}" aria-label="Eén meer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<div class="sum" aria-live="polite"><small>{{custom.unitText}}</small>{{custom.total}}</div>
+</div>
+<button type="button" class="big-btn" onClick="{{custom.save}}">{{custom.saveLabel}}</button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{cart.isOpen}}" hint-placeholder-val="{{ false }}">
+<div class="scrim drawer-scrim" onClick="{{cart.close}}"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+<div class="drawer-head"><h2 id="drawer-title">Je tas<span>{{cart.countText}}</span></h2><button type="button" class="icon-btn" onClick="{{cart.close}}" aria-label="Tas sluiten"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<sc-if value="{{cart.isEmpty}}" hint-placeholder-val="{{ false }}">
+<div class="empty"><img src="assets/logo-brown.webp" alt=""><h3>Je tas is nog leeg</h3><p>Tijd voor een beetje geluk: kies een matcha, een cookie of stel je eigen box samen.</p><button type="button" class="big-btn" onClick="{{cart.browse}}">Bekijk het menu</button></div>
+</sc-if>
+<sc-if value="{{cart.hasItems}}" hint-placeholder-val="{{ true }}">
+<ul class="drawer-list">
+<sc-for list="{{cart.lines}}" as="l" hint-placeholder-count="2">
+<li class="line"><img src="{{l.img}}" alt="">
+<div>
+<div class="line-top"><span class="line-name">{{l.name}}</span><span class="line-total">{{l.total}}</span></div>
+<ul class="line-details"><sc-for list="{{l.details}}" as="d" hint-placeholder-count="1"><li>{{d}}</li></sc-for></ul>
+<p class="line-unit">{{l.unit}}</p>
+<div class="line-actions">
+<div class="step" role="group" aria-label="{{l.qtyLabel}}"><button type="button" onClick="{{l.dec}}" disabled="{{l.decOff}}" aria-label="Eén minder"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><output aria-live="polite">{{l.qty}}</output><button type="button" onClick="{{l.inc}}" aria-label="Eén meer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+<sc-if value="{{l.editable}}" hint-placeholder-val="{{ false }}"><button type="button" class="linkbtn" onClick="{{l.edit}}">Aanpassen</button></sc-if>
+<button type="button" class="linkbtn" onClick="{{l.remove}}">Verwijderen</button>
+</div>
+</div>
+</li>
+</sc-for>
+</ul>
+<div class="drawer-foot">
+<div class="sumrow"><span>Subtotaal</span><span>{{cart.subtotal}}</span></div>
+<div class="sumrow muted"><span>Verzendkosten</span><span>{{cart.shipNote}}</span></div>
+<div class="sumrow total"><span>Totaal</span><span>{{cart.subtotal}}</span></div>
+<button type="button" class="big-btn" onClick="{{cart.checkout}}">Naar afrekenen <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="ghost-btn" onClick="{{cart.keepShopping}}">Verder winkelen</button>
+</div>
+</sc-if>
+</aside>
+</sc-if>
+<sc-if value="{{co.open}}" hint-placeholder-val="{{ false }}">
+<div class="co" role="dialog" aria-modal="true" aria-label="Afrekenen">
+<div class="co-in">
+<div class="co-top"><img src="assets/logo-brown.webp" alt="Momo Café"><sc-if value="{{co.isForm}}" hint-placeholder-val="{{ true }}"><button type="button" class="back" onClick="{{co.backToBag}}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 9h-11M8 4.5L3.5 9 8 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Terug naar je tas</button></sc-if></div>
+<div class="proto" role="note"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M9 8v4.5M9 5.6v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div class="proto-body"><strong>Prototype.</strong> Er is nog geen backend gekoppeld: bestellingen worden gesimuleerd en komen nog niet bij Momo Café aan.
+<sc-if value="{{co.isForm}}" hint-placeholder-val="{{ true }}"><br><label class="switch"><input type="checkbox" checked="{{co.simFail}}" onChange="{{co.toggleSimFail}}"> Simuleer een mislukte verzending</label></sc-if></div></div>
+<sc-if value="{{co.isForm}}" hint-placeholder-val="{{ true }}">
+<h1>Afrekenen</h1>
+<div class="co-grid">
+<div>
+<section class="co-sec" aria-labelledby="co-contact">
+<h2 id="co-contact">Jouw gegevens</h2>
+<div class="fields">
+<div class="{{co.f.first.cls}}"><label for="f-first">Voornaam</label><input id="f-first" autocomplete="given-name" value="{{co.f.first.value}}" onChange="{{co.f.first.set}}" aria-invalid="{{co.f.first.invalid}}"><sc-if value="{{co.f.first.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{co.f.first.err}}</span></sc-if></div>
+<div class="{{co.f.last.cls}}"><label for="f-last">Achternaam</label><input id="f-last" autocomplete="family-name" value="{{co.f.last.value}}" onChange="{{co.f.last.set}}" aria-invalid="{{co.f.last.invalid}}"><sc-if value="{{co.f.last.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{co.f.last.err}}</span></sc-if></div>
+<div class="{{co.f.phone.cls}}"><label for="f-phone">Telefoonnummer</label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" value="{{co.f.phone.value}}" onChange="{{co.f.phone.set}}" aria-invalid="{{co.f.phone.invalid}}"><sc-if value="{{co.f.phone.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{co.f.phone.err}}</span></sc-if></div>
+<div class="{{co.f.email.cls}}"><label for="f-email">E-mailadres</label><input id="f-email" type="email" autocomplete="email" value="{{co.f.email.value}}" onChange="{{co.f.email.set}}" aria-invalid="{{co.f.email.invalid}}"><sc-if value="{{co.f.email.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{co.f.email.err}}</span></sc-if></div>
+</div>
+</section>
+<section class="co-sec" aria-labelledby="co-ful">
+<h2 id="co-ful">Afhalen of verzenden</h2>
+<fieldset class="ful" style="border:0;padding:0;margin:0"><legend class="vh">Bezorgmethode</legend>
+<label class="opt"><input type="radio" name="ful" checked="{{co.isPickup}}" onChange="{{co.pickPickup}}"><span class="opt-face"><span>Afhalen in Made</span><small>Omgeving Breda en Oosterhout · dagelijks 17:00–01:00</small></span></label>
+<label class="opt"><input type="radio" name="ful" checked="{{co.isPost}}" disabled="{{co.postOff}}" onChange="{{co.pickPost}}"><span class="opt-face"><span>Per post · + €5,85</span><small>Alleen voor Mix &amp; Match boxen</small></span></label>
+</fieldset>
+<sc-if value="{{co.showPostNote}}" hint-placeholder-val="{{ false }}"><p class="note">{{co.postNote}}</p></sc-if>
+<sc-if value="{{co.isPickup}}" hint-placeholder-val="{{ true }}">
+<div class="fields" style="margin-top:18px">
+<div class="{{co.f.date.cls}} wide"><label for="f-date">Afhaaldatum</label><input id="f-date" type="date" min="{{co.minDate}}" value="{{co.f.date.value}}" onChange="{{co.f.date.set}}" aria-invalid="{{co.f.date.invalid}}"><sc-if value="{{co.f.date.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{co.f.date.err}}</span></sc-if></div>
+</div>
+<fieldset class="{{co.timeCls}}" aria-invalid="{{co.f.time.invalid}}"><legend>Afhaaltijd</legend>
+<div class="times"><sc-for list="{{co.slots}}" as="s" hint-placeholder-count="8"><label class="opt"><input type="radio" name="pickuptime" checked="{{s.checked}}" onChange="{{s.pick}}"><span class="opt-face">{{s.t}}</span></label></sc-for></div>
+<sc-if value="{{co.f.time.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{co.f.time.err}}</span></sc-if></fieldset>
+<sc-if value="{{co.hasBox}}" hint-placeholder-val="{{ false }}"><p class="note"><strong>Box vooruitbestellen:</strong> je bestelling bevat een Mix &amp; Match Box. Die maken we vers voor je klaar, dus je kunt hem vanaf morgen afhalen.</p></sc-if>
+<p class="note">Afhalen in Made, omgeving Breda en Oosterhout. We sturen je het precieze afhaaladres na bevestiging van je bestelling.</p>
+</sc-if>
+<sc-if value="{{co.isPost}}" hint-placeholder-val="{{ false }}">
+<div class="fields" style="margin-top:18px">
+<div class="{{co.f.street.cls}} wide"><label for="f-street">Straat en huisnummer</label><input id="f-street" autocomplete="street-address" value="{{co.f.street.value}}" onChange="{{co.f.street.set}}" aria-invalid="{{co.f.street.invalid}}"><sc-if value="{{co.f.street.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{co.f.street.err}}</span></sc-if></div>
+<div class="{{co.f.postcode.cls}}"><label for="f-postcode">Postcode</label><input id="f-postcode" autocomplete="postal-code" value="{{co.f.postcode.value}}" onChange="{{co.f.postcode.set}}" aria-invalid="{{co.f.postcode.invalid}}"><sc-if value="{{co.f.postcode.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{co.f.postcode.err}}</span></sc-if></div>
+<div class="{{co.f.city.cls}}"><label for="f-city">Plaats</label><input id="f-city" autocomplete="address-level2" value="{{co.f.city.value}}" onChange="{{co.f.city.set}}" aria-invalid="{{co.f.city.invalid}}"><sc-if value="{{co.f.city.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{co.f.city.err}}</span></sc-if></div>
+</div>
+<p class="note"><strong>Vooruitbestellen:</strong> we maken je box minimaal één dag van tevoren klaar en versturen hem daarna. Verzendkosten: €5,85.</p>
+</sc-if>
+</section>
+<section class="co-sec" aria-labelledby="co-notes">
+<h2 id="co-notes">Opmerkingen</h2>
+<div class="field wide"><label for="f-notes">Opmerkingen <small>(optioneel)</small></label><textarea id="f-notes" value="{{co.f.notes.value}}" onChange="{{co.f.notes.set}}"></textarea></div>
+</section>
+</div>
+<aside class="co-sum" aria-labelledby="co-sum-title">
+<h2 id="co-sum-title">Jouw bestelling</h2>
+<ul class="mini">
+<sc-for list="{{co.lines}}" as="l" hint-placeholder-count="2">
+<li><img src="{{l.img}}" alt=""><div><b>{{l.qty}}× {{l.name}}</b><sc-for list="{{l.details}}" as="d" hint-placeholder-count="1"><span class="det">{{d}}</span></sc-for></div><em>{{l.total}}</em></li>
+</sc-for>
+</ul>
+<div class="sumrow"><span>Subtotaal</span><span>{{co.subtotal}}</span></div>
+<div class="sumrow muted"><span>Verzendkosten</span><span>{{co.shipping}}</span></div>
+<div class="sumrow muted"><span>{{co.fulLabel}}</span><span>{{co.fulWhen}}</span></div>
+<div class="sumrow total"><span>Totaal</span><span>{{co.total}}</span></div>
+<sc-if value="{{co.hasErrors}}" hint-placeholder-val="{{ false }}"><div class="alert" role="alert">Controleer de gemarkeerde velden en probeer het opnieuw.</div></sc-if>
+<sc-if value="{{co.failed}}" hint-placeholder-val="{{ false }}"><div class="alert" role="alert">Het plaatsen van je bestelling is niet gelukt. Je tas en gegevens zijn bewaard; probeer het opnieuw of bestel via WhatsApp.</div></sc-if>
+<button type="button" class="big-btn" onClick="{{co.submit}}" disabled="{{co.sending}}" aria-busy="{{co.busy}}"><sc-if value="{{co.sending}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span></sc-if>{{co.submitLabel}}</button>
+<p class="fine">Lukt het niet? <a href="https://wa.me/31683520326" target="_blank" rel="noopener">Bestel via WhatsApp</a> (06 83 52 03 26).</p>
+</aside>
+</div>
+</sc-if>
+<sc-if value="{{co.isDone}}" hint-placeholder-val="{{ false }}">
+<div class="done">
+<div class="done-badge"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<h1>Bedankt voor je bestelling!</h1>
+<p class="done-lead">{{done.lead}}</p>
+<div class="ordno">Bestelnummer <span>{{done.number}}</span></div>
+<div class="done-grid">
+<div class="done-card wide"><h2>Je bestelling</h2>
+<ul class="mini"><sc-for list="{{done.lines}}" as="l" hint-placeholder-count="2"><li><img src="{{l.img}}" alt=""><div><b>{{l.qty}}× {{l.name}}</b><sc-for list="{{l.details}}" as="d" hint-placeholder-count="1"><span class="det">{{d}}</span></sc-for></div><em>{{l.total}}</em></li></sc-for></ul>
+<div class="sumrow"><span>Subtotaal</span><span>{{done.subtotal}}</span></div>
+<div class="sumrow muted"><span>Verzendkosten</span><span>{{done.shipping}}</span></div>
+<div class="sumrow total"><span>Totaal</span><span>{{done.total}}</span></div>
+</div>
+<div class="done-card"><h2>{{done.fulTitle}}</h2><p style="white-space:pre-line">{{done.ful}}</p></div>
+<div class="done-card"><h2>Contactgegevens</h2><p style="white-space:pre-line">{{done.contact}}</p></div>
+</div>
+<button type="button" class="big-btn" onClick="{{co.home}}">Terug naar home</button>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span class="tick"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{toast.text}}</div></sc-if>
+</div>
+</template>
+<script src="momo-runtime.js"></script>
+<script>
+(function () {
+
+
+var CAT = {"products": [{"id": "matcha-original", "type": "matcha", "name": "Original", "price": 750, "img": "assets/p-m-original.webp"}, {"id": "matcha-strawberry", "type": "matcha", "name": "Strawberry", "price": 750, "img": "assets/p-m-strawberry.webp"}, {"id": "matcha-mango", "type": "matcha", "name": "Mango", "price": 750, "img": "assets/p-m-mango.webp"}, {"id": "matcha-vanilla", "type": "matcha", "name": "Vanilla", "price": 750, "img": "assets/p-m-vanilla.webp"}, {"id": "matcha-white-chocolate", "type": "matcha", "name": "White Chocolate", "price": 750, "img": "assets/p-m-whitechoc.webp"}, {"id": "matcha-banaan", "type": "matcha", "name": "Banaan", "price": 750, "img": "assets/p-m-banaan.webp"}, {"id": "cookie-lotus", "type": "cookie", "name": "Lotus Speculoos", "price": 400, "img": "assets/p-c-lotus.webp", "cut": "assets/c-lotus.webp"}, {"id": "cookie-birthday", "type": "cookie", "name": "Birthday Cake", "price": 400, "img": "assets/p-c-birthday.webp", "cut": "assets/c-birthday.webp"}, {"id": "cookie-kinder", "type": "cookie", "name": "Kinder Chocolade", "price": 400, "img": "assets/p-c-kinder.webp", "cut": "assets/c-kinder.webp"}, {"id": "cookie-redvelvet", "type": "cookie", "name": "Red Velvet", "price": 400, "img": "assets/p-c-redvelvet.webp", "cut": "assets/c-redvelvet.webp"}, {"id": "cookie-kokos", "type": "cookie", "name": "Kokos White Chocolate", "price": 400, "img": "assets/p-c-kokos.webp", "cut": "assets/c-kokos.webp"}, {"id": "cookie-oreo", "type": "cookie", "name": "Oreo", "price": 400, "img": "assets/p-c-oreo.webp", "cut": "assets/c-oreo.webp"}, {"id": "special-chai", "type": "special", "name": "Hot Chai Latte", "price": 450, "img": "assets/p-chai.webp"}, {"id": "special-mojito", "type": "special", "name": "Iced Strawberry Mojito Mocktail", "price": 750, "img": "assets/p-mojito.webp"}], "boxes": {"4": 1200, "6": 1800}, "boxImg": "assets/p-box.webp", "milks": ["Koemelk", "Havermelk", "Sojamelk", "Kokosmelk"], "extras": [{"id": "foam-strawberry", "name": "Strawberry Cold Foam", "price": 100, "group": "foam"}, {"id": "foam-vanilla", "name": "Vanilla Cold Foam", "price": 100, "group": "foam"}, {"id": "syrup", "name": "Extra pompje siroop", "price": 50}, {"id": "extra-matcha", "name": "Extra matcha", "price": 50}], "shipping": 585};
+var BYID = {}; CAT.products.forEach(function(p){ BYID[p.id] = p; });
+var CART_KEY = 'momo-cafe-cart-v1';
+function eur(c){ return '€' + (c / 100).toFixed(2).replace('.', ','); }
+function ids(type){ return CAT.products.filter(function(p){ return p.type === type; }); }
+function extraById(id){ for (var i = 0; i < CAT.extras.length; i++) if (CAT.extras[i].id === id) return CAT.extras[i]; return null; }
+// Price is always derived from the catalogue, never stored: the server must do the same.
+function unitPrice(l){
+  if (l.type === 'box') return CAT.boxes[String(l.size)] || 0;
+  var p = BYID[l.pid]; if (!p) return 0;
+  var c = p.price;
+  if (l.type === 'matcha') (l.extras || []).forEach(function(x){ var e = extraById(x); if (e) c += e.price; });
+  return c;
+}
+function lineName(l){
+  if (l.type === 'box') return 'Mix & Match Box · ' + l.size + ' koeken';
+  var p = BYID[l.pid]; if (!p) return '';
+  return l.type === 'matcha' ? p.name + ' Matcha' : p.name;
+}
+function lineImg(l){ return l.type === 'box' ? CAT.boxImg : (BYID[l.pid] || {}).img; }
+function lineDetails(l){
+  if (l.type === 'matcha') {
+    var d = [l.milk];
+    (l.extras || []).forEach(function(x){ var e = extraById(x); if (e) d.push(e.name + ' (+' + eur(e.price) + ')'); });
+    return d;
+  }
+  if (l.type === 'box') {
+    return Object.keys(l.picks || {}).filter(function(k){ return l.picks[k] > 0; }).map(function(k){ return l.picks[k] + '× ' + BYID[k].name; });
+  }
+  return [];
+}
+function sig(l){
+  var e = (l.extras || []).slice().sort().join(',');
+  var b = l.picks ? Object.keys(l.picks).sort().map(function(k){ return k + ':' + l.picks[k]; }).join(',') : '';
+  return [l.type, l.pid || '', l.size || '', l.milk || '', e, b].join('|');
+}
+function mergeLines(lines){
+  var out = [];
+  lines.forEach(function(l){
+    var s = sig(l), hit = null;
+    for (var i = 0; i < out.length; i++) if (sig(out[i]) === s) hit = out[i];
+    if (hit) hit.qty += l.qty; else out.push(Object.assign({}, l));
+  });
+  return out;
+}
+function uid(){ return 'L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function boxCount(picks){ var n = 0; Object.keys(picks || {}).forEach(function(k){ n += picks[k]; }); return n; }
+function isoDate(d){ var m = d.getMonth() + 1, day = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day; }
+function addDays(n){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return isoDate(d); }
+function niceDate(iso){
+  if (!iso) return '';
+  var p = iso.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+  var days = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  var months = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  return days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+}
+// Pickup window: daily 17:00–01:00, in half-hour slots.
+var PICKUP_SLOTS = (function(){ var s = []; for (var m = 17 * 60; m < 25 * 60; m += 30) { var h = Math.floor(m / 60) % 24, mm = m % 60; s.push((h < 10 ? '0' : '') + h + ':' + (mm ? '30' : '00')); } return s; })();
+var EMPTY_FORM = { first:'', last:'', phone:'', email:'', method:'pickup', date:'', time:'', street:'', postcode:'', city:'', notes:'' };
+// The order as it would be sent to the backend (Supabase edge function). Prices are informative only:
+// the server recomputes every price from its own product table and rejects mismatches.
+function buildOrderPayload(cart, form){
+  var post = form.method === 'post';
+  return {
+    client_ref: uid(),
+    customer: { first_name: form.first.trim(), last_name: form.last.trim(), phone: form.phone.trim(), email: form.email.trim() },
+    fulfillment: post
+      ? { method: 'post', address: { street: form.street.trim(), postcode: form.postcode.trim().toUpperCase(), city: form.city.trim(), country: 'NL' } }
+      : { method: 'pickup', pickup_date: form.date, pickup_time: form.time, location: 'Made' },
+    notes: form.notes.trim() || null,
+    items: cart.map(function(l){
+      return { product_id: l.type === 'box' ? 'box-' + l.size : l.pid, type: l.type, quantity: l.qty,
+        options: l.type === 'matcha' ? { milk: l.milk, extras: l.extras || [] } : (l.type === 'box' ? { box_size: l.size, picks: l.picks } : {}),
+        client_unit_price_cents: unitPrice(l) };
+    }),
+    client_totals: (function(){ var s = 0; cart.forEach(function(l){ s += unitPrice(l) * l.qty; }); var sh = post ? CAT.shipping : 0; return { subtotal_cents: s, shipping_cents: sh, total_cents: s + sh }; })()
+  };
+}
+
+var SLIDES = [{"word": "Original", "name": "Original", "cup": "assets/m-original.webp", "cookies": ["assets/c-lotus.webp", "assets/c-kinder.webp", "assets/c-oreo.webp", "assets/c-birthday.webp", "assets/c-kokos.webp", "assets/c-redvelvet.webp", "assets/c-lotus.webp", "assets/c-oreo.webp"]}, {"word": "Strawberry", "name": "Strawberry", "cup": "assets/m-strawberry.webp", "cookies": ["assets/c-redvelvet.webp", "assets/c-birthday.webp", "assets/c-kokos.webp", "assets/c-lotus.webp", "assets/c-oreo.webp", "assets/c-redvelvet.webp", "assets/c-birthday.webp", "assets/c-kinder.webp"]}, {"word": "Mango", "name": "Mango", "cup": "assets/m-mango.webp", "cookies": ["assets/c-kokos.webp", "assets/c-lotus.webp", "assets/c-birthday.webp", "assets/c-kinder.webp", "assets/c-redvelvet.webp", "assets/c-kokos.webp", "assets/c-lotus.webp", "assets/c-oreo.webp"]}, {"word": "Vanilla", "name": "Vanilla", "cup": "assets/m-vanilla.webp", "cookies": ["assets/c-birthday.webp", "assets/c-oreo.webp", "assets/c-lotus.webp", "assets/c-redvelvet.webp", "assets/c-kinder.webp", "assets/c-birthday.webp", "assets/c-kokos.webp", "assets/c-lotus.webp"]}, {"word": "White Chocolate", "name": "White Chocolate", "cup": "assets/m-whitechoc.webp", "cookies": ["assets/c-oreo.webp", "assets/c-kokos.webp", "assets/c-kinder.webp", "assets/c-lotus.webp", "assets/c-birthday.webp", "assets/c-oreo.webp", "assets/c-redvelvet.webp", "assets/c-kokos.webp"]}];
+var SLOTS = [
+ {x:6,y:42,w:32,r:-16,b:5,front:1,m:0},
+ {x:23,y:16,w:13,r:14,b:0,front:0,m:1},
+ {x:34,y:62,w:16,r:-9,b:0,front:1,m:0},
+ {x:41,y:88,w:9,r:28,b:1,front:0,m:1},
+ {x:75,y:18,w:14,r:-12,b:0,front:0,m:0},
+ {x:66,y:66,w:15,r:20,b:0,front:1,m:0},
+ {x:93,y:44,w:34,r:8,b:6,front:1,m:0},
+ {x:84,y:36,w:10,r:-26,b:1.5,front:0,m:1}
+];
+var ASPECT = 2.4;
+function pad(n){ return (n<10?'0':'')+n; }
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { i:0, prev:-1, paused:false, menu:false, shopView:'overview', cookieQty:{}, custom:null, box:{ size:4, picks:{}, editKey:null }, cart:[], cartOpen:false, toast:null, bump:0, checkout:null, form:Object.assign({}, EMPTY_FORM), errors:{}, sending:false, failed:false, simFail:false, done:null, abSeen:{} }; }
+  componentDidMount(){
+    var rm = false;
+    try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e) {}
+    if (rm || this.props.autoplay === false) this.setState({ paused:true });
+    this.arm();
+    this.shopLoad();
+    this.aboutMount();
+    this.cardMount();
+  }
+  componentWillUnmount(){ clearInterval(this.t); clearTimeout(this.toastT); this.aboutUnmount(); this.cardUnmount(); }
+
+  shopLoad(){
+    try { var raw = window.localStorage.getItem(CART_KEY); if (raw) { var c = JSON.parse(raw); if (Array.isArray(c)) this.setState({ cart: c.filter(function(l){ return l && l.qty > 0 && (l.type === 'box' || BYID[l.pid]); }) }); } } catch (e) {}
+  }
+  shopSave(cart){ try { window.localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+  componentDidUpdate(pp, ps){ if (ps.cart !== this.state.cart) this.shopSave(this.state.cart); }
+  flash(text){
+    var self = this; clearTimeout(this.toastT);
+    this.setState(function(st){ return { toast: text, bump: (st.bump || 0) + 1 }; });
+    this.toastT = setTimeout(function(){ self.setState({ toast: null }); }, 2400);
+  }
+  addLines(lines, text){
+    this.setState(function(st){ return { cart: mergeLines(st.cart.concat(lines.map(function(l){ return Object.assign({ key: uid() }, l); }))) }; });
+    this.flash(text);
+  }
+  goMenu(view){
+    this.setState({ shopView: view, cartOpen: false, menu: false });
+    try { var el = document.getElementById('menu'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+  openCustom(pid, line){
+    this.setState({ custom: line
+      ? { pid: line.pid, milk: line.milk, extras: (line.extras || []).slice(), qty: line.qty, editKey: line.key }
+      : { pid: pid, milk: CAT.milks[0], extras: [], qty: 1, editKey: null }, cartOpen: false });
+  }
+  saveCustom(){
+    var c = this.state.custom; if (!c) return;
+    var line = { type: 'matcha', pid: c.pid, milk: c.milk, extras: c.extras.slice().sort(), qty: c.qty };
+    if (c.editKey) {
+      this.setState(function(st){ return { custom: null, cartOpen: true, cart: mergeLines(st.cart.map(function(l){ return l.key === c.editKey ? Object.assign({ key: l.key }, line) : l; })) }; });
+    } else {
+      this.setState({ custom: null });
+      this.addLines([line], 'Toegevoegd: ' + BYID[c.pid].name + ' Matcha');
+    }
+  }
+  setQty(key, d){
+    this.setState(function(st){ return { cart: st.cart.map(function(l){ return l.key === key ? Object.assign({}, l, { qty: Math.max(1, l.qty + d) }) : l; }) }; });
+  }
+  removeLine(key){ this.setState(function(st){ return { cart: st.cart.filter(function(l){ return l.key !== key; }) }; }); }
+  editBox(line){ this.setState({ box: { size: line.size, picks: Object.assign({}, line.picks), editKey: line.key }, cartOpen: false }); this.goMenu('box'); }
+  addBox(){
+    var b = this.state.box, n = boxCount(b.picks); if (n !== b.size) return;
+    var picks = {}; Object.keys(b.picks).forEach(function(k){ if (b.picks[k] > 0) picks[k] = b.picks[k]; });
+    var line = { type: 'box', size: b.size, picks: picks, qty: 1 };
+    if (b.editKey) {
+      var key = b.editKey;
+      this.setState(function(st){ return { box: { size: b.size, picks: {}, editKey: null }, cartOpen: true, cart: mergeLines(st.cart.map(function(l){ return l.key === key ? Object.assign({ key: key }, line, { qty: l.qty }) : l; })) }; });
+    } else {
+      this.setState({ box: { size: b.size, picks: {}, editKey: null } });
+      this.addLines([line], 'Toegevoegd: Mix & Match Box (' + b.size + ')');
+    }
+  }
+  minDate(){ return this.state.cart.some(function(l){ return l.type === 'box'; }) ? addDays(1) : addDays(0); }
+  postAllowed(){ var c = this.state.cart; return c.length > 0 && c.every(function(l){ return l.type === 'box'; }); }
+  validate(){
+    var f = this.state.form, e = {}, post = f.method === 'post' && this.postAllowed();
+    if (!f.first.trim()) e.first = 'Vul je voornaam in.';
+    if (!f.last.trim()) e.last = 'Vul je achternaam in.';
+    if (f.phone.replace(/[^0-9]/g, '').length < 9) e.phone = 'Vul een geldig telefoonnummer in.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Vul een geldig e-mailadres in.';
+    if (post) {
+      if (!f.street.trim()) e.street = 'Vul je straat en huisnummer in.';
+      if (!/^[1-9][0-9]{3}\s?[A-Za-z]{2}$/.test(f.postcode.trim())) e.postcode = 'Vul een geldige postcode in, bijv. 4921 AB.';
+      if (!f.city.trim()) e.city = 'Vul je woonplaats in.';
+    } else {
+      var min = this.minDate();
+      if (!f.date) e.date = 'Kies een afhaaldatum.';
+      else if (f.date < min) e.date = min === addDays(1) ? 'Een box bestel je minimaal één dag van tevoren. Kies morgen of later.' : 'Kies vandaag of een latere datum.';
+      if (!f.time) e.time = 'Kies een afhaaltijd.';
+      else if (f.date === addDays(0)) {
+        var now = new Date(), p = f.time.split(':'), h = +p[0], mins = (h < 17 ? h + 24 : h) * 60 + (+p[1]);
+        var nowM = now.getHours() * 60 + now.getMinutes(); if (now.getHours() < 2) nowM += 24 * 60;
+        if (mins < nowM + 30) e.time = 'Dit tijdstip is te snel. Kies een tijd minimaal 30 minuten vanaf nu.';
+      }
+    }
+    return e;
+  }
+  submitOrder(){
+    var self = this, st = this.state;
+    if (st.sending || !st.cart.length) return;
+    var errors = this.validate();
+    if (Object.keys(errors).length) { this.setState({ errors: errors, failed: false }); return; }
+    var form = Object.assign({}, st.form, { method: st.form.method === 'post' && this.postAllowed() ? 'post' : 'pickup' });
+    var payload = buildOrderPayload(st.cart, form);
+    this.setState({ errors: {}, failed: false, sending: true });
+    // No backend is connected yet: simulate the request. Replace with a call to the Supabase edge function.
+    setTimeout(function(){
+      if (self.state.simFail) { self.setState({ sending: false, failed: true }); return; }
+      var d = new Date(), num = 'MOMO-' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+      var lines = st.cart.map(function(l){ return { img: lineImg(l), name: lineName(l), details: lineDetails(l), qty: l.qty, total: eur(unitPrice(l) * l.qty) }; });
+      var t = payload.client_totals;
+      self.setState({ sending: false, cart: [], checkout: 'done', done: {
+        number: num, lines: lines, subtotal: eur(t.subtotal_cents), shipping: t.shipping_cents ? eur(t.shipping_cents) : '€0,00', total: eur(t.total_cents),
+        fulTitle: form.method === 'post' ? 'Verzending' : 'Afhalen',
+        ful: form.method === 'post' ? 'Per post (+ €5,85)\n' + form.street + '\n' + form.postcode.toUpperCase() + ' ' + form.city : 'Afhalen in Made (omgeving Breda en Oosterhout)\n' + niceDate(form.date) + ' om ' + form.time,
+        contact: form.first + ' ' + form.last + '\n' + form.phone + '\n' + form.email,
+        simulated: true
+      }, form: Object.assign({}, EMPTY_FORM) });
+      try { window.console && console.info('[Momo Café] Gesimuleerde bestelling, niet verstuurd:', payload); } catch (e) {}
+    }, 1400);
+  }
+  shopVals(){
+    var self = this, st = this.state;
+    var view = st.shopView;
+    var tabDefs = [['matcha','Matcha',CAT.products[0].img],['cookies','Cookies',BYID['cookie-lotus'].img],['specials','Specials',BYID['special-mojito'].img],['box','Mix & Match Box',CAT.boxImg]];
+    var shop = {
+      isOverview: view === 'overview', isBrowser: view !== 'overview',
+      isMatcha: view === 'matcha', isCookies: view === 'cookies', isSpecials: view === 'specials', isBox: view === 'box',
+      openMatcha: function(){ self.goMenu('matcha'); }, openCookies: function(){ self.goMenu('cookies'); },
+      openSpecials: function(){ self.goMenu('specials'); }, openBox: function(){ self.goMenu('box'); },
+      toOverview: function(){ self.setState({ shopView: 'overview' }); },
+      tabs: tabDefs.map(function(t){ return { label: t[1], img: t[2], cls: 'tab' + (view === t[0] ? ' on' : ''), sel: view === t[0] ? 'true' : 'false', go: function(){ self.setState({ shopView: t[0] }); } }; }),
+      matcha: ids('matcha').map(function(p, i){ return { name: p.name, img: p.img, alt: 'Iced ' + p.name + ' matcha van Momo Café', price: eur(p.price), aria: 'Kies ' + p.name + ' matcha', delay: 'animation-delay:' + (i * 60) + 'ms', choose: function(){ self.openCustom(p.id); } }; }),
+      cookies: ids('cookie').map(function(p, i){
+        var q = (st.cookieQty || {})[p.id] || 1;
+        var setQ = function(n){ self.setState(function(s){ var o = Object.assign({}, s.cookieQty); o[p.id] = Math.max(1, n); return { cookieQty: o }; }); };
+        return { name: p.name, img: p.img, alt: p.name + ' cookie van Momo Café', price: eur(p.price), qty: q, decOff: q <= 1, qtyLabel: 'Aantal ' + p.name,
+          aria: q + '× ' + p.name + ' toevoegen aan je tas', delay: 'animation-delay:' + (i * 60) + 'ms',
+          dec: function(){ setQ(q - 1); }, inc: function(){ setQ(q + 1); },
+          add: function(){ self.addLines([{ type: 'cookie', pid: p.id, qty: q }], 'Toegevoegd: ' + q + '× ' + p.name); setQ(1); } };
+      }),
+      specials: ids('special').map(function(p, i){ return { name: p.name, img: p.img, alt: p.name + ' van Momo Café', price: eur(p.price), aria: p.name + ' toevoegen aan je tas', delay: 'animation-delay:' + (i * 60) + 'ms',
+        add: function(){ self.addLines([{ type: 'special', pid: p.id, qty: 1 }], 'Toegevoegd: ' + p.name); } }; })
+    };
+    // box builder
+    var b = st.box, n = boxCount(b.picks), over = n > b.size, full = n === b.size;
+    var order = []; ids('cookie').forEach(function(p){ for (var i = 0; i < (b.picks[p.id] || 0); i++) order.push(p); });
+    var slots = []; for (var i = 0; i < b.size; i++) { (function(i){ var p = order[i];
+      slots.push({ cls: 'slot' + (p ? ' full' : ''), full: !!p, empty: !p, n: i + 1, img: p ? p.cut : '', name: p ? p.name : '', removeLabel: p ? 'Verwijder ' + p.name + ' uit je box' : '',
+        remove: function(){ if (!p) return; self.setState(function(s){ var pk = Object.assign({}, s.box.picks); pk[p.id] = Math.max(0, (pk[p.id] || 0) - 1); return { box: Object.assign({}, s.box, { picks: pk }) }; }); } }); })(i); }
+    var setPick = function(id, d){ self.setState(function(s){ var pk = Object.assign({}, s.box.picks); pk[id] = Math.max(0, (pk[id] || 0) + d); return { box: Object.assign({}, s.box, { picks: pk }) }; }); };
+    var box = {
+      paperCls: 'boxpaper s' + b.size, slots: slots,
+      countText: Math.min(n, b.size) + ' / ' + b.size + ' cookies', priceText: eur(CAT.boxes[String(b.size)]),
+      sizes: [4, 6].map(function(z){ return { label: z + ' koeken', price: eur(CAT.boxes[String(z)]), checked: b.size === z, pick: function(){ self.setState(function(s){ return { box: Object.assign({}, s.box, { size: z }) }; }); } }; }),
+      flavours: ids('cookie').map(function(p){ var c = b.picks[p.id] || 0; return { name: p.name, img: p.cut, count: c, label: p.name + ' in je box',
+        decOff: c === 0, incOff: n >= b.size, decLabel: 'Eén ' + p.name + ' minder', incLabel: 'Eén ' + p.name + ' toevoegen',
+        dec: function(){ setPick(p.id, -1); }, inc: function(){ setPick(p.id, 1); } }; }),
+      status: over ? 'Te veel cookies: haal er ' + (n - b.size) + ' uit voor een box van ' + b.size + '.' : (full ? 'Je box is compleet.' : 'Nog ' + (b.size - n) + ' ' + (b.size - n === 1 ? 'cookie' : 'cookies') + ' kiezen.'),
+      statusCls: over ? 'warn' : '', hasAny: n > 0,
+      clear: function(){ self.setState(function(s){ return { box: Object.assign({}, s.box, { picks: {} }) }; }); },
+      addOff: !full, add: function(){ self.addBox(); },
+      addLabel: (b.editKey ? 'Wijzigingen opslaan' : 'Box toevoegen') + ' · ' + eur(CAT.boxes[String(b.size)])
+    };
+    // customise sheet
+    var c = st.custom, custom = { open: !!c };
+    if (c) {
+      var p = BYID[c.pid], unit = unitPrice({ type: 'matcha', pid: c.pid, extras: c.extras });
+      var setC = function(o){ self.setState(function(s){ return { custom: Object.assign({}, s.custom, o) }; }); };
+      custom = { open: true, name: p.name, img: p.img, alt: 'Iced ' + p.name + ' matcha van Momo Café', qty: c.qty, decOff: c.qty <= 1,
+        milks: CAT.milks.map(function(m){ return { name: m, checked: c.milk === m, pick: function(){ setC({ milk: m }); } }; }),
+        extras: CAT.extras.map(function(x){ var on = c.extras.indexOf(x.id) >= 0; return { name: x.name, price: '+' + eur(x.price), checked: on,
+          toggle: function(){ var ex = c.extras.filter(function(y){ return y !== x.id; });
+            if (!on) { if (x.group) ex = ex.filter(function(y){ var e = extraById(y); return !(e && e.group === x.group); }); ex.push(x.id); }
+            setC({ extras: ex }); } }; }),
+        unitText: c.qty + ' × ' + eur(unit), total: eur(unit * c.qty),
+        dec: function(){ setC({ qty: Math.max(1, c.qty - 1) }); }, inc: function(){ setC({ qty: c.qty + 1 }); },
+        close: function(){ self.setState({ custom: null, cartOpen: !!c.editKey }); },
+        save: function(){ self.saveCustom(); },
+        saveLabel: (c.editKey ? 'Wijzigingen opslaan · ' : 'Toevoegen · ') + eur(unit * c.qty) };
+    }
+    // cart
+    var count = 0, sub = 0; st.cart.forEach(function(l){ count += l.qty; sub += unitPrice(l) * l.qty; });
+    var cart = {
+      count: count, hasItems: st.cart.length > 0, isEmpty: st.cart.length === 0, isOpen: !!st.cartOpen,
+      countCls: 'bag-count bump' + ((st.bump || 0) % 2), countText: count ? '(' + count + ')' : '',
+      bagLabel: 'Je tas openen, ' + count + (count === 1 ? ' artikel' : ' artikelen'),
+      open: function(){ self.setState({ cartOpen: true, menu: false }); }, close: function(){ self.setState({ cartOpen: false }); },
+      keepShopping: function(){ self.setState({ cartOpen: false }); },
+      browse: function(){ self.goMenu(st.shopView === 'overview' ? 'matcha' : st.shopView); },
+      checkout: function(){ var f = Object.assign({}, st.form); if (!f.date) f.date = self.minDate(); if (f.method === 'post' && !self.postAllowed()) f.method = 'pickup';
+        self.setState({ cartOpen: false, checkout: 'form', form: f, errors: {}, failed: false }); },
+      subtotal: eur(sub), shipNote: 'Bij afrekenen',
+      lines: st.cart.map(function(l){ return { img: lineImg(l), name: lineName(l), details: lineDetails(l), qty: l.qty, decOff: l.qty <= 1, qtyLabel: 'Aantal ' + lineName(l),
+        unit: eur(unitPrice(l)) + ' per stuk', total: eur(unitPrice(l) * l.qty), editable: l.type === 'matcha' || l.type === 'box',
+        dec: function(){ self.setQty(l.key, -1); }, inc: function(){ self.setQty(l.key, 1); }, remove: function(){ self.removeLine(l.key); },
+        edit: function(){ if (l.type === 'matcha') self.openCustom(null, l); else self.editBox(l); } }; })
+    };
+    // checkout
+    var f = st.form, errs = st.errors || {}, postOk = this.postAllowed(), method = f.method === 'post' && postOk ? 'post' : 'pickup';
+    var hasBox = st.cart.some(function(l){ return l.type === 'box'; });
+    var fld = function(name){ var e = errs[name]; return { value: f[name], err: e || '', hasErr: !!e, invalid: e ? 'true' : 'false', cls: 'field' + (e ? ' bad' : ''),
+      set: function(ev){ var v = ev.target.value; self.setState(function(s){ var o = Object.assign({}, s.form); o[name] = v; var er = Object.assign({}, s.errors); delete er[name]; return { form: o, errors: er }; }); } }; };
+    var shipC = method === 'post' ? CAT.shipping : 0;
+    var co = {
+      open: !!st.checkout, isForm: st.checkout === 'form', isDone: st.checkout === 'done',
+      f: { first: fld('first'), last: fld('last'), phone: fld('phone'), email: fld('email'), date: fld('date'), time: fld('time'), street: fld('street'), postcode: fld('postcode'), city: fld('city'), notes: fld('notes') },
+      isPickup: method === 'pickup', isPost: method === 'post', postOff: !postOk, hasBox: hasBox, minDate: this.minDate(),
+      timeCls: 'timefs' + (errs.time ? ' bad' : ''),
+      slots: PICKUP_SLOTS.map(function(t){ return { t: t, checked: f.time === t, pick: function(){ self.setState(function(s){ var er = Object.assign({}, s.errors); delete er.time; return { form: Object.assign({}, s.form, { time: t }), errors: er }; }); } }; }),
+      pickPickup: function(){ self.setState(function(s){ return { form: Object.assign({}, s.form, { method: 'pickup' }) }; }); },
+      pickPost: function(){ if (postOk) self.setState(function(s){ return { form: Object.assign({}, s.form, { method: 'post' }) }; }); },
+      showPostNote: !postOk, postNote: hasBox
+        ? 'Per post kan alleen als je tas uitsluitend Mix & Match boxen bevat. Drankjes en losse cookies haal je af in Made. Wil je je box laten opsturen? Plaats dan aparte bestellingen.'
+        : 'Per post is alleen mogelijk voor Mix & Match boxen. Matcha, specials en losse cookies haal je af in Made.',
+      lines: st.cart.map(function(l){ return { img: lineImg(l), name: lineName(l), details: lineDetails(l), qty: l.qty, total: eur(unitPrice(l) * l.qty) }; }),
+      subtotal: eur(sub), shipping: shipC ? eur(shipC) : '€0,00', total: eur(sub + shipC),
+      fulLabel: method === 'post' ? 'Verzending' : 'Afhalen',
+      fulWhen: method === 'post' ? 'Per post' : (f.date ? niceDate(f.date).replace(/ \d{4}$/, '') + (f.time ? ', ' + f.time : '') : 'Kies datum en tijd'),
+      hasErrors: Object.keys(errs).length > 0, failed: !!st.failed, sending: !!st.sending, busy: st.sending ? 'true' : 'false',
+      submitLabel: st.sending ? 'Bezig met plaatsen…' : (st.failed ? 'Opnieuw proberen' : 'Bestelling plaatsen'),
+      submit: function(){ self.submitOrder(); }, simFail: !!st.simFail, toggleSimFail: function(){ self.setState({ simFail: !st.simFail }); },
+      backToBag: function(){ self.setState({ checkout: null, cartOpen: true }); },
+      home: function(){ self.setState({ checkout: null, done: null, shopView: 'overview' }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
+    };
+    if (st.done) co.isDone = st.checkout === 'done';
+    var d = st.done || {};
+    var done = { number: d.number || '', lines: d.lines || [], subtotal: d.subtotal || '', shipping: d.shipping || '', total: d.total || '', fulTitle: d.fulTitle || '', ful: d.ful || '', contact: d.contact || '',
+      lead: d.simulated ? 'Dit was een simulatie: er is nog geen backend gekoppeld, dus Momo Café heeft deze bestelling niet ontvangen. Zodra de koppeling live is, staat hier: “Je bestelling is succesvol ontvangen door Momo Café.”' : 'Je bestelling is succesvol ontvangen door Momo Café.' };
+    return { shop: shop, box: box, custom: custom, cart: cart, co: co, done: done, toast: { show: !!st.toast && !st.cartOpen && !st.checkout, text: st.toast || '' } };
+  }
+
+  aboutMount(){
+    var self = this, reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    var all = function(){ var s = {}; ["ap-b1", "ap-b2", "ap-b3", "ap-edge", "ap-head", "ap-story"].forEach(function(k){ s[k] = true; }); self.setState({ abSeen: s }); };
+    if (reduce || !('IntersectionObserver' in window)) { all(); return; }
+    this.abIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) { var k = en.target.getAttribute('data-rv');
+        self.setState(function(st){ var s = Object.assign({}, st.abSeen); s[k] = true; return { abSeen: s }; }); self.abIO.unobserve(en.target); } });
+    }, { threshold: 0.18 });
+    setTimeout(function(){ document.querySelectorAll('.ap-about [data-rv]').forEach(function(el){ self.abIO.observe(el); }); }, 60);
+  }
+  aboutUnmount(){ if (this.abIO) this.abIO.disconnect(); }
+  aboutVals(){
+    var self = this, seen = this.state.abSeen || {};
+    var rv = function(k, cls){ return cls + (seen[k] ? ' on' : ''); };
+    return { ab: { edge: rv('ap-edge', 'ap-edge-sticker ap-drop'), head: rv('ap-head', 'ap-p-head'), story: rv('ap-story', 'ap-story'), b1: rv('ap-b1', 'ap-beat ap-big'), b2: rv('ap-b2', 'ap-beat ap-flip'), b3: rv('ap-b3', 'ap-beat'), s1: rv('ap-b1', 'ap-s1 ap-drop'), s2: rv('ap-b2', 'ap-s2 ap-drop'), s3: rv('ap-b2', 'ap-s3 ap-drop'), s4: rv('ap-b3', 'ap-s4 ap-drop'),
+      toMenu: function(e){ if (e && e.preventDefault) e.preventDefault(); self.goMenu('overview'); } } };
+  }
+
+  cardMount(){
+    var self = this;
+    this.onCardScroll = function(){ if (self.cardRaf) return; self.cardRaf = requestAnimationFrame(function(){ self.cardRaf = 0;
+      var el = document.querySelector('.shop'); if (!el) return;
+      var vh = window.innerHeight || 800, top = el.getBoundingClientRect().top;
+      var p = (vh * 0.6 - top) / (vh * 0.48); p = p < 0 ? 0 : p > 1 ? 1 : p;
+      p = 1 - Math.pow(1 - p, 2);
+      el.style.setProperty('--mk', p.toFixed(3)); }); };
+    window.addEventListener('scroll', this.onCardScroll, { passive: true });
+    window.addEventListener('resize', this.onCardScroll);
+    setTimeout(this.onCardScroll, 80);
+  }
+  cardUnmount(){ window.removeEventListener('scroll', this.onCardScroll); window.removeEventListener('resize', this.onCardScroll); if (this.cardRaf) cancelAnimationFrame(this.cardRaf); }
+
+  arm(){
+    var self = this; clearInterval(this.t);
+    this.t = setInterval(function(){ if (!self.state.paused) self.go(1, true); }, (this.props.interval ?? 5.2) * 1000);
+  }
+  go(d, auto){
+    var n = SLIDES.length;
+    this.setState(function(st){ return { prev: st.i, i: (st.i + d + n) % n }; });
+    if (!auto) this.arm();
+  }
+  renderVals(){
+    var self = this, st = this.state, n = SLIDES.length, first = st.prev === -1;
+    var slides = SLIDES.map(function(s, k){
+      var len = s.word.length;
+      var fw = Math.min(84 / (len * 0.56), 30).toFixed(2);
+      var back = [], front = [];
+      SLOTS.forEach(function(sl, j){
+        var ox = ((50 - sl.x) * ASPECT / sl.w) * 100 + 50;
+        var oy = ((60 - sl.y) / sl.w) * 100 + 50;
+        var c = {
+          src: s.cookies[j],
+          cls: 'ck ' + (sl.front ? 'front' : 'back') + (sl.m ? ' mhide' : ''),
+          pos: 'left:' + sl.x + '%;top:' + sl.y + '%;width:' + sl.w + 'cqh;transform:translate(-50%,-50%) rotate(' + sl.r + 'deg)',
+          anim: 'transform-origin:' + ox.toFixed(1) + '% ' + oy.toFixed(1) + '%;animation-delay:' + ((first ? 150 : 380) + j * 40) + 'ms',
+          img: (sl.b ? 'filter:blur(' + sl.b + 'px);' : '') + 'animation-delay:-' + (j * 1.7).toFixed(1) + 's'
+        };
+        (sl.front ? front : back).push(c);
+      });
+      return {
+        word: s.word, cup: s.cup, back: back, front: front,
+        alt: 'Iced ' + s.name + ' matcha van Momo Café',
+        fs: 'font-size:min(' + fw + 'cqw,var(--wcap,31cqh))',
+        cls: 'slide ' + (k === st.i ? (first ? 'is-in is-first' : 'is-in') : (k === st.prev ? 'is-out' : 'is-wait')),
+        hidden: k === st.i ? 'false' : 'true'
+      };
+    });
+    var cur = SLIDES[st.i];
+    return Object.assign({
+      slides: slides,
+      cur: { name: cur.name, count: pad(st.i + 1) + ' / ' + pad(n) },
+      next: function(){ self.go(1); },
+      prev: function(){ self.go(-1); },
+      paused: st.paused, playing: !st.paused,
+      pauseLabel: st.paused ? 'Diashow afspelen' : 'Diashow pauzeren',
+      togglePause: function(){ self.setState({ paused: !st.paused }); },
+      menuOpen: st.menu, menuClosed: !st.menu,
+      menuExpanded: st.menu ? 'true' : 'false',
+      menuLabel: st.menu ? 'Menu sluiten' : 'Menu openen',
+      toggleMenu: function(){ self.setState({ menu: !st.menu }); },
+      closeMenu: function(){ self.setState({ menu: false }); }
+    }, this.shopVals(), this.aboutVals());
+  }
+}
+
+
+MomoRuntime.mount(Component, document.getElementById('momo-template'), document.getElementById('app'), {"autoplay": true, "interval": 5.2});
+})();
+</script>
+</body>
+</html>

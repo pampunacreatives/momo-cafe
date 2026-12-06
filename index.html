@@ -1051,8 +1051,7 @@ a{color:#49291D}a:hover{color:#2E1911}
 <div class="co" role="dialog" aria-modal="true" aria-label="Afrekenen">
 <div class="co-in">
 <div class="co-top"><img src="assets/logo-brown.webp" alt="Momo Café"><sc-if value="{{co.isForm}}" hint-placeholder-val="{{ true }}"><button type="button" class="back" onClick="{{co.backToBag}}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 9h-11M8 4.5L3.5 9 8 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Terug naar je tas</button></sc-if></div>
-<div class="proto" role="note"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M9 8v4.5M9 5.6v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div class="proto-body"><strong>Prototype.</strong> Er is nog geen backend gekoppeld: bestellingen worden gesimuleerd en komen nog niet bij Momo Café aan.
-<sc-if value="{{co.isForm}}" hint-placeholder-val="{{ true }}"><br><label class="switch"><input type="checkbox" checked="{{co.simFail}}" onChange="{{co.toggleSimFail}}"> Simuleer een mislukte verzending</label></sc-if></div></div>
+<div class="proto" role="note"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.2" stroke="currentColor" stroke-width="1.6"/><path d="M9 8v4.5M9 5.6v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div class="proto-body"><strong>Bestellen via WhatsApp.</strong> Controleer en verstuur je bestelling in WhatsApp. Momo Café bevestigt je bestelling daar.</div></div>
 <sc-if value="{{co.isForm}}" hint-placeholder-val="{{ true }}">
 <h1>Afrekenen</h1>
 <div class="co-grid">
@@ -1109,29 +1108,10 @@ a{color:#49291D}a:hover{color:#2E1911}
 <div class="sumrow muted"><span>{{co.fulLabel}}</span><span>{{co.fulWhen}}</span></div>
 <div class="sumrow total"><span>Totaal</span><span>{{co.total}}</span></div>
 <sc-if value="{{co.hasErrors}}" hint-placeholder-val="{{ false }}"><div class="alert" role="alert">Controleer de gemarkeerde velden en probeer het opnieuw.</div></sc-if>
-<sc-if value="{{co.failed}}" hint-placeholder-val="{{ false }}"><div class="alert" role="alert">Het plaatsen van je bestelling is niet gelukt. Je tas en gegevens zijn bewaard; probeer het opnieuw of bestel via WhatsApp.</div></sc-if>
-<button type="button" class="big-btn" onClick="{{co.submit}}" disabled="{{co.sending}}" aria-busy="{{co.busy}}"><sc-if value="{{co.sending}}" hint-placeholder-val="{{ false }}"><span class="spin" aria-hidden="true"></span></sc-if>{{co.submitLabel}}</button>
+<sc-if value="{{co.failed}}" hint-placeholder-val="{{ false }}"><div class="alert" role="alert">WhatsApp kon niet worden geopend. Sta pop-ups toe en probeer het opnieuw. Je tas en gegevens zijn bewaard.</div></sc-if>
+<button type="button" class="big-btn" onClick="{{co.submit}}">Open bestelling in WhatsApp</button>
 <p class="fine">Lukt het niet? <a href="https://wa.me/31683520326" target="_blank" rel="noopener">Bestel via WhatsApp</a> (06 83 52 03 26).</p>
 </aside>
-</div>
-</sc-if>
-<sc-if value="{{co.isDone}}" hint-placeholder-val="{{ false }}">
-<div class="done">
-<div class="done-badge"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h1>Bedankt voor je bestelling!</h1>
-<p class="done-lead">{{done.lead}}</p>
-<div class="ordno">Bestelnummer <span>{{done.number}}</span></div>
-<div class="done-grid">
-<div class="done-card wide"><h2>Je bestelling</h2>
-<ul class="mini"><sc-for list="{{done.lines}}" as="l" hint-placeholder-count="2"><li><img src="{{l.img}}" alt=""><div><b>{{l.qty}}× {{l.name}}</b><sc-for list="{{l.details}}" as="d" hint-placeholder-count="1"><span class="det">{{d}}</span></sc-for></div><em>{{l.total}}</em></li></sc-for></ul>
-<div class="sumrow"><span>Subtotaal</span><span>{{done.subtotal}}</span></div>
-<div class="sumrow muted"><span>Verzendkosten</span><span>{{done.shipping}}</span></div>
-<div class="sumrow total"><span>Totaal</span><span>{{done.total}}</span></div>
-</div>
-<div class="done-card"><h2>{{done.fulTitle}}</h2><p style="white-space:pre-line">{{done.ful}}</p></div>
-<div class="done-card"><h2>Contactgegevens</h2><p style="white-space:pre-line">{{done.contact}}</p></div>
-</div>
-<button type="button" class="big-btn" onClick="{{co.home}}">Terug naar home</button>
 </div>
 </sc-if>
 </div>
@@ -1204,24 +1184,26 @@ function niceDate(iso){
 // Pickup window: daily 17:00–01:00, in half-hour slots.
 var PICKUP_SLOTS = (function(){ var s = []; for (var m = 17 * 60; m < 25 * 60; m += 30) { var h = Math.floor(m / 60) % 24, mm = m % 60; s.push((h < 10 ? '0' : '') + h + ':' + (mm ? '30' : '00')); } return s; })();
 var EMPTY_FORM = { first:'', last:'', phone:'', email:'', method:'pickup', date:'', time:'', street:'', postcode:'', city:'', notes:'' };
-// The order as it would be sent to the backend (Supabase edge function). Prices are informative only:
-// the server recomputes every price from its own product table and rejects mismatches.
-function buildOrderPayload(cart, form){
+function buildWhatsAppOrderUrl(cart, form){
   var post = form.method === 'post';
-  return {
-    client_ref: uid(),
-    customer: { first_name: form.first.trim(), last_name: form.last.trim(), phone: form.phone.trim(), email: form.email.trim() },
-    fulfillment: post
-      ? { method: 'post', address: { street: form.street.trim(), postcode: form.postcode.trim().toUpperCase(), city: form.city.trim(), country: 'NL' } }
-      : { method: 'pickup', pickup_date: form.date, pickup_time: form.time, location: 'Made' },
-    notes: form.notes.trim() || null,
-    items: cart.map(function(l){
-      return { product_id: l.type === 'box' ? 'box-' + l.size : l.pid, type: l.type, quantity: l.qty,
-        options: l.type === 'matcha' ? { milk: l.milk, extras: l.extras || [] } : (l.type === 'box' ? { box_size: l.size, picks: l.picks } : {}),
-        client_unit_price_cents: unitPrice(l) };
-    }),
-    client_totals: (function(){ var s = 0; cart.forEach(function(l){ s += unitPrice(l) * l.qty; }); var sh = post ? CAT.shipping : 0; return { subtotal_cents: s, shipping_cents: sh, total_cents: s + sh }; })()
-  };
+  var subtotal = 0;
+  var message = ['Hoi Momo Café, ik wil graag bestellen:', ''];
+  cart.forEach(function(l){
+    var total = unitPrice(l) * l.qty;
+    subtotal += total;
+    message.push(l.qty + '× ' + lineName(l) + ' — ' + eur(total));
+    lineDetails(l).forEach(function(detail){ message.push('  • ' + detail); });
+  });
+  var shipping = post ? CAT.shipping : 0;
+  message.push('', 'Subtotaal: ' + eur(subtotal), 'Verzendkosten: ' + eur(shipping), 'Totaal: ' + eur(subtotal + shipping), '');
+  if (post) {
+    message.push('Verzending per post', form.street.trim(), form.postcode.trim().toUpperCase() + ' ' + form.city.trim(), 'Nederland');
+  } else {
+    message.push('Afhalen in Made', niceDate(form.date) + ' om ' + form.time);
+  }
+  message.push('', 'Naam: ' + form.first.trim() + ' ' + form.last.trim(), 'Telefoon: ' + form.phone.trim(), 'E-mail: ' + form.email.trim());
+  if (form.notes.trim()) message.push('', 'Opmerkingen: ' + form.notes.trim());
+  return 'https://wa.me/31683520326?text=' + encodeURIComponent(message.join('\n'));
 }
 
 var SLIDES = [{"word": "Original", "name": "Original", "cup": "assets/m-original.webp", "cookies": ["assets/c-lotus.webp", "assets/c-kinder.webp", "assets/c-oreo.webp", "assets/c-birthday.webp", "assets/c-kokos.webp", "assets/c-redvelvet.webp", "assets/c-lotus.webp", "assets/c-oreo.webp"]}, {"word": "Strawberry", "name": "Strawberry", "cup": "assets/m-strawberry.webp", "cookies": ["assets/c-redvelvet.webp", "assets/c-birthday.webp", "assets/c-kokos.webp", "assets/c-lotus.webp", "assets/c-oreo.webp", "assets/c-redvelvet.webp", "assets/c-birthday.webp", "assets/c-kinder.webp"]}, {"word": "Mango", "name": "Mango", "cup": "assets/m-mango.webp", "cookies": ["assets/c-kokos.webp", "assets/c-lotus.webp", "assets/c-birthday.webp", "assets/c-kinder.webp", "assets/c-redvelvet.webp", "assets/c-kokos.webp", "assets/c-lotus.webp", "assets/c-oreo.webp"]}, {"word": "Vanilla", "name": "Vanilla", "cup": "assets/m-vanilla.webp", "cookies": ["assets/c-birthday.webp", "assets/c-oreo.webp", "assets/c-lotus.webp", "assets/c-redvelvet.webp", "assets/c-kinder.webp", "assets/c-birthday.webp", "assets/c-kokos.webp", "assets/c-lotus.webp"]}, {"word": "White Chocolate", "name": "White Chocolate", "cup": "assets/m-whitechoc.webp", "cookies": ["assets/c-oreo.webp", "assets/c-kokos.webp", "assets/c-kinder.webp", "assets/c-lotus.webp", "assets/c-birthday.webp", "assets/c-oreo.webp", "assets/c-redvelvet.webp", "assets/c-kokos.webp"]}];
@@ -1238,7 +1220,7 @@ var SLOTS = [
 var ASPECT = 2.4;
 function pad(n){ return (n<10?'0':'')+n; }
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { i:0, prev:-1, paused:false, menu:false, shopView:'overview', cookieQty:{}, custom:null, box:{ size:4, picks:{}, editKey:null }, cart:[], cartOpen:false, toast:null, bump:0, checkout:null, form:Object.assign({}, EMPTY_FORM), errors:{}, sending:false, failed:false, simFail:false, done:null, abSeen:{} }; }
+  constructor(p){ super(p); this.state = { i:0, prev:-1, paused:false, menu:false, shopView:'overview', cookieQty:{}, custom:null, box:{ size:4, picks:{}, editKey:null }, cart:[], cartOpen:false, toast:null, bump:0, checkout:null, form:Object.assign({}, EMPTY_FORM), errors:{}, failed:false, abSeen:{} }; }
   componentDidMount(){
     var rm = false;
     try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e) {}
@@ -1326,28 +1308,17 @@ class Component extends DCLogic {
     return e;
   }
   submitOrder(){
-    var self = this, st = this.state;
-    if (st.sending || !st.cart.length) return;
+    var st = this.state;
+    if (!st.cart.length) return;
     var errors = this.validate();
     if (Object.keys(errors).length) { this.setState({ errors: errors, failed: false }); return; }
     var form = Object.assign({}, st.form, { method: st.form.method === 'post' && this.postAllowed() ? 'post' : 'pickup' });
-    var payload = buildOrderPayload(st.cart, form);
-    this.setState({ errors: {}, failed: false, sending: true });
-    // No backend is connected yet: simulate the request. Replace with a call to the Supabase edge function.
-    setTimeout(function(){
-      if (self.state.simFail) { self.setState({ sending: false, failed: true }); return; }
-      var d = new Date(), num = 'MOMO-' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-      var lines = st.cart.map(function(l){ return { img: lineImg(l), name: lineName(l), details: lineDetails(l), qty: l.qty, total: eur(unitPrice(l) * l.qty) }; });
-      var t = payload.client_totals;
-      self.setState({ sending: false, cart: [], checkout: 'done', done: {
-        number: num, lines: lines, subtotal: eur(t.subtotal_cents), shipping: t.shipping_cents ? eur(t.shipping_cents) : '€0,00', total: eur(t.total_cents),
-        fulTitle: form.method === 'post' ? 'Verzending' : 'Afhalen',
-        ful: form.method === 'post' ? 'Per post (+ €5,85)\n' + form.street + '\n' + form.postcode.toUpperCase() + ' ' + form.city : 'Afhalen in Made (omgeving Breda en Oosterhout)\n' + niceDate(form.date) + ' om ' + form.time,
-        contact: form.first + ' ' + form.last + '\n' + form.phone + '\n' + form.email,
-        simulated: true
-      }, form: Object.assign({}, EMPTY_FORM) });
-      try { window.console && console.info('[Momo Café] Gesimuleerde bestelling, niet verstuurd:', payload); } catch (e) {}
-    }, 1400);
+    var url = buildWhatsAppOrderUrl(st.cart, form);
+    var chat = window.open('about:blank', '_blank');
+    if (!chat) { this.setState({ errors: {}, failed: true }); return; }
+    chat.opener = null;
+    chat.location.replace(url);
+    this.setState({ errors: {}, failed: false });
   }
   shopVals(){
     var self = this, st = this.state;
@@ -1433,7 +1404,7 @@ class Component extends DCLogic {
       set: function(ev){ var v = ev.target.value; self.setState(function(s){ var o = Object.assign({}, s.form); o[name] = v; var er = Object.assign({}, s.errors); delete er[name]; return { form: o, errors: er }; }); } }; };
     var shipC = method === 'post' ? CAT.shipping : 0;
     var co = {
-      open: !!st.checkout, isForm: st.checkout === 'form', isDone: st.checkout === 'done',
+      open: !!st.checkout, isForm: st.checkout === 'form',
       f: { first: fld('first'), last: fld('last'), phone: fld('phone'), email: fld('email'), date: fld('date'), time: fld('time'), street: fld('street'), postcode: fld('postcode'), city: fld('city'), notes: fld('notes') },
       isPickup: method === 'pickup', isPost: method === 'post', postOff: !postOk, hasBox: hasBox, minDate: this.minDate(),
       timeCls: 'timefs' + (errs.time ? ' bad' : ''),
@@ -1447,17 +1418,11 @@ class Component extends DCLogic {
       subtotal: eur(sub), shipping: shipC ? eur(shipC) : '€0,00', total: eur(sub + shipC),
       fulLabel: method === 'post' ? 'Verzending' : 'Afhalen',
       fulWhen: method === 'post' ? 'Per post' : (f.date ? niceDate(f.date).replace(/ \d{4}$/, '') + (f.time ? ', ' + f.time : '') : 'Kies datum en tijd'),
-      hasErrors: Object.keys(errs).length > 0, failed: !!st.failed, sending: !!st.sending, busy: st.sending ? 'true' : 'false',
-      submitLabel: st.sending ? 'Bezig met plaatsen…' : (st.failed ? 'Opnieuw proberen' : 'Bestelling plaatsen'),
-      submit: function(){ self.submitOrder(); }, simFail: !!st.simFail, toggleSimFail: function(){ self.setState({ simFail: !st.simFail }); },
-      backToBag: function(){ self.setState({ checkout: null, cartOpen: true }); },
-      home: function(){ self.setState({ checkout: null, done: null, shopView: 'overview' }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} }
+      hasErrors: Object.keys(errs).length > 0, failed: !!st.failed,
+      submit: function(){ self.submitOrder(); },
+      backToBag: function(){ self.setState({ checkout: null, cartOpen: true }); }
     };
-    if (st.done) co.isDone = st.checkout === 'done';
-    var d = st.done || {};
-    var done = { number: d.number || '', lines: d.lines || [], subtotal: d.subtotal || '', shipping: d.shipping || '', total: d.total || '', fulTitle: d.fulTitle || '', ful: d.ful || '', contact: d.contact || '',
-      lead: d.simulated ? 'Dit was een simulatie: er is nog geen backend gekoppeld, dus Momo Café heeft deze bestelling niet ontvangen. Zodra de koppeling live is, staat hier: “Je bestelling is succesvol ontvangen door Momo Café.”' : 'Je bestelling is succesvol ontvangen door Momo Café.' };
-    return { shop: shop, box: box, custom: custom, cart: cart, co: co, done: done, toast: { show: !!st.toast && !st.cartOpen && !st.checkout, text: st.toast || '' } };
+    return { shop: shop, box: box, custom: custom, cart: cart, co: co, toast: { show: !!st.toast && !st.cartOpen && !st.checkout, text: st.toast || '' } };
   }
 
   aboutMount(){

@@ -128,8 +128,7 @@ a{color:#49291D}a:hover{color:#2E1911}
  .words{top:-2cqh}
  .cupwrap{height:68cqh;bottom:5cqh}
  .shadow{bottom:3.6cqh;width:32cqh;margin-left:-16cqh}
- .ctrl{position:static;justify-content:space-between;align-items:center;padding:4px 32px 22px;gap:12px}
- .count{padding:0;text-align:left;order:-1}
+ .ctrl{display:none}
  .next{padding:44px 32px 96px}
  .copy{max-width:34rem}
 }
@@ -150,7 +149,6 @@ a{color:#49291D}a:hover{color:#2E1911}
  .ck.mhide{display:none}
  .ck{scale:.62}
  .ck.front{z-index:5}
- .ctrl{padding:4px 18px 18px}
  .next{padding:36px 18px 72px}
  .copy{max-width:none}
  .copy h1{font-size:clamp(34px,10cqw,44px)}
@@ -781,15 +779,6 @@ a{color:#49291D}a:hover{color:#2E1911}
 </div>
 <div class="ctrl">
 <div class="flav"><small>Iced matcha</small><strong>{{cur.name}}</strong><span>€7,50</span></div>
-<div class="count" aria-hidden="true">{{cur.count}}</div>
-<div class="btns">
-<button class="rb" type="button" aria-label="Vorige smaak" onClick="{{prev}}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M14.5 9h-11M8 4.5L3.5 9 8 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<button class="rb" type="button" aria-label="{{pauseLabel}}" onClick="{{togglePause}}">
-<sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></sc-if>
-<sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></sc-if>
-</button>
-<button class="rb" type="button" aria-label="Volgende smaak" onClick="{{next}}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-</div>
 </div>
 </section>
 <section class="shop" id="menu" aria-labelledby="menu-title">
@@ -1512,7 +1501,7 @@ class Component extends DCLogic {
 }
 
 
-MomoRuntime.mount(Component, document.getElementById('momo-template'), document.getElementById('app'), {"autoplay": true, "interval": 5.2});
+MomoRuntime.mount(Component, document.getElementById('momo-template'), document.getElementById('app'), {"autoplay": false, "interval": 5.2});
 })();
 </script>
 </body>

@@ -485,6 +485,10 @@ a{color:#49291D}a:hover{color:#2E1911}
 .mini em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .alert{margin-top:16px;padding:14px 16px;border-radius:16px;background:#FBE4E1;color:#8E1F15;font-size:14.5px;line-height:1.45;font-weight:600}
 .fine{margin:14px 0 0;font-size:13.5px;line-height:1.5;color:#6B4A3C;text-align:center}
+.co-sent{max-width:560px;margin:28px auto 0;display:flex;flex-direction:column;gap:16px}.co-sent h1{margin:0}.co-sent p{margin:0;font-size:16px;line-height:1.5}
+.sent-ref{display:flex;flex-direction:column;gap:2px;padding:16px 20px;border-radius:20px;background:#FCEBDD}.sent-ref span{font-size:14px;color:#6B4A3C}.sent-ref b{font-size:34px;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.sent-steps{margin:0;padding-left:22px;font-size:16px;line-height:1.6}.ghost-btn{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:54px;border-radius:100px;border:1.5px solid var(--brown);color:var(--brown);font-size:16px;font-weight:650;cursor:pointer}.ghost-btn:focus-visible{outline:3px solid #B8562F;outline-offset:3px}
+.big-btn[disabled]{opacity:.65;cursor:default}
 .spin{width:18px;height:18px;border-radius:999px;border:2px solid rgba(255,255,255,.35);border-top-color:#FFFFFF;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* confirmation */
@@ -1192,10 +1196,24 @@ a{color:#49291D}a:hover{color:#2E1911}
 <div class="sumrow muted"><span>{{co.fulLabel}}</span><span>{{co.fulWhen}}</span></div>
 <div class="sumrow total"><span>Totaal</span><span>{{co.total}}</span></div>
 <sc-if value="{{co.hasErrors}}" hint-placeholder-val="{{ false }}"><div class="alert" role="alert">Controleer de gemarkeerde velden en probeer het opnieuw.</div></sc-if>
+<sc-if value="{{co.paused}}" hint-placeholder-val="{{ false }}"><div class="alert" role="status">{{co.pauseMsg}}</div></sc-if>
+<sc-if value="{{co.hasRefusal}}" hint-placeholder-val="{{ false }}"><div class="alert" role="alert">{{co.refusal}}</div></sc-if>
 <sc-if value="{{co.failed}}" hint-placeholder-val="{{ false }}"><div class="alert" role="alert">WhatsApp kon niet worden geopend. Sta pop-ups toe en probeer het opnieuw. Je tas en gegevens zijn bewaard.</div></sc-if>
-<button type="button" class="big-btn" onClick="{{co.submit}}">Bestelling versturen via WhatsApp</button>
+<button type="button" class="big-btn" onClick="{{co.submit}}" disabled="{{co.submitOff}}">{{co.submitLabel}}</button>
 <p class="fine">Lukt het niet? <a href="https://wa.me/31683520326" target="_blank" rel="noopener">Bestel via WhatsApp</a> (06 83 52 03 26).</p>
 </aside>
+</div>
+</sc-if>
+<sc-if value="{{co.isSent}}" hint-placeholder-val="{{ false }}">
+<div class="co-sent">
+<h1>Bijna klaar</h1>
+<p><b>Tik in WhatsApp op Verzenden.</b> Pas dan is je bestelling bij ons binnen.</p>
+<sc-if value="{{co.hasRef}}" hint-placeholder-val="{{ true }}"><p class="sent-ref"><span>Je bestelnummer</span><b>{{co.ref}}</b></p></sc-if>
+<sc-if value="{{co.noRef}}" hint-placeholder-val="{{ false }}"><p>We konden je aanvraag nu niet bewaren, maar je hele bestelling staat klaar in WhatsApp.</p></sc-if>
+<ol class="sent-steps"><li>{{co.step1}}</li><li>Verstuur het WhatsApp-bericht naar 06 83 52 03 26.</li><li>Wij bevestigen je bestelling via WhatsApp.</li></ol>
+<p class="fine" role="status" style="text-align:left">{{co.reopenText}}</p>
+<button type="button" class="big-btn" style="margin-top:0" onClick="{{co.reopen}}">Open WhatsApp opnieuw</button>
+<button type="button" class="ghost-btn" onClick="{{co.done}}">Terug naar de website</button>
 </div>
 </sc-if>
 </div>
@@ -1204,6 +1222,7 @@ a{color:#49291D}a:hover{color:#2E1911}
 <sc-if value="{{toast.show}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><span class="tick"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3.2L14 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{{toast.text}}</div></sc-if>
 </div>
 </template>
+<script src="orders-config.js"></script>
 <script src="momo-runtime.js"></script>
 <script>
 (function () {
@@ -1270,7 +1289,11 @@ function niceDate(iso){
 var OPEN_DAYS = [4, 5, 6, 0];
 var WEEKDAYS = ['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
 function parseIso(iso){ var p = iso.split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
-function isOpenEvening(iso){ return !!iso && /^\d{4}-\d{2}-\d{2}$/.test(iso) && OPEN_DAYS.indexOf(parseIso(iso).getDay()) >= 0; }
+var AVAIL = { closed: [], full: [], sold: [], boxes: true, shipping: true, paused: false, msg: '' };
+function isClosedDate(iso){ return AVAIL.closed.indexOf(iso) >= 0; }
+function isFullSlot(iso, t){ return AVAIL.full.some(function(x){ return x.date === iso && x.time === t; }); }
+function isSoldOut(pid){ return AVAIL.sold.indexOf(pid) >= 0; }
+function isOpenEvening(iso){ return !!iso && /^\d{4}-\d{2}-\d{2}$/.test(iso) && OPEN_DAYS.indexOf(parseIso(iso).getDay()) >= 0 && !isClosedDate(iso); }
 function shiftIso(iso, n){ var d = parseIso(iso); d.setDate(d.getDate() + n); return isoDate(d); }
 // the evening that is open right now: before 05:00 we are still in last night's evening
 function eveningPlus(n){ var d = new Date(); if (d.getHours() < 5) d.setDate(d.getDate() - 1); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return isoDate(d); }
@@ -1281,11 +1304,46 @@ function isNightSlot(t){ return +t.split(':')[0] < 5; }
 function nightOf(iso){ var d = parseIso(iso).getDay(); return 'nacht van ' + WEEKDAYS[d] + ' op ' + WEEKDAYS[(d + 1) % 7]; }
 function pickupWhen(iso, t){ return niceDate(iso) + ' om ' + t + (isNightSlot(t) ? ' (' + nightOf(iso) + ')' : ''); }
 var PICKUP_SLOTS = (function(){ var s = []; for (var m = 17 * 60; m < 25 * 60; m += 30) { var h = Math.floor(m / 60) % 24, mm = m % 60; s.push((h < 10 ? '0' : '') + h + ':' + (mm ? '30' : '00')); } return s; })();
+
+// ---------- order requests (Supabase) ----------
+// The request is saved before WhatsApp opens, so the owner sees it in /admin as "Nieuw · wacht op WhatsApp".
+// The same checkout (double tap, retry, lost connection) always reuses the same request id and reference.
+var ORDERS = window.MOMO_ORDERS || null;
+function ordersRpc(fn, args, ms){
+  if (!ORDERS || !ORDERS.url || !window.fetch) return Promise.reject(new Error('offline'));
+  var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, t = ctl ? setTimeout(function(){ ctl.abort(); }, ms || 8000) : null;
+  return fetch(ORDERS.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: ORDERS.anonKey, Authorization: 'Bearer ' + ORDERS.anonKey, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}), signal: ctl ? ctl.signal : undefined })
+    .then(function(r){ if (t) clearTimeout(t); return r.json().catch(function(){ return null; }).then(function(j){ if (!r.ok){ var e = new Error((j && j.message) || 'server'); e.refused = r.status >= 400 && r.status < 500; throw e; } return j; }); },
+          function(e){ if (t) clearTimeout(t); throw e; });
+}
+function newUuid(){ if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); var b = new Uint8Array(16); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(b) : b.forEach(function(_, i){ b[i] = Math.random() * 256 | 0; }); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; var h = Array.prototype.map.call(b, function(x){ return (x < 16 ? '0' : '') + x.toString(16); }).join(''); return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20); }
+function requestIdFor(cart, form){
+  var key = JSON.stringify([cart.map(function(l){ return [l.type, l.pid || '', l.size || '', l.milk || '', (l.extras || []).slice().sort(), l.picks || {}, l.qty]; }), form.method, form.date, form.time, form.first.trim(), form.last.trim(), form.phone.trim(), form.email.trim(), form.street.trim(), form.postcode.trim(), form.city.trim(), form.notes.trim()]);
+  var h = 0; for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) | 0;
+  var store = 'momo-order-req-' + (h >>> 0).toString(36), id = null;
+  try { id = sessionStorage.getItem(store); } catch (e) {}
+  if (!id){ id = newUuid(); try { sessionStorage.setItem(store, id); } catch (e) {} }
+  return id;
+}
+function orderPayload(cart, form){
+  return { method: form.method, date: form.method === 'pickup' ? form.date : null, time: form.method === 'pickup' ? form.time : null, first: form.first, last: form.last, phone: form.phone, email: form.email,
+    street: form.street, postcode: form.postcode, city: form.city, notes: form.notes,
+    items: cart.map(function(l){ return { type: l.type, pid: l.pid, qty: l.qty, milk: l.milk, extras: l.extras || [], size: l.size, picks: l.picks }; }) };
+}
+var REFUSED = {
+  slot_full: 'Deze afhaaltijd is net vol geraakt. Kies een andere tijd.', sold_out: 'Er is iets in je tas net uitverkocht. Pas je tas aan en probeer het opnieuw.',
+  closed_date: 'Op deze datum zijn we gesloten. Kies een andere datum.', closed_day: 'Op deze dag zijn we gesloten. Afhalen kan donderdag t/m zondag.',
+  slot_too_soon: 'Deze tijd is te dichtbij. Kies een tijd die minstens 30 minuten later is.', box_notice: 'Een box bestel je minimaal één dag van tevoren. Kies een latere afhaalavond.',
+  ordering_paused: 'We nemen even pauze. Bestellen kan op dit moment niet.', boxes_unavailable: 'Cookieboxen zijn tijdelijk niet te bestellen.',
+  shipping_unavailable: 'Verzenden per post kan tijdelijk niet. Kies afhalen in Made.', post_only_boxes: 'Per post kan alleen voor Mix & Match Boxen.',
+  too_many_requests: 'Je hebt net al een paar keer besteld. Wacht een paar minuten, of stuur ons een WhatsApp.', too_far: 'Kies een datum binnen drie maanden.'
+};
 var EMPTY_FORM = { first:'', last:'', phone:'', email:'', method:'pickup', date:'', time:'', street:'', postcode:'', city:'', notes:'' };
-function buildWhatsAppOrderUrl(cart, form){
+function buildWhatsAppOrderUrl(cart, form, ref){
   var post = form.method === 'post';
   var subtotal = 0;
   var message = ['Hoi Momo Café, ik wil graag bestellen:', ''];
+  if (ref) message.splice(1, 0, 'Bestelnummer: ' + ref);
   cart.forEach(function(l){
     var total = unitPrice(l) * l.qty;
     subtotal += total;
@@ -1318,13 +1376,14 @@ var SLOTS = [
 var ASPECT = 2.4;
 function pad(n){ return (n<10?'0':'')+n; }
 class Component extends DCLogic {
-  constructor(p){ super(p); this.state = { i:0, prev:-1, paused:false, menu:false, shopView:'overview', cookieQty:{}, custom:null, box:{ size:4, picks:{}, editKey:null }, cart:[], cartOpen:false, toast:null, bump:0, checkout:null, form:Object.assign({}, EMPTY_FORM), errors:{}, failed:false, abSeen:{} }; }
+  constructor(p){ super(p); this.state = { i:0, prev:-1, paused:false, menu:false, shopView:'overview', cookieQty:{}, custom:null, box:{ size:4, picks:{}, editKey:null }, cart:[], cartOpen:false, toast:null, bump:0, checkout:null, form:Object.assign({}, EMPTY_FORM), errors:{}, failed:false, abSeen:{}, avail:null, sending:false, sent:null, refusal:'' }; }
   componentDidMount(){
     var rm = false;
     try { rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e) {}
     if (rm || this.props.autoplay === false) this.setState({ paused:true });
     this.arm();
     this.shopLoad();
+    this.loadAvail();
     this.aboutMount();
     this.cardMount();
     var self = this;
@@ -1390,7 +1449,13 @@ class Component extends DCLogic {
     for (var i = 0; i < 14 && !PICKUP_SLOTS.some(function(t){ return !slotTooSoon(d, t); }); i++) d = nextOpen(shiftIso(d, 1));
     return d;
   }
-  postAllowed(){ var c = this.state.cart; return c.length > 0 && c.every(function(l){ return l.type === 'box'; }); }
+  loadAvail(){
+    var self = this;
+    ordersRpc('public_availability', {}, 6000).then(function(a){ if (!a) return;
+      AVAIL = { closed: a.closed || [], full: a.full || [], sold: a.sold_out || [], boxes: a.boxes !== false, shipping: a.shipping !== false, paused: !!a.paused, msg: a.pause_message || '' };
+      self.setState({ avail: AVAIL }); }, function(){});
+  }
+  postAllowed(){ var c = this.state.cart; return AVAIL.shipping && c.length > 0 && c.every(function(l){ return l.type === 'box'; }); }
   validate(){
     var f = this.state.form, e = {}, post = f.method === 'post' && this.postAllowed();
     if (!f.first.trim()) e.first = 'Vul je voornaam in.';
@@ -1405,26 +1470,47 @@ class Component extends DCLogic {
       var min = this.minDate();
       if (!f.date) e.date = 'Kies een afhaaldatum.';
       else if (f.date < min) e.date = this.hasBoxInCart() ? 'Een box bestel je minimaal één dag van tevoren. Kies een latere afhaalavond.' : 'Deze datum is al voorbij. Kies een andere datum.';
+      else if (isClosedDate(f.date)) e.date = 'Op deze datum zijn we gesloten. Kies een andere datum.';
       else if (!isOpenEvening(f.date)) e.date = 'Op ' + WEEKDAYS[parseIso(f.date).getDay()] + ' zijn we gesloten. Afhalen kan donderdag t/m zondag van 17:00 tot 01:00 uur.';
       var slotsLeft = PICKUP_SLOTS.some(function(t){ return !slotTooSoon(f.date, t); });
       if (!e.date && !slotsLeft) e.time = 'Voor deze avond kun je geen tijd meer kiezen. Kies een andere datum.';
       else if (!f.time) e.time = 'Kies een afhaaltijd.';
       else if (!e.date && slotTooSoon(f.date, f.time)) e.time = 'Dit tijdstip is te vroeg. Kies een tijd die minstens 30 minuten later is.';
+      else if (!e.date && isFullSlot(f.date, f.time)) e.time = 'Deze tijd is vol. Kies een andere tijd.';
     }
     return e;
   }
   submitOrder(){
-    var st = this.state;
-    if (!st.cart.length) return;
+    var st = this.state, self = this;
+    if (!st.cart.length || st.sending) return;
     var errors = this.validate();
-    if (Object.keys(errors).length) { this.setState({ errors: errors, failed: false }); return; }
+    if (Object.keys(errors).length) { this.setState({ errors: errors, failed: false, refusal: '' }); return; }
+    if (AVAIL.paused) { this.setState({ refusal: AVAIL.msg || REFUSED.ordering_paused }); return; }
+    var so = st.cart.filter(function(l){ return l.type === 'box' ? Object.keys(l.picks || {}).some(isSoldOut) : isSoldOut(l.pid); })[0];
+    if (so) { this.setState({ refusal: lineName(so) + ' is net uitverkocht. Haal het uit je tas en probeer het opnieuw.' }); return; }
+    if (!AVAIL.boxes && st.cart.some(function(l){ return l.type === 'box'; })) { this.setState({ refusal: REFUSED.boxes_unavailable + ' Haal de box uit je tas om de rest te bestellen.' }); return; }
     var form = Object.assign({}, st.form, { method: st.form.method === 'post' && this.postAllowed() ? 'post' : 'pickup' });
-    var url = buildWhatsAppOrderUrl(st.cart, form);
     var chat = window.open('about:blank', '_blank');
     if (!chat) { this.setState({ errors: {}, failed: true }); return; }
-    chat.opener = null;
-    chat.location.replace(url);
-    this.setState({ errors: {}, failed: false });
+    try { chat.opener = null; chat.document.title = 'WhatsApp openen…'; chat.document.body.innerHTML = '<p style="font:16px/1.5 sans-serif;padding:24px;color:#49291D">Je bestelling wordt klaargezet in WhatsApp…</p>'; } catch (e) {}
+    var cart = st.cart, rid = requestIdFor(cart, form);
+    this.setState({ sending: true, errors: {}, failed: false, refusal: '' });
+    ordersRpc('submit_order_request', { p_request_id: rid, p_order: orderPayload(cart, form) }, 8000)
+      .then(function(res){ return (res && res.reference) || null; }, function(err){
+        var code = (String(err && err.message || '').match(/[a-z_]{5,}/) || [''])[0];
+        if (err && err.refused && (REFUSED[code] || /^invalid_/.test(code))) throw { code: code };
+        return null; // no connection or server trouble: WhatsApp still works, without a reference
+      })
+      .then(function(ref){
+        var url = buildWhatsAppOrderUrl(cart, form, ref);
+        // a brand-new window can drop a navigation made in the same instant it opened, so give it a moment
+        setTimeout(function(){ try { chat.location.replace(url); } catch (e) { window.open(url, '_blank', 'noopener'); } }, 80);
+        self.setState({ sending: false, checkout: 'sent', sent: { ref: ref, url: url, opens: 1 }, cart: [], form: Object.assign({}, form, { date: '', time: '', notes: '' }) });
+      }, function(x){
+        try { chat.close(); } catch (e) {}
+        self.setState({ sending: false, refusal: REFUSED[x.code] || 'Controleer je gegevens en probeer het opnieuw.' });
+        self.loadAvail();
+      });
   }
   shopVals(){
     var self = this, st = this.state;
@@ -1437,17 +1523,17 @@ class Component extends DCLogic {
       openSpecials: function(){ self.goMenu('specials'); }, openBox: function(){ self.goMenu('box'); },
       toOverview: function(){ self.setState({ shopView: 'overview' }); },
       tabs: tabDefs.map(function(t){ return { label: t[1], img: t[2], cls: 'tab' + (view === t[0] ? ' on' : ''), sel: view === t[0] ? 'true' : 'false', go: function(){ self.setState({ shopView: t[0] }); } }; }),
-      matcha: ids('matcha').map(function(p, i){ return { name: p.name, img: p.img, alt: 'Iced ' + p.name + ' matcha van Momo Café', price: eur(p.price), aria: 'Kies ' + p.name + ' matcha', delay: 'animation-delay:' + (i * 60) + 'ms', choose: function(){ self.openCustom(p.id); } }; }),
+      matcha: ids('matcha').map(function(p, i){ return { name: p.name, img: p.img, alt: 'Iced ' + p.name + ' matcha van Momo Café', price: isSoldOut(p.id) ? 'Uitverkocht' : eur(p.price), aria: 'Kies ' + p.name + ' matcha' + (isSoldOut(p.id) ? ' (uitverkocht)' : ''), delay: 'animation-delay:' + (i * 60) + 'ms', choose: function(){ if (isSoldOut(p.id)) { self.flash(p.name + ' is vandaag uitverkocht'); return; } self.openCustom(p.id); } }; }),
       cookies: ids('cookie').map(function(p, i){
         var q = (st.cookieQty || {})[p.id] || 1;
         var setQ = function(n){ self.setState(function(s){ var o = Object.assign({}, s.cookieQty); o[p.id] = Math.max(1, n); return { cookieQty: o }; }); };
-        return { name: p.name, img: p.img, alt: p.name + ' cookie van Momo Café', price: eur(p.price), qty: q, decOff: q <= 1, qtyLabel: 'Aantal ' + p.name,
+        return { name: p.name, img: p.img, alt: p.name + ' cookie van Momo Café', price: isSoldOut(p.id) ? 'Uitverkocht' : eur(p.price), qty: q, decOff: q <= 1, qtyLabel: 'Aantal ' + p.name,
           aria: q + '× ' + p.name + ' toevoegen aan je tas', delay: 'animation-delay:' + (i * 60) + 'ms',
           dec: function(){ setQ(q - 1); }, inc: function(){ setQ(q + 1); },
-          add: function(){ self.addLines([{ type: 'cookie', pid: p.id, qty: q }], 'Toegevoegd: ' + q + '× ' + p.name); setQ(1); } };
+          add: function(){ if (isSoldOut(p.id)) { self.flash(p.name + ' is vandaag uitverkocht'); return; } self.addLines([{ type: 'cookie', pid: p.id, qty: q }], 'Toegevoegd: ' + q + '× ' + p.name); setQ(1); } };
       }),
-      specials: ids('special').map(function(p, i){ return { name: p.name, img: p.img, alt: p.name + ' van Momo Café', price: eur(p.price), aria: p.name + ' toevoegen aan je tas', delay: 'animation-delay:' + (i * 60) + 'ms',
-        add: function(){ self.addLines([{ type: 'special', pid: p.id, qty: 1 }], 'Toegevoegd: ' + p.name); } }; })
+      specials: ids('special').map(function(p, i){ return { name: p.name, img: p.img, alt: p.name + ' van Momo Café', price: isSoldOut(p.id) ? 'Uitverkocht' : eur(p.price), aria: p.name + ' toevoegen aan je tas', delay: 'animation-delay:' + (i * 60) + 'ms',
+        add: function(){ if (isSoldOut(p.id)) { self.flash(p.name + ' is vandaag uitverkocht'); return; } self.addLines([{ type: 'special', pid: p.id, qty: 1 }], 'Toegevoegd: ' + p.name); } }; })
     };
     // box builder
     var b = st.box, n = boxCount(b.picks), over = n > b.size, full = n === b.size;
@@ -1460,13 +1546,13 @@ class Component extends DCLogic {
       paperCls: 'boxpaper s' + b.size, slots: slots,
       countText: Math.min(n, b.size) + ' / ' + b.size + ' cookies', priceText: eur(CAT.boxes[String(b.size)]),
       sizes: [4, 6].map(function(z){ return { label: z + ' cookies', price: eur(CAT.boxes[String(z)]), checked: b.size === z, pick: function(){ self.setState(function(s){ return { box: Object.assign({}, s.box, { size: z }) }; }); } }; }),
-      flavours: ids('cookie').map(function(p){ var c = b.picks[p.id] || 0; return { name: p.name, img: p.cut, count: c, label: p.name + ' in je box',
-        decOff: c === 0, incOff: n >= b.size, decLabel: 'Eén ' + p.name + ' minder', incLabel: 'Eén ' + p.name + ' toevoegen',
+      flavours: ids('cookie').map(function(p){ var c = b.picks[p.id] || 0; return { name: p.name + (isSoldOut(p.id) ? ' · uitverkocht' : ''), img: p.cut, count: c, label: p.name + ' in je box',
+        decOff: c === 0, incOff: n >= b.size || isSoldOut(p.id), decLabel: 'Eén ' + p.name + ' minder', incLabel: 'Eén ' + p.name + ' toevoegen',
         dec: function(){ setPick(p.id, -1); }, inc: function(){ setPick(p.id, 1); } }; }),
-      status: over ? 'Te veel cookies: haal er ' + (n - b.size) + ' uit voor een box van ' + b.size + '.' : (full ? 'Je box is compleet.' : 'Nog ' + (b.size - n) + ' ' + (b.size - n === 1 ? 'cookie' : 'cookies') + ' kiezen.'),
+      status: !AVAIL.boxes ? 'Cookieboxen zijn tijdelijk niet te bestellen.' : over ? 'Te veel cookies: haal er ' + (n - b.size) + ' uit voor een box van ' + b.size + '.' : (full ? 'Je box is compleet.' : 'Nog ' + (b.size - n) + ' ' + (b.size - n === 1 ? 'cookie' : 'cookies') + ' kiezen.'),
       statusCls: over ? 'warn' : '', hasAny: n > 0,
       clear: function(){ self.setState(function(s){ return { box: Object.assign({}, s.box, { picks: {} }) }; }); },
-      addOff: !full, add: function(){ self.addBox(); },
+      addOff: !full || !AVAIL.boxes, add: function(){ if (AVAIL.boxes) self.addBox(); },
       addLabel: (b.editKey ? 'Wijzigingen opslaan' : 'Box toevoegen') + ' · ' + eur(CAT.boxes[String(b.size)])
     };
     // customise sheet
@@ -1496,7 +1582,7 @@ class Component extends DCLogic {
       keepShopping: function(){ self.setState({ cartOpen: false }); },
       browse: function(){ self.goMenu(st.shopView === 'overview' ? 'matcha' : st.shopView); },
       checkout: function(){ var f = Object.assign({}, st.form); if (!f.date || f.date < self.minDate()) { f.date = self.defaultDate(); f.time = ''; } if (f.method === 'post' && !self.postAllowed()) f.method = 'pickup';
-        self.setState({ cartOpen: false, checkout: 'form', form: f, errors: {}, failed: false }); },
+        self.setState({ cartOpen: false, checkout: 'form', form: f, errors: {}, failed: false, refusal: '' }); self.loadAvail(); },
       subtotal: eur(sub), shipNote: 'Bij afrekenen',
       lines: st.cart.map(function(l){ return { img: lineImg(l), name: lineName(l), details: lineDetails(l), qty: l.qty, decOff: l.qty <= 1, qtyLabel: 'Aantal ' + lineName(l),
         unit: eur(unitPrice(l)) + ' per stuk', total: eur(unitPrice(l) * l.qty), editable: l.type === 'matcha' || l.type === 'box',
@@ -1515,9 +1601,9 @@ class Component extends DCLogic {
       isPickup: method === 'pickup', isPost: method === 'post', postOff: !postOk, hasBox: hasBox, minDate: this.minDate(),
       timeCls: 'timefs' + (errs.time ? ' bad' : ''),
       dateWarn: !errs.date && !!f.date && !isOpenEvening(f.date),
-      dateWarnText: f.date && /^\d{4}-\d{2}-\d{2}$/.test(f.date) ? 'Op ' + WEEKDAYS[parseIso(f.date).getDay()] + ' zijn we gesloten. Kies een donderdag, vrijdag, zaterdag of zondag.' : '',
+      dateWarnText: f.date && /^\d{4}-\d{2}-\d{2}$/.test(f.date) ? (isClosedDate(f.date) ? 'Op deze datum zijn we gesloten. Kies een andere avond.' : 'Op ' + WEEKDAYS[parseIso(f.date).getDay()] + ' zijn we gesloten. Kies een donderdag, vrijdag, zaterdag of zondag.') : '',
       hasNightNote: isOpenEvening(f.date), nightNote: isOpenEvening(f.date) ? '00:00 en 00:30 vallen in de ' + nightOf(f.date) + '.' : '',
-      slots: PICKUP_SLOTS.map(function(t){ return { t: t, checked: f.time === t, off: isOpenEvening(f.date) && slotTooSoon(f.date, t), pick: function(){ self.setState(function(s){ var er = Object.assign({}, s.errors); delete er.time; return { form: Object.assign({}, s.form, { time: t }), errors: er }; }); } }; }),
+      slots: PICKUP_SLOTS.map(function(t){ return { t: t, checked: f.time === t, off: isOpenEvening(f.date) && (slotTooSoon(f.date, t) || isFullSlot(f.date, t)), pick: function(){ self.setState(function(s){ var er = Object.assign({}, s.errors); delete er.time; return { form: Object.assign({}, s.form, { time: t }), errors: er }; }); } }; }),
       pickPickup: function(){ self.setState(function(s){ return { form: Object.assign({}, s.form, { method: 'pickup' }) }; }); },
       pickPost: function(){ if (postOk) self.setState(function(s){ return { form: Object.assign({}, s.form, { method: 'post' }) }; }); },
       showPostNote: !postOk, postNote: hasBox
@@ -1528,6 +1614,13 @@ class Component extends DCLogic {
       fulLabel: method === 'post' ? 'Verzending' : 'Afhalen',
       fulWhen: method === 'post' ? 'Per post' : (f.date ? niceDate(f.date).replace(/ \d{4}$/, '') + (f.time ? ', ' + f.time + (isNightSlot(f.time) ? ' (' + nightOf(f.date) + ')' : '') : '') : 'Kies datum en tijd'),
       hasErrors: Object.keys(errs).length > 0, failed: !!st.failed,
+      hasRefusal: !!st.refusal, refusal: st.refusal || '', paused: AVAIL.paused, pauseMsg: AVAIL.msg || REFUSED.ordering_paused,
+      submitOff: !!st.sending || AVAIL.paused, submitLabel: st.sending ? 'Bestelling bewaren…' : 'Bestelling versturen via WhatsApp',
+      isSent: st.checkout === 'sent', hasRef: !!(st.sent && st.sent.ref), noRef: !!(st.sent && !st.sent.ref), ref: st.sent ? st.sent.ref : '',
+      step1: st.sent && st.sent.ref ? 'Je aanvraag is bewaard.' : 'Controleer je bestelling in WhatsApp.',
+      reopenText: st.sent && st.sent.opens > 1 ? 'WhatsApp is opnieuw geopend' + (st.sent.ref ? ', met hetzelfde bestelnummer ' + st.sent.ref + '. Er komt geen tweede bestelling bij.' : '.') : 'Niet gelukt of per ongeluk weggeklikt? Open WhatsApp opnieuw' + (st.sent && st.sent.ref ? ': je houdt hetzelfde bestelnummer.' : '.'),
+      reopen: function(){ if (!st.sent) return; window.open(st.sent.url, '_blank', 'noopener'); self.setState({ sent: Object.assign({}, st.sent, { opens: st.sent.opens + 1 }) }); },
+      done: function(){ self.setState({ checkout: null, sent: null }); },
       submit: function(){ self.submitOrder(); },
       backToBag: function(){ self.setState({ checkout: null, cartOpen: true }); }
     };

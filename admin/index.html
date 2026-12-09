@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://fegrekonsnycuzwppfme.supabase.co wss://fegrekonsnycuzwppfme.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Momo Café · Dashboard</title>
+<meta name="theme-color" content="#49291D">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FCF5EB}
+.md{--br:#49291D;--ink2:#6E4E40;--pe:#F8C7A5;--cr:#FCF5EB;--mt:#758B36;--be:#E9A3A5;--line:#EADBC8;font-family:"Bricolage Grotesque",ui-sans-serif,sans-serif;color:var(--br);-webkit-font-smoothing:antialiased;display:flex;position:relative;overflow:hidden;background:var(--cr);font-size:15px}
+.md *{box-sizing:border-box}.md button,.md input,.md select,.md textarea{font:inherit;color:inherit}.md a{color:var(--br)}.md :focus-visible{outline:3px solid #B8562F;outline-offset:2px}.md h1,.md h2,.md h3,.md p{margin:0}
+.side{width:236px;flex:none;background:var(--br);color:var(--cr);display:flex;flex-direction:column;padding:22px 14px;gap:4px}.nav-b{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:none;color:#F3E4D6;cursor:pointer;font-size:15px;font-weight:550;text-align:left;width:100%}.nav-b:hover{background:rgba(252,245,235,.08)}.nav-b.on{background:var(--pe);color:var(--br)}.cnt{margin-left:auto;min-width:24px;height:24px;border-radius:12px;background:var(--be);color:var(--br);font-size:13px;font-weight:750;display:inline-grid;place-items:center;padding:0 7px}
+.main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}.scroll{flex:1;min-height:0;overflow:auto}.wrap{max-width:1200px;margin:0 auto;padding:28px 36px 56px;display:flex;flex-direction:column;gap:18px}.mtop,.tabs{display:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px}.pad{padding:16px 18px}.h2{font-size:19px;font-weight:720}.muted{color:var(--ink2)}.small{font-size:13px;line-height:1.45}.lbl{font-size:12px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--br);background:#fff;cursor:pointer;font-weight:650;font-size:15px;text-decoration:none;white-space:nowrap}.btn.pri{background:var(--br);color:var(--cr)}.btn.ok{background:#5E7128;border-color:#5E7128;color:#fff}.btn.ghost{border-color:transparent;background:none}.btn.danger{border-color:#A3373C;color:#A3373C}.btn.sm{min-height:44px;padding:0 14px;font-size:14px}.btn.link{border:0;background:none;padding:0 4px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:680;white-space:nowrap}.b-nieuw{background:#FBE3E3;color:#7E2A2E;border:1.5px dashed #C46A6E}.b-bevestigd{background:#FDE3D1;color:#5A2F1F}.b-voorbereiding{background:#F5E9C8;color:#5E4210}.b-klaar{background:#DDE8C2;color:#34440F}.b-afgerond,.b-verzonden{background:#E9F0DA;color:#3A4A12}.b-geannuleerd,.b-geweigerd,.b-verlopen{background:#EEEAE6;color:#5F5650}.m-wachtrij{background:#F3E6D7;color:#5A2F1F}.m-verzonden{background:#E4EBD0;color:#3A4A12}.m-mislukt{background:#FBE3E3;color:#7E2A2E}.m-uit{background:#EEEAE6;color:#5F5650}
+.seg{display:inline-flex;flex-wrap:wrap;background:#F3E6D7;border-radius:16px;padding:4px;gap:2px}.seg button{min-height:40px;padding:0 14px;border:0;border-radius:12px;background:none;cursor:pointer;font-size:14px;font-weight:650;color:var(--ink2)}.seg button.on{background:#fff;color:var(--br);box-shadow:0 1px 2px rgba(73,41,29,.15)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #D9C4AE;background:#fff;cursor:pointer;font-weight:600;font-size:14px}.chip.on{background:var(--br);border-color:var(--br);color:var(--cr)}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:650}.field input,.field select,.field textarea{min-height:46px;border:1.5px solid #D9C4AE;border-radius:12px;background:#fff;padding:0 12px;font-size:16px;font-weight:450;width:100%}.field textarea{padding:10px 12px;min-height:76px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:96px}.tile:hover{border-color:#C9A88E}.tile .tn{font-size:30px;line-height:1.05;font-weight:780;font-variant-numeric:tabular-nums}.tile .tl{font-size:14px;font-weight:600;color:var(--ink2);line-height:1.3}.oc.cmp{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"t r b" "n n n" "s s s" "k k v";row-gap:2px}.tile.dash{border:1.5px dashed #C46A6E;background:#FFF7F6}
+.flag{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;min-height:56px;border:0;border-top:1px solid var(--line);background:none;cursor:pointer;text-align:left}.flag:first-child{border-top:0}.flag i{width:10px;height:10px;border-radius:50%;flex:none;font-style:normal}.flag .ft{flex:1;min-width:0}.flag .ft b{display:block;font-size:15px}.flag .ft small{display:block;font-size:13px;color:var(--ink2)}
+.oc{display:grid;grid-template-columns:62px 72px 96px minmax(0,1fr) 92px 186px;grid-template-areas:"t r k n v b" "t r k s v b";column-gap:12px;align-items:center;width:100%;padding:10px 16px;border:0;border-top:1px solid var(--line);background:none;cursor:pointer;text-align:left}.oc:first-child{border-top:0}.oc:hover{background:#FFF9F2}.oc-t{grid-area:t;font-weight:750;font-variant-numeric:tabular-nums;font-size:15px}.oc-r{grid-area:r;font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}.oc-k{grid-area:k;font-size:13px;color:var(--ink2);font-weight:600}.oc-n{grid-area:n;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oc-s{grid-area:s;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oc-v{grid-area:v;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}.oc-b{grid-area:b;justify-self:end}
+.hb{display:grid;grid-template-columns:76px minmax(0,1fr) 92px;align-items:center;gap:10px;width:100%;min-height:46px;padding:4px 6px;border:0;background:none;cursor:pointer;text-align:left;border-radius:10px}.hb.sel{background:#FDE3D1}.hb .bars{display:flex;flex-direction:column;gap:3px}.hb .cur{height:14px;border-radius:7px;background:var(--br);min-width:2px}.hb .prev{height:6px;border-radius:3px;background:#D9C4AE;min-width:2px}.hb .v{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;font-weight:650}
+.shade{position:absolute;inset:0;background:rgba(46,25,17,.4)}.drawer{position:absolute;top:0;right:0;bottom:0;width:min(540px,100%);background:var(--cr);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(46,25,17,.18)}.dbody{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}.dfoot{display:flex;gap:10px;padding:12px 16px 14px;background:#fff;border-top:1px solid var(--line)}.dfoot .btn{min-height:52px}
+.sheet{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#fff;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px}.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--br);color:var(--cr);padding:12px 18px;border-radius:999px;font-weight:650;font-size:14px;white-space:nowrap;box-shadow:0 8px 24px rgba(46,25,17,.25)}
+.step{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:#7A5B4C}.step i{width:22px;height:22px;border-radius:50%;border:2px solid #D9C4AE;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none;background:#fff}.step.done{color:var(--br)}.step.done i{background:var(--mt);border-color:var(--mt);color:#fff}.step.cur{color:var(--br)}.step.cur i{background:var(--br);border-color:var(--br);color:var(--cr)}
+.sw{position:relative;width:52px;height:30px;flex:none}.sw input{position:absolute;inset:-7px;width:66px;height:44px;opacity:0;margin:0;cursor:pointer}.sw span{position:absolute;inset:0;border-radius:15px;background:#C9B6A2;pointer-events:none}.sw span::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.sw input:checked+span{background:#5E7128}.sw input:checked+span::after{transform:translateX(22px)}.sw input:focus-visible+span{outline:3px solid #B8562F;outline-offset:2px}.sw input:disabled{cursor:not-allowed}.sw input:disabled+span{opacity:.5}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.mail{background:#FCF5EB;border:1px solid var(--line);border-radius:14px;padding:16px;white-space:pre-line;font-size:14px;line-height:1.5}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tour{background:#2E1911;color:#FCF5EB;font-family:"Bricolage Grotesque",ui-sans-serif,sans-serif;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}.tour button{font:inherit;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #F8C7A5;background:none;color:#FCF5EB;font-weight:650;cursor:pointer}.tour button.go{background:#F8C7A5;color:#2E1911}.tour button:disabled{opacity:.4}.tour :focus-visible{outline:3px solid #F8C7A5;outline-offset:2px}
+@media (max-width:760px){.md{flex-direction:column}.side{display:none}.mtop{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--cr);border-bottom:1px solid var(--line)}.tabs{display:flex;border-top:1px solid var(--line);background:#fff;padding:4px 4px 8px}.tabs button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;border:0;background:none;border-radius:12px;font-size:12px;font-weight:700;color:var(--ink2);cursor:pointer;position:relative}.tabs button.on{color:var(--br);background:#FDE3D1}.tabs .cnt{position:absolute;top:2px;left:calc(50% + 4px);min-width:20px;height:20px;font-size:11px;padding:0 5px}.wrap{padding:14px 14px 28px;gap:14px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:88px;padding:12px}.tile .tn{font-size:26px}.grid2{grid-template-columns:minmax(0,1fr)}.drawer{width:100%;box-shadow:none}.toast{bottom:84px}.hide-m{display:none!important}
+.oc{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"t r b" "n n n" "s s s" "k k v";row-gap:2px;padding:12px 14px}.oc-k,.oc-v{font-size:13px}.sheet{top:auto;bottom:0;transform:translateX(-50%);width:100%;border-radius:22px 22px 0 0;max-height:88%}.pad{padding:14px}.hb{grid-template-columns:58px minmax(0,1fr) 78px}}
+@media (max-width:360px){.oc,.oc.cmp{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"t r" "b b" "n n" "s s" "k v"}.oc-b{justify-self:start;margin:2px 0}.tabs button{font-size:10.5px;letter-spacing:-.01em}.dfoot .btn{padding:0 14px}}
+@media (min-width:761px){.hide-d{display:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="admin-template">
+<div style="display: flex; flex-direction: column; background: #FCF5EB">
+
+<div class="md" style="height: {{rootH}}">
+
+<sc-if value="{{isBoot}}" hint-placeholder-val="{{ false }}"><main style="flex: 1; display: grid; place-items: center; background: #F8C7A5"><p role="status" style="font-size: 17px; font-weight: 650; color: #49291D">Dashboard laden…</p></main></sc-if>
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ false }}">
+<main style="flex: 1; display: grid; place-items: center; padding: 20px; background: #F8C7A5; overflow: auto">
+<div style="width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><img src="img/logo-brown.webp" alt="Momo Café" style="width: 52px; height: 52px; border-radius: 50%; background: #FCF5EB"><div><p class="lbl" style="color: #5A2F1F">Momo Café</p><p style="font-size: 15px; color: #5A2F1F">Dashboard voor de eigenaar</p></div></div>
+<div class="card" style="padding: 24px; border: 0; box-shadow: 0 18px 48px rgba(73,41,29,.16); display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{login.showSignIn}}" hint-placeholder-val="{{ true }}">
+<h1 style="font-size: 28px; font-weight: 760">Inloggen</h1>
+<sc-if value="{{login.hasInfo}}" hint-placeholder-val="{{ false }}"><p role="status" style="padding: 12px 14px; border-radius: 12px; background: #FDE3D1; line-height: 1.4">{{login.info}}</p></sc-if>
+<sc-if value="{{login.signedOut}}" hint-placeholder-val="{{ false }}"><p role="status" style="padding: 12px 14px; border-radius: 12px; background: #E4EBD0; color: #3A4A12">Je bent uitgelogd.</p></sc-if>
+<label class="field" for="lg-mail">E-mailadres<input id="lg-mail" type="email" autocomplete="username" value="{{login.email}}" onChange="{{login.setEmail}}"></label>
+<label class="field" for="lg-pw">Wachtwoord<input id="lg-pw" type="password" autocomplete="current-password" value="{{login.pw}}" onChange="{{login.setPw}}"></label>
+<sc-if value="{{login.hasErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="padding: 12px 14px; border-radius: 12px; background: #FBE3E3; color: #7E2A2E; line-height: 1.4">{{login.err}}</p></sc-if>
+<button type="button" class="btn pri" style="width: 100%; min-height: 52px" onClick="{{login.submit}}" disabled="{{login.busy}}">{{login.btn}}</button>
+<button type="button" class="btn link" style="align-self: center" onClick="{{login.toReset}}">Wachtwoord vergeten?</button>
+<p class="small muted">Alleen voor de eigenaar van Momo Café. Zelf een account aanmaken kan niet.</p>
+</sc-if>
+<sc-if value="{{login.showReset}}" hint-placeholder-val="{{ false }}">
+<h1 style="font-size: 26px; font-weight: 760">Nieuw wachtwoord</h1>
+<p class="muted" style="line-height: 1.5">Hoort dit adres bij het eigenaarsaccount, dan mailen we je een link om een nieuw wachtwoord te kiezen.</p>
+<label class="field" for="rs-mail">E-mailadres<input id="rs-mail" type="email" autocomplete="username" value="{{login.email}}" onChange="{{login.setEmail}}"></label>
+<sc-if value="{{login.hasErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="padding: 12px 14px; border-radius: 12px; background: #FBE3E3; color: #7E2A2E; line-height: 1.4">{{login.err}}</p></sc-if>
+<button type="button" class="btn pri" style="width: 100%; min-height: 52px" onClick="{{login.sendReset}}" disabled="{{login.busy}}">{{login.resetBtn}}</button>
+<button type="button" class="btn ghost" onClick="{{login.toSignIn}}">Terug naar inloggen</button>
+</sc-if>
+<sc-if value="{{login.showNewPw}}" hint-placeholder-val="{{ false }}">
+<h1 style="font-size: 26px; font-weight: 760">Kies je wachtwoord</h1>
+<p class="muted" style="line-height: 1.5">Minstens 10 tekens. Hiermee log je voortaan in op het dashboard.</p>
+<label class="field" for="np-1">Nieuw wachtwoord<input id="np-1" type="password" autocomplete="new-password" value="{{login.pw}}" onChange="{{login.setPw}}"></label>
+<label class="field" for="np-2">Herhaal wachtwoord<input id="np-2" type="password" autocomplete="new-password" value="{{login.pw2}}" onChange="{{login.setPw2}}"></label>
+<sc-if value="{{login.hasErr}}" hint-placeholder-val="{{ false }}"><p role="alert" style="padding: 12px 14px; border-radius: 12px; background: #FBE3E3; color: #7E2A2E; line-height: 1.4">{{login.err}}</p></sc-if>
+<button type="button" class="btn pri" style="width: 100%; min-height: 52px" onClick="{{login.saveNew}}" disabled="{{login.busy}}">{{login.newBtn}}</button>
+</sc-if>
+<sc-if value="{{login.showSent}}" hint-placeholder-val="{{ false }}">
+<h1 style="font-size: 26px; font-weight: 760">Check je mail</h1>
+<p role="status" class="muted" style="line-height: 1.5">Als {{login.email}} bij het eigenaarsaccount hoort, staat er zo een link in je inbox. Kijk ook bij spam. De link werkt één keer.</p>
+<button type="button" class="btn pri" style="width: 100%; min-height: 52px" onClick="{{login.toSignIn}}">Terug naar inloggen</button>
+</sc-if>
+</div>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{isApp}}" hint-placeholder-val="{{ true }}">
+<nav class="side" aria-label="Dashboard">
+<div style="display: flex; align-items: center; gap: 10px; padding: 0 8px 20px"><img src="img/logo-brown.webp" alt="" style="width: 40px; height: 40px; border-radius: 50%; background: #FCF5EB"><div><p style="font-weight: 760; font-size: 17px">Momo Café</p><p style="font-size: 13px; color: #E3C9B5">Eigenaar</p></div></div>
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="5"><button type="button" class="{{n.cls}}" onClick="{{n.go}}" aria-current="{{n.cur}}">{{n.label}}<sc-if value="{{n.hasCnt}}" hint-placeholder-val="{{ false }}"><span class="cnt" aria-label="{{n.cntLabel}}">{{n.cnt}}</span></sc-if></button></sc-for>
+<div style="margin-top: auto; padding: 14px 8px 0; border-top: 1px solid rgba(252,245,235,.16)"><p style="font-size: 13px; color: #E3C9B5; padding: 0 6px 6px">{{ownerMail}}</p><button type="button" class="nav-b" onClick="{{signOut}}">Uitloggen</button></div>
+</nav>
+
+<div class="main">
+<header class="mtop"><img src="img/logo-brown.webp" alt="" style="width: 34px; height: 34px; border-radius: 50%; background: #fff"><p style="font-weight: 760; font-size: 18px; flex: 1">{{title}}</p><span class="small muted num">{{nowDayShort}} {{nowShort}}</span></header>
+<div class="scroll">
+<div class="wrap">
+
+<sc-if value="{{isOverzicht}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div><p class="muted">{{nowText}}</p><h1 class="hide-m" style="font-size: 32px; font-weight: 780; letter-spacing: -.015em; margin-top: 2px">Overzicht</h1></div>
+<div class="seg" role="tablist" aria-label="Overzicht"><sc-for list="{{ovTabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" class="{{t.cls}}" aria-selected="{{t.on}}" onClick="{{t.go}}" style="min-width: 116px">{{t.label}}</button></sc-for></div>
+</div>
+
+<sc-if value="{{hasLoadError}}" hint-placeholder-val="{{ false }}"><p role="alert" class="card pad" style="background: #FBE3E3; color: #7E2A2E">{{loadError}}</p></sc-if>
+<sc-if value="{{emailOff}}" hint-placeholder-val="{{ false }}"><p class="card pad" style="background: #FFF7F0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap"><span class="badge m-uit">E-mail staat uit</span><span class="small" style="flex: 1 1 240px">Er gaan nog geen automatische mails naar jou of naar klanten. Aanvragen komen wel binnen in het dashboard.</span></p></sc-if>
+<sc-if value="{{isVandaag}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{hasFlags}}" hint-placeholder-val="{{ true }}">
+<section class="card" aria-labelledby="fl-h" style="overflow: hidden; border-color: #E3B7A6">
+<div class="pad" style="padding-bottom: 6px"><h2 id="fl-h" class="h2">Nu aandacht</h2></div>
+<sc-for list="{{flags}}" as="g" hint-placeholder-count="3"><button type="button" class="flag" onClick="{{g.go}}"><i style="background: {{g.dot}}"></i><span class="ft"><b>{{g.title}}</b><small>{{g.text}}</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-for>
+</section>
+</sc-if>
+<div class="tiles">
+<sc-for list="{{tilesToday}}" as="t" hint-placeholder-count="4"><button type="button" class="{{t.cls}}" onClick="{{t.go}}"><b class="tn">{{t.n}}</b><span class="tl">{{t.label}}</span></button></sc-for>
+</div>
+<div class="grid2">
+<section class="card" aria-labelledby="nx-h" style="overflow: hidden">
+<div class="pad" style="padding-bottom: 4px; display: flex; justify-content: space-between; align-items: baseline"><h2 id="nx-h" class="h2">Eerstvolgende</h2><span class="small muted">vanaf {{nowShort}}</span></div>
+<sc-for list="{{upNext}}" as="o" hint-placeholder-count="3"><button type="button" class="oc cmp" onClick="{{o.open}}"><span class="oc-t">{{o.timeTxt}}</span><span class="oc-r">{{o.ref}}</span><span class="oc-k">{{o.kindLabel}}</span><span class="oc-n">{{o.name}}</span><span class="oc-s">{{o.summary}}</span><span class="oc-v">{{o.total}}</span><span class="oc-b"><span class="{{o.badgeCls}}">{{o.badge}}</span></span></button></sc-for>
+<sc-if value="{{noUpNext}}" hint-placeholder-val="{{ false }}"><p class="pad muted" style="padding-top: 4px">Geen afhaalmomenten meer vanavond.</p></sc-if>
+<div class="pad" style="padding-top: 6px"><button type="button" class="btn link" onClick="{{toTonight}}">Alle afhaalmomenten vanavond</button></div>
+</section>
+<section class="card pad" aria-labelledby="bw-h" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="bw-h" class="h2">Bestelwaarde vandaag</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button type="button" class="tile" style="min-height: 0" onClick="{{valDone.go}}"><b class="tn" style="font-size: 22px">{{valDone.v}}</b><span class="tl">Bestelwaarde afgerond</span><span class="small">{{valDone.n}}</span></button>
+<button type="button" class="tile" style="min-height: 0" onClick="{{valRun.go}}"><b class="tn" style="font-size: 22px">{{valRun.v}}</b><span class="tl">Bestelwaarde in uitvoering</span><span class="small">{{valRun.n}}</span></button>
+</div>
+<p class="small muted">Afgerond = afgehaald of verzonden. In uitvoering = bevestigd en nog niet afgerond. Aanvragen die wachten op WhatsApp tellen niet mee ({{pendingText}}).</p>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isInzichten}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div class="seg" role="group" aria-label="Periode" style="align-self: flex-start"><sc-for list="{{ranges}}" as="r" hint-placeholder-count="4"><button type="button" class="{{r.cls}}" aria-pressed="{{r.on}}" onClick="{{r.go}}">{{r.label}}</button></sc-for></div>
+<sc-if value="{{isCustom}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 10px"><label class="field" for="cr-f" style="flex: 1 1 140px">Van<input id="cr-f" type="date" value="{{custom.from}}" onChange="{{custom.setFrom}}"></label><label class="field" for="cr-t" style="flex: 1 1 140px">Tot en met<input id="cr-t" type="date" value="{{custom.to}}" onChange="{{custom.setTo}}"></label></div></sc-if>
+<p class="small muted">{{ins.periodText}} · {{ins.cmpText}}</p>
+</div>
+<div class="tiles">
+<sc-for list="{{ins.heads}}" as="h" hint-placeholder-count="4"><button type="button" class="tile" onClick="{{h.go}}"><b class="tn" style="font-size: 24px">{{h.v}}</b><span class="tl">{{h.label}}</span><span class="small" style="color: {{h.subColor}}">{{h.sub}}</span></button></sc-for>
+</div>
+<p class="small muted" style="margin-top: -6px">Bestelwaarde is de waarde van afgehaalde en verzonden bestellingen, zonder annuleringen. Betalingen en winst houdt de site niet bij, dus die staan hier niet.</p>
+<sc-if value="{{ins.empty}}" hint-placeholder-val="{{ false }}"><p role="status" class="card pad" style="background: #FFF7F0">Geen afgeronde bestellingen in deze periode. {{ins.emptyWhy}}</p></sc-if>
+<div class="grid2">
+<section class="card pad" aria-labelledby="ch-h" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center"><h2 id="ch-h" class="h2">Verloop</h2><div class="seg" role="group" aria-label="Toon"><button type="button" class="{{metricVal.cls}}" aria-pressed="{{metricVal.on}}" onClick="{{metricVal.go}}">Bestelwaarde</button><button type="button" class="{{metricCnt.cls}}" aria-pressed="{{metricCnt.on}}" onClick="{{metricCnt.go}}">Aantal</button></div></div>
+<p class="small muted" style="display: flex; gap: 14px; flex-wrap: wrap"><span><span style="display: inline-block; width: 18px; height: 10px; border-radius: 5px; background: #49291D; vertical-align: middle"></span> Deze periode</span><span><span style="display: inline-block; width: 18px; height: 6px; border-radius: 3px; background: #D9C4AE; vertical-align: middle"></span> {{ins.prevName}}</span></p>
+<div role="list">
+<sc-for list="{{ins.rows}}" as="b" hint-placeholder-count="7"><button type="button" role="listitem" class="{{b.cls}}" onClick="{{b.pick}}" aria-label="{{b.aria}}"><span class="small" style="font-weight: 650">{{b.label}}</span><span class="bars"><span class="cur" style="width: {{b.w}}"></span><span class="prev" style="width: {{b.pw}}"></span></span><span class="v">{{b.v}}</span></button></sc-for>
+</div>
+<div role="status" style="background: #FCF5EB; border-radius: 12px; padding: 10px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between"><span class="small">{{ins.readout}}</span><sc-if value="{{ins.hasReadLink}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn sm" onClick="{{ins.readGo}}">Bekijk bestellingen</button></sc-if></div>
+</section>
+<section class="card pad" aria-labelledby="tp-h" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center"><h2 id="tp-h" class="h2">Best verkocht</h2><div class="seg" role="group" aria-label="Sorteer op"><button type="button" class="{{byUnits.cls}}" aria-pressed="{{byUnits.on}}" onClick="{{byUnits.go}}">Stuks</button><button type="button" class="{{byValue.cls}}" aria-pressed="{{byValue.on}}" onClick="{{byValue.go}}">Waarde</button></div></div>
+<sc-for list="{{ins.top}}" as="p" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center"><span style="font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.name}}</span><span class="num small" style="font-weight: 650">{{p.v}}</span><span style="grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #F3E6D7"><span style="display: block; height: 8px; border-radius: 4px; background: #B8562F; width: {{p.w}}"></span></span></div></sc-for>
+<p class="lbl" style="margin-top: 6px">Per categorie</p>
+<sc-for list="{{ins.cats}}" as="c" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span>{{c.name}}</span><span class="num">{{c.v}} · {{c.share}}</span></div></sc-for>
+<p class="small muted" style="border-top: 1px solid #EADBC8; padding-top: 8px">Verzendkosten (los van productverkoop): <b class="num">{{ins.fees}}</b></p>
+</section>
+<section class="card pad" aria-labelledby="av-h" style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="av-h" class="h2">Afhalen vs. verzenden</h2>
+<sc-for list="{{ins.split}}" as="s" hint-placeholder-count="2"><button type="button" class="hb" style="grid-template-columns: 80px minmax(0, 1fr) 118px" onClick="{{s.go}}"><span style="font-weight: 650">{{s.name}}</span><span class="bars"><span class="cur" style="width: {{s.w}}; background: {{s.color}}"></span></span><span class="v">{{s.n}} · {{s.v}}</span></button></sc-for>
+<p class="lbl" style="margin-top: 6px">Drukste avonden</p>
+<sc-for list="{{ins.days}}" as="d" hint-placeholder-count="4"><div class="hb" style="cursor: default; min-height: 34px"><span class="small" style="font-weight: 650">{{d.name}}</span><span class="bars"><span class="cur" style="width: {{d.w}}; background: #B8562F"></span></span><span class="v">{{d.v}}</span></div></sc-for>
+<p class="lbl" style="margin-top: 6px">Drukste afhaaltijden</p>
+<sc-for list="{{ins.slots}}" as="d" hint-placeholder-count="5"><div class="hb" style="cursor: default; min-height: 34px"><span class="small" style="font-weight: 650">{{d.name}}</span><span class="bars"><span class="cur" style="width: {{d.w}}; background: #758B36"></span></span><span class="v">{{d.v}}</span></div></sc-for>
+<p class="small muted">Avond = de afhaalavond in Amsterdamse tijd: 00:00 en 00:30 tellen bij de avond ervoor.</p>
+</section>
+<section class="card pad" aria-labelledby="fu-h" style="display: flex; flex-direction: column; gap: 10px">
+<h2 id="fu-h" class="h2">Van aanvraag tot afgerond</h2>
+<p class="small muted">Aanvragen die in deze periode binnenkwamen. {{ins.funnelNote}}</p>
+<sc-for list="{{ins.funnel}}" as="f" hint-placeholder-count="3"><button type="button" class="hb" style="grid-template-columns: 92px minmax(0, 1fr) 96px" onClick="{{f.go}}"><span style="font-weight: 650">{{f.name}}</span><span class="bars"><span class="cur" style="width: {{f.w}}; background: {{f.color}}"></span></span><span class="v">{{f.n}} <span class="small muted">{{f.pct}}</span></span></button></sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ins.lost}}" as="l" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{l.go}}">{{l.name}} · {{l.n}}</button></sc-for></div>
+</section>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isOrders}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between"><h1 class="hide-m" style="font-size: 30px; font-weight: 780">Bestellingen</h1><div style="display: flex; gap: 8px; flex: 1 1 260px; justify-content: flex-end"><label for="of-q" class="field" style="flex: 1 1 160px; max-width: 420px"><span class="vh">Zoeken</span><input id="of-q" type="search" placeholder="Naam, M-nummer, telefoon" value="{{f.q}}" onChange="{{f.setQ}}"></label><button type="button" class="btn hide-d" onClick="{{f.openSheet}}" aria-haspopup="dialog">Filters{{f.countTxt}}</button></div></div>
+<sc-if value="{{f.hasIds}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span class="badge" style="background: #FDE3D1; height: auto; min-height: 30px; white-space: normal; padding: 4px 12px">{{f.idsLabel}}</span><button type="button" class="btn sm ghost" onClick="{{f.clearIds}}">Wissen</button></div></sc-if>
+<div class="card pad hide-m" style="display: flex; flex-direction: column; gap: 10px">
+<div class="chips" role="group" aria-label="Status"><sc-for list="{{f.statuses}}" as="c" hint-placeholder-count="8"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><div class="seg" role="group" aria-label="Soort"><sc-for list="{{f.kinds}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div><div class="seg" role="group" aria-label="Datum"><sc-for list="{{f.dates}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></div>
+</div>
+<p role="status" class="small muted">{{f.resultText}}</p>
+<div class="card" style="overflow: hidden">
+<sc-for list="{{list}}" as="o" hint-placeholder-count="8"><button type="button" class="oc" onClick="{{o.open}}"><span class="oc-t">{{o.timeTxt}}</span><span class="oc-r">{{o.ref}}</span><span class="oc-k">{{o.kindLabel}} · {{o.dayTxt}}</span><span class="oc-n">{{o.name}}</span><span class="oc-s">{{o.summary}}</span><span class="oc-v">{{o.total}}</span><span class="oc-b"><span class="{{o.badgeCls}}">{{o.badge}}</span></span></button></sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}"><div class="pad" style="text-align: center; padding: 28px"><p style="font-weight: 700">Geen bestellingen gevonden</p><p class="muted" style="margin: 6px 0 12px">Probeer een andere zoekterm of filter.</p><button type="button" class="btn" onClick="{{f.reset}}">Filters wissen</button></div></sc-if>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ false }}"><div class="pad" style="border-top: 1px solid #EADBC8"><button type="button" class="btn" onClick="{{showMore}}">Toon alle {{listTotal}}</button></div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isPrep}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between"><h1 class="hide-m" style="font-size: 30px; font-weight: 780">Voorbereiding</h1><div class="seg" role="tablist" aria-label="Voorbereiding"><sc-for list="{{prepTabs}}" as="t" hint-placeholder-count="2"><button type="button" role="tab" class="{{t.cls}}" aria-selected="{{t.on}}" onClick="{{t.go}}">{{t.label}}</button></sc-for></div></div>
+<sc-if value="{{isPrepPickup}}" hint-placeholder-val="{{ true }}">
+<section class="card pad" aria-labelledby="tm-h" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; align-items: baseline"><h2 id="tm-h" class="h2">Nog te maken vanavond</h2><span class="small muted">{{prep.basis}}</span></div>
+<div class="grid2" style="gap: 14px">
+<sc-for list="{{prep.groups}}" as="g" hint-placeholder-count="4"><div><p class="lbl" style="margin-bottom: 6px">{{g.title}}</p><sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 2px 8px; padding: 6px 0; border-top: 1px solid #F1E5D7"><b class="num" style="font-size: 17px">{{r.qty}}×</b><span style="font-weight: 650">{{r.name}}</span><span></span><span class="small muted">{{r.detail}}</span></div></sc-for><sc-if value="{{g.empty}}" hint-placeholder-val="{{ false }}"><p class="small muted">Niets.</p></sc-if></div></sc-for>
+</div>
+</section>
+<sc-for list="{{prep.slots}}" as="s" hint-placeholder-count="4">
+<section class="card" style="overflow: hidden">
+<div class="pad" style="padding-bottom: 6px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: baseline"><h2 class="h2 num">{{s.time}}</h2><span class="small muted">{{s.note}}</span></div>
+<sc-for list="{{s.orders}}" as="o" hint-placeholder-count="2"><button type="button" class="oc" onClick="{{o.open}}"><span class="oc-t">{{o.timeTxt}}</span><span class="oc-r">{{o.ref}}</span><span class="oc-k">{{o.kindLabel}}</span><span class="oc-n">{{o.name}}</span><span class="oc-s">{{o.itemsLong}}</span><span class="oc-v">{{o.total}}</span><span class="oc-b"><span class="{{o.badgeCls}}">{{o.badge}}</span></span></button></sc-for>
+</section>
+</sc-for>
+<section class="card" style="overflow: hidden; border: 1.5px dashed #C46A6E; background: #FFF9F8">
+<div class="pad" style="padding-bottom: 4px"><h2 class="h2">Binnenkomend, nog niet bevestigd</h2><p class="small muted" style="margin-top: 4px">Tellen niet mee in de aantallen hierboven tot je ze bevestigt.</p></div>
+<sc-for list="{{prep.incoming}}" as="o" hint-placeholder-count="2"><button type="button" class="oc" onClick="{{o.open}}"><span class="oc-t">{{o.timeTxt}}</span><span class="oc-r">{{o.ref}}</span><span class="oc-k">{{o.kindLabel}} · {{o.dayTxt}}</span><span class="oc-n">{{o.name}}</span><span class="oc-s">{{o.summary}}</span><span class="oc-v">{{o.total}}</span><span class="oc-b"><span class="{{o.badgeCls}}">{{o.badge}}</span></span></button></sc-for>
+<sc-if value="{{prep.noIncoming}}" hint-placeholder-val="{{ false }}"><p class="pad muted">Geen open aanvragen voor vanavond.</p></sc-if>
+</section>
+</sc-if>
+<sc-if value="{{isPrepShip}}" hint-placeholder-val="{{ false }}">
+<p class="muted">Cookieboxen die bevestigd zijn en nog weg moeten, oudste eerst. Verzenden kan elke dag.</p>
+<sc-for list="{{pack}}" as="o" hint-placeholder-count="2">
+<section class="card pad" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center"><p style="font-weight: 760; font-size: 17px"><span class="num">{{o.ref}}</span> · {{o.name}}</p><span class="{{o.badgeCls}}">{{o.badge}}</span></div>
+<p class="small muted">Aangevraagd {{o.createdTxt}} · naar {{o.cityTxt}}</p>
+<p style="white-space: pre-line; line-height: 1.45; background: #FCF5EB; border-radius: 12px; padding: 10px 12px">{{o.itemsLong}}</p>
+<sc-if value="{{o.hasNotes}}" hint-placeholder-val="{{ false }}"><p class="small" style="background: #FDE3D1; border-radius: 10px; padding: 8px 10px">Klant: {{o.notes}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="{{o.packCls}}" onClick="{{o.packGo}}">{{o.packLabel}}</button><button type="button" class="btn" onClick="{{o.open}}">Details</button></div>
+</section>
+</sc-for>
+<sc-if value="{{noPack}}" hint-placeholder-val="{{ false }}"><p class="card pad muted">Niets in te pakken.</p></sc-if>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isMeer}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="overflow: hidden">
+<sc-for list="{{meerLinks}}" as="m" hint-placeholder-count="3"><button type="button" class="flag" onClick="{{m.go}}"><span class="ft"><b>{{m.label}}</b><small>{{m.text}}</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-for>
+</div>
+<div class="card pad" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px"><span class="small muted">Ingelogd als {{ownerMail}}</span><button type="button" class="btn" onClick="{{signOut}}">Uitloggen</button></div>
+</sc-if>
+
+<sc-if value="{{isMenu}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{showBackMeer}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn ghost sm" style="align-self: flex-start" onClick="{{toMeer}}">← Meer</button></sc-if>
+<h1 style="font-size: 28px; font-weight: 780">Menu en beschikbaarheid</h1>
+<p style="padding: 12px 14px; border-radius: 14px; background: #FDE3D1; line-height: 1.45; max-width: 760px">Wijzigingen gelden meteen op de website. Bij elke knop staat wat de klant bij het afrekenen merkt. Bevestigde bestellingen blijven altijd staan.</p>
+<div class="grid2">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<section class="card pad" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start"><div style="flex: 1"><h2 class="h2">Bestellen pauzeren</h2><p class="small muted" style="margin-top: 3px">{{eff.pause}}</p></div><label class="sw"><input type="checkbox" checked="{{set.pause}}" onChange="{{set.togglePause}}" aria-label="Bestellen pauzeren"><span></span></label></div>
+<label class="field" for="ps-msg">Bericht voor klanten<textarea id="ps-msg" maxlength="300" value="{{set.msg}}" onChange="{{set.setMsg}}"></textarea></label>
+<button type="button" class="btn sm" style="align-self: flex-start" onClick="{{set.saveMsg}}">Bericht opslaan</button>
+</section>
+<section class="card pad" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start"><div style="flex: 1"><h2 class="h2">Cookieboxen</h2><p class="small muted" style="margin-top: 3px">{{eff.box}}</p></div><label class="sw"><input type="checkbox" checked="{{set.box}}" onChange="{{set.toggleBox}}" aria-label="Cookieboxen bestellen"><span></span></label></div>
+<div style="display: flex; gap: 12px; align-items: flex-start; border-top: 1px solid #EADBC8; padding-top: 12px"><div style="flex: 1"><h2 class="h2">Verzenden per post</h2><p class="small muted" style="margin-top: 3px">{{eff.ship}}</p></div><label class="sw"><input type="checkbox" checked="{{set.ship}}" onChange="{{set.toggleShip}}" aria-label="Verzenden per post"><span></span></label></div>
+</section>
+<section class="card pad" style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="h2">Afhaaldagen sluiten</h2>
+<p class="small muted">Klanten kunnen een gesloten datum niet meer kiezen. Bestellingen die al bevestigd zijn voor die datum blijven staan; die regel je zelf met de klant. Pauzeren geldt meteen voor alle dagen.</p>
+<sc-for list="{{set.closures}}" as="c" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #EADBC8; padding-top: 8px"><span><b>{{c.day}}</b> <span class="small muted">· {{c.note}}</span></span><button type="button" class="btn sm ghost" onClick="{{c.remove}}" aria-label="{{c.aria}}">Openen</button></div></sc-for>
+<div style="display: flex; gap: 8px; align-items: flex-end"><label class="field" for="cl-d" style="flex: 1">Datum<input id="cl-d" type="date" value="{{set.newDay}}" onChange="{{set.setNewDay}}"></label><button type="button" class="btn" onClick="{{set.addClosure}}">Sluiten</button></div>
+</section>
+<section class="card pad" style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="h2">Capaciteit per afhaaltijd</h2>
+<p class="small muted">{{eff.cap}}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><button type="button" class="btn" style="width: 48px; padding: 0" onClick="{{set.capDown}}" aria-label="Minder bestellingen per half uur">−</button><b class="num" style="font-size: 24px; min-width: 40px; text-align: center" aria-live="polite">{{set.cap}}</b><button type="button" class="btn" style="width: 48px; padding: 0" onClick="{{set.capUp}}" aria-label="Meer bestellingen per half uur">+</button><span class="small muted">bestellingen per half uur</span></div>
+</section>
+</div>
+<section class="card" style="overflow: hidden">
+<div class="pad" style="padding-bottom: 4px"><h2 class="h2">Uitverkocht</h2><p class="small muted" style="margin-top: 3px">Uitverkochte producten zijn op de website niet te kiezen. Wat al besteld is, blijft staan.</p></div>
+<sc-for list="{{menuItems}}" as="m" hint-placeholder-count="8"><div style="display: flex; align-items: center; gap: 12px; padding: 8px 18px; border-top: 1px solid #EADBC8"><img src="{{m.img}}" alt="" style="width: 40px; height: 40px; border-radius: 10px; object-fit: cover; background: #F8C7A5"><div style="flex: 1; min-width: 0"><p style="font-weight: 650">{{m.name}}</p><p class="small" style="font-weight: 650; color: {{m.color}}">{{m.state}}</p></div><label class="sw"><input type="checkbox" checked="{{m.on}}" onChange="{{m.toggle}}" aria-label="{{m.aria}}"><span></span></label></div></sc-for>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{isMail}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{showBackMeer}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn ghost sm" style="align-self: flex-start" onClick="{{toMeer}}">← Meer</button></sc-if>
+<h1 style="font-size: 28px; font-weight: 780">E-mail en aanvragen</h1>
+<div class="grid2">
+<section class="card pad" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px"><h2 class="h2">E-mail</h2><span class="{{mailCfg.stateCls}}">{{mailCfg.state}}</span></div>
+<p class="small muted" style="line-height: 1.5">{{mailCfg.stateText}}</p>
+<div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px 12px; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere"><span class="muted">Afzender</span><span>{{mailCfg.from}}</span><span class="muted">Antwoorden naar</span><span>{{mailCfg.replyTo}}</span><span class="muted">Meldingen naar</span><span>{{mailCfg.alerts}}</span></div>
+</section>
+<section class="card pad" style="display: flex; flex-direction: column; gap: 4px">
+<h2 class="h2" style="margin-bottom: 4px">Welke e-mails</h2>
+<sc-for list="{{mailTypes}}" as="m" hint-placeholder-count="5"><button type="button" class="flag" style="padding: 10px 0" onClick="{{m.go}}"><span class="ft"><b>{{m.label}}</b><small>{{m.when}}</small></span><span class="small" style="font-weight: 650; text-decoration: underline">Voorbeeld</span></button></sc-for>
+</section>
+<section class="card pad" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 12px; align-items: flex-start"><div style="flex: 1"><h2 class="h2">Verloopregels (voorstel)</h2><p class="small muted" style="margin-top: 3px">Voorstel. Staat uit tot jij akkoord geeft; verlopen gebeurt nu niet automatisch.</p></div><label class="sw"><input type="checkbox" disabled aria-label="Automatisch laten verlopen, wacht op akkoord"><span></span></label></div>
+<ul style="margin: 0; padding-left: 18px; line-height: 1.6"><li><b>Afhalen:</b> niet bevestigd op de gevraagde afhaaltijd → <b>Verlopen</b>.</li><li><b>Verzenden:</b> niet bevestigd na 48 uur → <b>Verlopen</b>.</li><li><b>Te laat-melding:</b> na 60 minuten zonder bevestiging staat de aanvraag bij <i>Nu aandacht</i>.</li><li>Verlopen aanvragen blijven te vinden onder <i>Gestopt</i>. De klant krijgt geen mail.</li><li>Komt het bericht toch nog? Dan kun je hem alsnog bevestigen.</li></ul>
+</section>
+</div>
+</sc-if>
+
+</div>
+</div>
+<nav class="tabs" aria-label="Dashboard">
+<button type="button" class="{{tabO.cls}}" onClick="{{tabO.go}}" aria-current="{{tabO.cur}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>Overzicht</button>
+<button type="button" class="{{tabB.cls}}" onClick="{{tabB.go}}" aria-current="{{tabB.cur}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6h12M6 12h12M6 18h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Bestellingen<sc-if value="{{tabB.hasCnt}}" hint-placeholder-val="{{ false }}"><span class="cnt" aria-label="{{tabB.cntLabel}}">{{tabB.cnt}}</span></sc-if></button>
+<button type="button" class="{{tabP.cls}}" onClick="{{tabP.go}}" aria-current="{{tabP.cur}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3v8a3 3 0 006 0V3M10 3v18M17 3c-2 2-2 6 0 8v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Voorbereiding</button>
+<button type="button" class="{{tabM.cls}}" onClick="{{tabM.go}}" aria-current="{{tabM.cur}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path></svg>Meer<sc-if value="{{tabM.hasCnt}}" hint-placeholder-val="{{ false }}"><span class="cnt" aria-label="{{tabM.cntLabel}}">{{tabM.cnt}}</span></sc-if></button>
+</nav>
+</div>
+
+<sc-if value="{{hasOpen}}" hint-placeholder-val="{{ false }}">
+<div class="shade" onClick="{{close}}"></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-h">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid #EADBC8; background: #fff">
+<button type="button" class="btn ghost" style="width: 44px; padding: 0" onClick="{{close}}" aria-label="Terug"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<div style="flex: 1; min-width: 0"><h2 id="dr-h" class="num" style="font-size: 20px; font-weight: 760">{{o.ref}}</h2><p class="small muted">{{o.kindLabel}} · {{o.createdTxt}}</p></div>
+<span class="{{o.badgeCls}}">{{o.badge}}</span>
+</div>
+<div class="dbody">
+<sc-if value="{{o.isNew}}" hint-placeholder-val="{{ false }}"><div style="border: 1.5px dashed #C46A6E; background: #FFF4F3; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><p style="font-weight: 750">Nieuw · wacht op WhatsApp</p><p style="line-height: 1.5">{{o.waitText}} De website heeft WhatsApp geopend, maar we weten niet of {{o.first}} op Verzenden heeft getikt. Zie je <b>{{o.ref}}</b> in WhatsApp? Dan bevestig je hem.</p><a class="btn sm" href="{{o.wa}}" target="_blank" rel="noopener" style="align-self: flex-start">Open chat met {{o.first}}</a></div></sc-if>
+<sc-if value="{{o.isStopped}}" hint-placeholder-val="{{ false }}"><div style="background: #EEEAE6; border-radius: 16px; padding: 14px"><p style="font-weight: 750">{{o.badge}}</p><p class="small" style="margin-top: 4px; line-height: 1.5; color: #5F5650">{{o.stopText}}</p></div></sc-if>
+<sc-if value="{{o.showSteps}}" hint-placeholder-val="{{ true }}"><ol aria-label="Voortgang" style="list-style: none; margin: 0; padding: 12px 14px; background: #fff; border: 1px solid #EADBC8; border-radius: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px"><sc-for list="{{o.steps}}" as="st" hint-placeholder-count="5"><li class="{{st.cls}}"><i>{{st.n}}</i>{{st.label}}</li></sc-for></ol></sc-if>
+<section style="background: #fff; border: 1px solid #EADBC8; border-radius: 16px; padding: 14px"><p class="lbl">{{o.kindTitle}}</p><p style="margin-top: 6px; font-size: 18px; font-weight: 720; line-height: 1.35; white-space: pre-line">{{o.whereText}}</p><sc-if value="{{o.hasSub}}" hint-placeholder-val="{{ false }}"><p class="small muted" style="margin-top: 4px">{{o.whereSub}}</p></sc-if></section>
+<section style="background: #fff; border: 1px solid #EADBC8; border-radius: 16px; padding: 4px 14px">
+<sc-for list="{{o.lines}}" as="it" hint-placeholder-count="2"><div style="display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #EADBC8"><span class="num" style="font-weight: 760; width: 28px">{{it.qty}}×</span><div style="flex: 1; min-width: 0"><p style="font-weight: 650">{{it.name}}</p><p class="small muted">{{it.opts}}</p></div><span class="num">{{it.total}}</span></div></sc-for>
+<div style="display: flex; justify-content: space-between; padding: 8px 0 2px" class="muted"><span>Producten</span><span class="num">{{o.sub}}</span></div>
+<sc-if value="{{o.hasFee}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; padding: 2px 0" class="muted"><span>Verzendkosten</span><span class="num">{{o.fee}}</span></div></sc-if>
+<div style="display: flex; justify-content: space-between; padding: 6px 0 12px; font-size: 18px; font-weight: 760"><span>Bestelwaarde</span><span class="num">{{o.total}}</span></div>
+</section>
+<sc-if value="{{o.hasNotes}}" hint-placeholder-val="{{ false }}"><section style="background: #FDE3D1; border-radius: 16px; padding: 12px 14px"><p class="lbl" style="color: #5A2F1F">Opmerking van de klant</p><p style="margin-top: 4px; line-height: 1.45">{{o.notes}}</p></section></sc-if>
+<section style="background: #fff; border: 1px solid #EADBC8; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><label class="field" for="in-note">Interne notitie (alleen voor jou)<textarea id="in-note" value="{{o.internal}}" onChange="{{o.setInternal}}" placeholder="Bijv. betaald via Tikkie, extra servetten"></textarea></label><button type="button" class="btn sm" style="align-self: flex-start" onClick="{{o.saveInternal}}">Notitie opslaan</button></section>
+<section style="background: #fff; border: 1px solid #EADBC8; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px"><p class="lbl">Klant</p><p style="font-size: 18px; font-weight: 720">{{o.name}}</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><a class="btn sm" href="{{o.tel}}">Bel {{o.phone}}</a><a class="btn sm" href="{{o.wa}}" target="_blank" rel="noopener">WhatsApp</a><a class="btn sm" href="{{o.mailto}}">E-mail</a></div><p class="small muted">{{o.email}}</p></section>
+<section style="background: #fff; border: 1px solid #EADBC8; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+<p class="lbl" style="margin-bottom: 4px">E-mails</p>
+<sc-for list="{{o.mails}}" as="m" hint-placeholder-count="2"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 0; border-top: 1px solid #F1E5D7"><div style="flex: 1 1 200px; min-width: 0"><p style="font-weight: 650; font-size: 14px">{{m.label}}</p><p class="small muted">{{m.to}} · {{m.at}}{{m.extra}}</p></div><span class="{{m.cls}}">{{m.status}}</span><button type="button" class="btn sm ghost" onClick="{{m.view}}">Bekijk</button><sc-if value="{{m.failed}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn sm" onClick="{{m.retry}}">{{m.retryLabel}}</button></sc-if></div></sc-for>
+<sc-if value="{{o.noMails}}" hint-placeholder-val="{{ false }}"><p class="small muted">Nog geen e-mails.</p></sc-if>
+<p class="small muted" style="margin-top: 4px">{{o.mailNote}}</p>
+</section>
+<section style="padding: 2px 4px"><p class="lbl" style="margin-bottom: 6px">Geschiedenis</p><sc-for list="{{o.history}}" as="h" hint-placeholder-count="3"><p class="small" style="margin-bottom: 4px"><b class="num">{{h.t}}</b> · {{h.text}}</p></sc-for></section>
+</div>
+<sc-if value="{{o.hasActions}}" hint-placeholder-val="{{ true }}">
+<div class="dfoot">
+<sc-if value="{{o.hasMore}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" onClick="{{o.openMore}}" aria-haspopup="dialog">Meer</button></sc-if>
+<sc-if value="{{o.hasPrimary}}" hint-placeholder-val="{{ true }}"><button type="button" class="{{o.primaryCls}}" style="flex: 1" onClick="{{o.primaryGo}}">{{o.primaryLabel}}</button></sc-if>
+</div>
+</sc-if>
+</aside>
+</sc-if>
+
+<sc-if value="{{hasSheet}}" hint-placeholder-val="{{ false }}">
+<div class="shade" onClick="{{sheetClose}}"></div>
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-h">
+<h2 id="sh-h" style="font-size: 21px; font-weight: 760">{{sh.title}}</h2>
+<sc-if value="{{sh.isFilters}}" hint-placeholder-val="{{ false }}">
+<p class="lbl">Status</p><div class="chips"><sc-for list="{{f.statuses}}" as="c" hint-placeholder-count="8"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<p class="lbl">Soort</p><div class="seg" role="group" aria-label="Soort"><sc-for list="{{f.kinds}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<p class="lbl">Datum</p><div class="seg" role="group" aria-label="Datum"><sc-for list="{{f.dates}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<div style="display: flex; gap: 10px"><button type="button" class="btn" onClick="{{f.reset}}">Wissen</button><button type="button" class="btn pri" style="flex: 1" onClick="{{sheetClose}}">Toon {{f.resultText}}</button></div>
+</sc-if>
+<sc-if value="{{sh.isMore}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{sh.actions}}" as="a" hint-placeholder-count="3"><button type="button" class="{{a.cls}}" style="width: 100%; min-height: 52px" onClick="{{a.go}}">{{a.label}}</button></sc-for>
+<button type="button" class="btn ghost" onClick="{{sheetClose}}">Sluiten</button>
+</sc-if>
+<sc-if value="{{sh.isReason}}" hint-placeholder-val="{{ false }}">
+<p class="muted" style="line-height: 1.5">{{sh.text}}</p>
+<label class="field" for="sh-r">Reden (komt in de mail aan de klant)<select id="sh-r" value="{{sh.reason}}" onChange="{{sh.setReason}}"><sc-for list="{{sh.reasons}}" as="r" hint-placeholder-count="3"><option value="{{r}}">{{r}}</option></sc-for></select></label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn" onClick="{{sheetClose}}">Terug</button><button type="button" class="btn danger" style="flex: 1" onClick="{{sh.confirm}}">{{sh.confirmLabel}}</button></div>
+</sc-if>
+<sc-if value="{{sh.isMove}}" hint-placeholder-val="{{ false }}">
+<p class="muted" style="line-height: 1.5">Spreek de nieuwe tijd eerst af met de klant. Daarna krijgt de klant een mail met de nieuwe afhaaltijd.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap"><label class="field" for="mv-d" style="flex: 1 1 150px">Avond<select id="mv-d" value="{{sh.day}}" onChange="{{sh.setDay}}"><sc-for list="{{sh.days}}" as="d" hint-placeholder-count="3"><option value="{{d.v}}">{{d.label}}</option></sc-for></select></label><label class="field" for="mv-t" style="flex: 1 1 120px">Tijd<select id="mv-t" value="{{sh.time}}" onChange="{{sh.setTime}}"><sc-for list="{{sh.times}}" as="t" hint-placeholder-count="4"><option value="{{t.v}}">{{t.label}}</option></sc-for></select></label></div>
+<div style="display: flex; gap: 10px"><button type="button" class="btn" onClick="{{sheetClose}}">Terug</button><button type="button" class="btn pri" style="flex: 1" onClick="{{sh.confirm}}">Verplaatsen</button></div>
+</sc-if>
+<sc-if value="{{sh.isShip}}" hint-placeholder-val="{{ false }}">
+<p class="muted" style="line-height: 1.5">De klant krijgt een mail dat de box onderweg is. Een track &amp; trace is optioneel.</p>
+<label class="field" for="sh-tt">Track &amp; trace-code of link (optioneel)<input id="sh-tt" value="{{sh.tracking}}" onChange="{{sh.setTracking}}" placeholder="Bijv. 3SMOMO000000"></label>
+<div style="display: flex; gap: 10px"><button type="button" class="btn" onClick="{{sheetClose}}">Terug</button><button type="button" class="btn ok" style="flex: 1" onClick="{{sh.confirm}}">Markeer als verzonden</button></div>
+</sc-if>
+<sc-if value="{{sh.isMail}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 10px; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere"><span class="muted">Van</span><span>{{mail.from}}</span><span class="muted">Antwoord naar</span><span>{{mail.replyTo}}</span><span class="muted">Aan</span><span>{{mail.to}}</span><span class="muted">Onderwerp</span><b>{{mail.subject}}</b></div>
+<div class="mail" style="overflow-wrap: anywhere">{{mail.body}}</div>
+<button type="button" class="btn pri" onClick="{{sheetClose}}">Sluiten</button>
+</sc-if>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status">{{toast}}</div></sc-if>
+</div>
+</div>
+</template>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script src="runtime.js"></script>
+<script src="admin.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>
